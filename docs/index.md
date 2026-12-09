@@ -15,7 +15,7 @@ During my undergraduate studies, I collaborated with **Prof. [Jinyang Li](http:/
 I enjoy connecting with researchers and practitioners in the field. Feel free to reach out via email or DM me on [Twitter](https://twitter.com/YichuanM). For more details about my background, you can view my [CV](asset/CV/YichuanCV.pdf) and [Statement of Purpose](https://docdro.id/OvdjJ6Q) from my graduate school applications.
 
 In my spare time, I contribute to open-source projects like [SGLang](https://github.com/sgl-project/sglang) and [torchtitan](https://github.com/pytorch/torchtitan).
-More recently, I have dedicated significant time to maintaining [LEANN](https://github.com/yichuan-w/LEANN) ![GitHub Repo stars](https://img.shields.io/github/stars/yichuan-w/LEANN?style=social), a system that manages every piece of your context on device and enables seamless interaction with LLMs. It has evolved from a research prototype into an open-source community project with over 20 active contributors.
+More recently, I have dedicated significant time to maintaining [LEANN](https://github.com/StarTrail-org/LEANN) ![GitHub Repo stars](https://img.shields.io/github/stars/StarTrail-org/LEANN?style=social), a system that manages every piece of your context on device and enables seamless interaction with LLMs. It has evolved from a research prototype into an open-source community project with 80 active contributors.
 I also maintain [PixelRAG](https://github.com/StarTrail-org/PixelRAG) ![GitHub Repo stars](https://img.shields.io/github/stars/StarTrail-org/PixelRAG?style=social), a multimodal RAG system that retrieves directly over web *screenshots* instead of extracted text — keeping the layout, tables, and figures that text-only pipelines throw away. You can try it in the [live playground](https://pixelrag.ai/).
 Many of our research projects on agent memory systems and personal agent systems are gathered under [StarTrail](https://startrail-org.github.io/), where you can find more.
 
@@ -54,7 +54,7 @@ Many of our research projects on agent memory systems and personal agent systems
 
 [09/22/2025] DLPM is verified to work on real workload at [Yandex LLM serving stack](https://github.com/tazjin/sglang/pull/1)!
 
-[08/10/2025] We release [LEANN](https://github.com/yichuan-w/LEANN) ![GitHub Repo stars](https://img.shields.io/github/stars/yichuan-w/LEANN?style=social), a fully local RAG with 97% storage savings. One of the first open-source engines to bring semantic search to Claude Code, all with zero cloud cost and full privacy. Drop me an email if you’d like to contribute — we’re on a mission to build an engine that understands every piece of data on your PC.
+[08/10/2025] We release [LEANN](https://github.com/StarTrail-org/LEANN) ![GitHub Repo stars](https://img.shields.io/github/stars/StarTrail-org/LEANN?style=social), a fully local RAG with 97% storage savings. One of the first open-source engines to bring semantic search to Claude Code, all with zero cloud cost and full privacy. Drop me an email if you’d like to contribute — we’re on a mission to build an engine that understands every piece of data on your PC.
 
 [06/20/2025] I will attend SIGMOD in Berlin this year. Let's chat about vector database, RAG, LLM and we can hang around!
 
@@ -73,7 +73,7 @@ Many of our research projects on agent memory systems and personal agent systems
 
 *Starting from Sept. 2024*
 
-**PhD in EECS**
+**PhD Candidate in EECS**
 
 
 ### Shanghai Jiao Tong University![Image title](images/favicon.png){ align=right style="height:6em; border-radius: 0.5em;"}
@@ -105,7 +105,7 @@ Full list on [Google Scholar](https://scholar.google.com/citations?user=N96BY7AA
 
 **Preprint**
 
-2.**LEANN: A Low-Storage Vector Index** [pdf](asset/leann_paper.pdf) [poster](asset/leann_poster.pdf) [repo](https://github.com/yichuan-w/LEANN) ![GitHub Repo stars](https://img.shields.io/github/stars/yichuan-w/LEANN?style=social)
+2.**LEANN: A Low-Storage Vector Index** [pdf](asset/leann_paper.pdf) [poster](asset/leann_poster.pdf) [repo](https://github.com/StarTrail-org/LEANN) ![GitHub Repo stars](https://img.shields.io/github/stars/StarTrail-org/LEANN?style=social)
 
 **Yichuan Wang**, Zhifei Li, Shu Liu, Yongji Wu, Ziming Mao, Yilong Zhao, Xiao Yan, Zhiying Xu, Yang Zhou, Ion Stoica, Sewon Min, Matei Zaharia, Joseph E. Gonzalez
 
@@ -261,7 +261,7 @@ FrontierCS Team
 - [10/2026] **EPIC Lab Retreat** (David Brower Center) - Why Images Dominate Text for Retrieval ([PixelRAG](https://github.com/StarTrail-org/PixelRAG)); talk + poster
 - [05/2026] **MLSys 2026, Best Paper Session** - [LEANN: A Low-Storage Vector Index](https://mlsys.org/virtual/2026/oral/3786) [[Slides]](https://mlsys.org/media/mlsys-2026/Slides/3786_vlIWXsd.pdf)
 - [05/2026] **Sky Retreat** - [PixelRAG: Retrieval and Reading in Pixel Space over Millions of Web Screenshots](https://github.com/StarTrail-org/PixelRAG) [[Video]](https://www.youtube.com/watch?v=TU_BRALzrDg)
-- [01/2026] **Sky Winter Retreat** - [LEANN: Towards Lightweight Vector Search and RAG Everything on PC](https://github.com/yichuan-w/LEANN) [[Video]](https://www.youtube.com/watch?v=920S693B6L8)
+- [01/2026] **Sky Winter Retreat** - [LEANN: Towards Lightweight Vector Search and RAG Everything on PC](https://github.com/StarTrail-org/LEANN) [[Video]](https://www.youtube.com/watch?v=920S693B6L8)
 - [10/2025] **Lightspeed interview** - LEANN: Towards Lightweight Vector Search and RAG Everything on PC
 - [09/2025] **Bytedance Data Team** - [LEANN: Towards Lightweight Vector Search and RAG Everything on PC](https://docs.google.com/presentation/d/1JTiob6NWVzC_irqY0W9_fpnnYS-Ns6msh_O2IIXmOD8/edit?slide=id.g37d4d20d110_0_22#slide=id.g37d4d20d110_0_22)
 - [07/2025] **SIGMOD 2025** - [DiskGNN: Bridging I/O Efficiency and Model Accuracy for Out-of-Core GNN Training](https://docs.google.com/presentation/d/1QBVBRG2H1SIQPHLdntPPqw8rfbBgbNgnkqxfUW4kGSQ/edit?slide=id.g3aed71a66f8_2_75#slide=id.g3aed71a66f8_2_75)
