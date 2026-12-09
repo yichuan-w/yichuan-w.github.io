@@ -23,8 +23,6 @@ Many of our research projects on agent memory systems and personal agent systems
 
 *:fontawesome-solid-inbox: Personal Email: [yichuanmistygrass@gmail.com](mailto:yichuanmistygrass@gmail.com)*
 
-*:fontawesome-brands-weixin: WeChat: yichuanwang0324*
-
 <span style="font-size:2em;">
   [:fontawesome-solid-envelope:](mailto:yichuanmistygrass@gmail.com)
   [:academicons-google-scholar:](https://scholar.google.com/citations?user=N96BY7AAAAAJ&hl=en)
