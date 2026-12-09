@@ -267,6 +267,7 @@ FrontierCS Team
 ## Invited Talks
 - [11/2026] **MiniMax** - Async RL and the Training-Inference Mismatch, based on my blog posts [Beyond Score Centering: What Else Can We Optimize in Async RL?](https://sky-posttrain.github.io/score-centering-async-rl/) and [Defending Against the Training-Inference Numeric Mismatch in RL](/blog/GDN-train-inference-mismatch-asyncRL)
 - [10/2026] **PyTorch Conference 2026** - [Agentic RL Training in PyTorch](https://events.linuxfoundation.org/pytorch-conference-north-america/program/schedule/?id=1256335) (with Shuhua Yu) [[Video]](https://www.youtube.com/watch?v=dOTxc4-EqmE)
+- [10/2026] **EPIC Lab Retreat** (David Brower Center) - Why Images Dominate Text for Retrieval ([PixelRAG](https://github.com/StarTrail-org/PixelRAG)); talk + poster
 - [05/2026] **MLSys 2026, Best Paper Session** - [LEANN: A Low-Storage Vector Index](https://mlsys.org/virtual/2026/oral/3786) [[Slides]](https://mlsys.org/media/mlsys-2026/Slides/3786_vlIWXsd.pdf)
 - [05/2026] **Sky Retreat** - [PixelRAG: Retrieval and Reading in Pixel Space over Millions of Web Screenshots](https://github.com/StarTrail-org/PixelRAG) [[Video]](https://www.youtube.com/watch?v=TU_BRALzrDg)
 - [01/2026] **Sky Winter Retreat** - [LEANN: Towards Lightweight Vector Search and RAG Everything on PC](https://github.com/yichuan-w/LEANN) [[Video]](https://www.youtube.com/watch?v=920S693B6L8)
