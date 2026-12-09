@@ -8,11 +8,11 @@ hide:
 
 ## Bio ![profile](https://github.com/yichuan-w/yichuan-w.github.io/assets/73766326/9129f24b-aa5e-4674-a918-4b2160887792){align=right style="width:7.5em; margin-left: 0.5em; margin-top: 0.5em; border-radius: 1em;"}
 
-I am a PhD candidate fortunate to be advised by **[Joseph E. Gonzalez](https://people.eecs.berkeley.edu/~jegonzal/)** and **[Matei Zaharia](https://people.eecs.berkeley.edu/~matei/)** at **UC Berkeley** in **[SkyLab](https://sky.cs.berkeley.edu/)**. I also collaborate closely with **[Sewon Min](https://www.sewonmin.com/)** and **[Ion Stoica](https://people.eecs.berkeley.edu/~istoica/)**. I received my B.E. in Computer Science and Technology from the **ACM Honored Class** at Shanghai Jiao Tong University (**SJTU**). My research focuses on **machine learning systems**, particularly agent infrastructure, especially search infrastructure, LLM serving, and LLM post-training. My research has received **[best-paper awards at MLSys](https://mlsys.org/media/mlsys-2026/best-papers/Best-Research-Paper-LEANN.pdf)**. If you share similar research interests, I'd love to connect and chat!
+I am a PhD candidate fortunate to be advised by **[Joseph E. Gonzalez](https://people.eecs.berkeley.edu/~jegonzal/)** and **[Matei Zaharia](https://people.eecs.berkeley.edu/~matei/)** at **UC Berkeley** in **[SkyLab](https://sky.cs.berkeley.edu/)**. I also collaborate closely with **[Sewon Min](https://www.sewonmin.com/)** and **[Ion Stoica](https://people.eecs.berkeley.edu/~istoica/)**. I received my B.E. in Computer Science and Technology from the **ACM Honored Class** at Shanghai Jiao Tong University (**SJTU**). My research focuses on **machine learning systems**, particularly agent infrastructure, especially search infrastructure, LLM serving, and LLM post-training. Recently, I have been working on **agentic RL**, e.g., [DATA-RL](asset/data_rl_paper.pdf), where coding agents rewrite training tasks on the fly so that every task stays at the edge of the policy's ability. My research has received **[best-paper awards at MLSys](https://mlsys.org/media/mlsys-2026/best-papers/Best-Research-Paper-LEANN.pdf)**. If you share similar research interests, I'd love to connect and chat!
 
 During my undergraduate studies, I collaborated with **Prof. [Jinyang Li](http://www.news.cs.nyu.edu/~jinyang/)** at NYU and **Dr. [Minjie Wang](https://jermainewang.github.io/)** on projects related to scaling up GNN training. At SJTU, I was supervised by **Prof. [Quan Chen](https://www.cs.sjtu.edu.cn/~chen-quan/)** at SJTU. 
 
-I enjoy connecting with researchers and practitioners in the field. Feel free to reach out via email, WeChat (15858459091), or [Twitter](https://twitter.com/YichuanM). For more details about my background, you can view my [CV](asset/CV/YichuanCV.pdf) and [Statement of Purpose](https://docdro.id/OvdjJ6Q) from my graduate school applications.
+I enjoy connecting with researchers and practitioners in the field. Feel free to reach out via email or [Twitter](https://twitter.com/YichuanM). For more details about my background, you can view my [CV](asset/CV/YichuanCV.pdf) and [Statement of Purpose](https://docdro.id/OvdjJ6Q) from my graduate school applications.
 
 In my spare time, I contribute to open-source projects like [SGLang](https://github.com/sgl-project/sglang) and [torchtitan](https://github.com/pytorch/torchtitan).
 More recently, I have dedicated significant time to maintaining [LEANN](https://github.com/yichuan-w/LEANN) ![GitHub Repo stars](https://img.shields.io/github/stars/yichuan-w/LEANN?style=social), a system that manages every piece of your context on device and enables seamless interaction with LLMs. It has evolved from a research prototype into an open-source community project with over 20 active contributors.
@@ -95,13 +95,21 @@ Full list on [Google Scholar](https://scholar.google.com/citations?user=N96BY7AA
 
 *First, co-first, and second-author papers.*
 
-1.**LEANN: A Low-Storage Vector Index** [pdf](asset/leann_paper.pdf) [poster](asset/leann_poster.pdf) [repo](https://github.com/yichuan-w/LEANN) ![GitHub Repo stars](https://img.shields.io/github/stars/yichuan-w/LEANN?style=social)
+1.**DATA-RL: Dynamically Adapting Tasks for Agentic RL** [pdf](asset/data_rl_paper.pdf) [website](https://data-rl-ai.vercel.app) [repo](https://github.com/facebookresearch/data-rl)
+
+**Yichuan Wang\***, Zhifei Li\*, Fangzhou Zhao\*, Jiacheng Zhu, Shuhua Yu, Tianyu Liu, Davide Italiano, Ravi Netravali, Tri Dao, Alex Dimakis, Ion Stoica, Matei Zaharia, Joseph E. Gonzalez
+
+\*indicates equal contribution
+
+**Preprint**
+
+2.**LEANN: A Low-Storage Vector Index** [pdf](asset/leann_paper.pdf) [poster](asset/leann_poster.pdf) [repo](https://github.com/yichuan-w/LEANN) ![GitHub Repo stars](https://img.shields.io/github/stars/yichuan-w/LEANN?style=social)
 
 **Yichuan Wang**, Zhifei Li, Shu Liu, Yongji Wu, Ziming Mao, Yilong Zhao, Xiao Yan, Zhiying Xu, Yang Zhou, Ion Stoica, Sewon Min, Matei Zaharia, Joseph E. Gonzalez
 
 **[MLSys 2026, Best Paper Award](https://mlsys.org/media/mlsys-2026/best-papers/Best-Research-Paper-LEANN.pdf)** (Short version in [VecDB@ICML2025](https://openreview.net/pdf?id=iVYBpQWGhq))
 
-2.**PIXELRAG: Web Screenshots Beat Text for Retrieval-Augmented Generation** [pdf](https://arxiv.org/pdf/2606.28344) [repo](https://github.com/StarTrail-org/PixelRAG) ![GitHub Repo stars](https://img.shields.io/github/stars/StarTrail-org/PixelRAG?style=social) [playground](https://pixelrag.ai/)
+3.**PIXELRAG: Web Screenshots Beat Text for Retrieval-Augmented Generation** [pdf](https://arxiv.org/pdf/2606.28344) [repo](https://github.com/StarTrail-org/PixelRAG) ![GitHub Repo stars](https://img.shields.io/github/stars/StarTrail-org/PixelRAG?style=social) [playground](https://pixelrag.ai/)
 
 **Yichuan Wang\***, Zhifei Li\*, Zirui Wang, Paul Teiletche, Lesheng Jin, Matei Zaharia<sup>†</sup>, Joseph E. Gonzalez<sup>†</sup>, Sewon Min<sup>†</sup>
 
@@ -109,7 +117,7 @@ Full list on [Google Scholar](https://scholar.google.com/citations?user=N96BY7AA
 
 **Preprint** (Short version accepted by [EMM-QA@ICML2026](https://qanta-org.github.io/competition/2026/icml/): Efficient Multimodal Question Answering)
 
-3.**GeoGuesser Bench: Benchmarking Vision-Language Agents on Interactive Geolocation** [pdf](https://arxiv.org/pdf/2611.02698)
+4.**GeoGuesser Bench: Benchmarking Vision-Language Agents on Interactive Geolocation** [pdf](https://arxiv.org/pdf/2611.02698)
 
 Huanzhi Mao\*, **Yichuan Wang\***, Michael Koo, Wenyuan Huang, Huy Doan, Jinghan Xia, Ziyao Wang, Joseph E. Gonzalez
 
@@ -117,13 +125,13 @@ Huanzhi Mao\*, **Yichuan Wang\***, Michael Koo, Wenyuan Huang, Huy Doan, Jinghan
 
 **Preprint**
 
-4.**DR Pixel: Page-Native Deep Research with Vision-Language Models** [pdf](https://arxiv.org/pdf/2611.03097) [repo](https://github.com/StarTrail-org/DRPixel) ![GitHub Repo stars](https://img.shields.io/github/stars/StarTrail-org/DRPixel?style=social) [data](https://huggingface.co/datasets/HughieHu/drpixel-bench)
+5.**DR Pixel: Page-Native Deep Research with Vision-Language Models** [pdf](https://arxiv.org/pdf/2611.03097) [repo](https://github.com/StarTrail-org/DRPixel) ![GitHub Repo stars](https://img.shields.io/github/stars/StarTrail-org/DRPixel?style=social) [data](https://huggingface.co/datasets/HughieHu/drpixel-bench)
 
 Tiansheng Hu, **Yichuan Wang**, James V. Talwar, Nicholas Tomlin, Chen Zhao, Sewon Min
 
 **Preprint**
 
-5.**DS SERVE: A Framework for Efficient and Scalable Neural Retrieval** [pdf](https://berkeley-large-rag.github.io/RAG-DS-Serve/assets/DS_SERVE_Camera_Ready.pdf) [website](https://berkeley-large-rag.github.io/RAG-DS-Serve/) [poster](asset/AAAI_Poster_Draft.pdf) [repo](https://github.com/Berkeley-Large-RAG/RAG-DS-Serve) ![GitHub Repo stars](https://img.shields.io/github/stars/Berkeley-Large-RAG/RAG-DS-Serve?style=social)
+6.**DS SERVE: A Framework for Efficient and Scalable Neural Retrieval** [pdf](https://berkeley-large-rag.github.io/RAG-DS-Serve/assets/DS_SERVE_Camera_Ready.pdf) [website](https://berkeley-large-rag.github.io/RAG-DS-Serve/) [poster](asset/AAAI_Poster_Draft.pdf) [repo](https://github.com/Berkeley-Large-RAG/RAG-DS-Serve) ![GitHub Repo stars](https://img.shields.io/github/stars/Berkeley-Large-RAG/RAG-DS-Serve?style=social)
 
 Jinjian Liu\*, **Yichuan Wang\***, Xinxi Lyu, Rulin Shao, Joseph E. Gonzalez, Matei Zaharia, Sewon Min
 
@@ -131,7 +139,7 @@ Jinjian Liu\*, **Yichuan Wang\***, Xinxi Lyu, Rulin Shao, Joseph E. Gonzalez, Ma
 
 **Accepted by AAAI 2026 Demo**
 
-6.**Locality-aware Fair Scheduling in LLM Serving** [pdf](https://arxiv.org/pdf/2501.14312) [poster](asset/DLPM(poster).pdf)
+7.**Locality-aware Fair Scheduling in LLM Serving** [pdf](https://arxiv.org/pdf/2501.14312) [poster](asset/DLPM(poster).pdf)
 
 Shiyi Cao\*, **Yichuan Wang\***, Ziming Mao, Pin-Lun Hsu, Liangsheng Yin, Tian Xia, Dacheng Li, Shu Liu, Yineng Zhang, Yang Zhou, Ying Sheng,  Joseph E. Gonzalez, Ion Stoica
 
@@ -139,7 +147,7 @@ Shiyi Cao\*, **Yichuan Wang\***, Ziming Mao, Pin-Lun Hsu, Liangsheng Yin, Tian X
 
 **Preprint**
 
-7.**DiskGNN: Bridging I/O Efficiency and Model Accuracy for Out-of-Core GNN Training** [pdf](asset/diskgnn_paper.pdf) [poster](asset/DiskGNN_poster_yichuan.pdf) [slides](asset/SIGMOD%20Research%202_DiskGNN.pdf)
+8.**DiskGNN: Bridging I/O Efficiency and Model Accuracy for Out-of-Core GNN Training** [pdf](asset/diskgnn_paper.pdf) [poster](asset/DiskGNN_poster_yichuan.pdf) [slides](asset/SIGMOD%20Research%202_DiskGNN.pdf)
 
 Renjie Liu\*, **Yichuan Wang\***, Xiao Yan, Zhenkun Cai, Minjie Wang, Haitian Jiang, Bo Tang, Jinyang Li
 
