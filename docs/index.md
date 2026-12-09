@@ -34,9 +34,13 @@ Many of our research projects on agent memory systems and personal agent systems
 </span>
 
 ## News
+[11/2026] Released [StreamEmbed](https://github.com/StarTrail-org/StreamEmbed) ![GitHub Repo stars](https://img.shields.io/github/stars/StarTrail-org/StreamEmbed?style=social): search your screen history by describing what you saw. It indexes a screenshot every 5 s right on your laptop, 2.8–3.7× faster than Qwen3-VL-Embedding-2B. Check out the [paper](https://arxiv.org/abs/2611.18516), the [thread](https://x.com/YichuanM/status/2123166130877661551), and install it from [PyPI](https://pypi.org/project/streamembed/).
+
 [11/2026] Released a blog post on RL algorithms: [Beyond Score Centering: What Else Can We Optimize in Async RL?](https://sky-posttrain.github.io/score-centering-async-rl/) ([code](https://github.com/yichuan-w/Async-RL-Science)). It is our first study of how RL algorithms behave under async training: what to add on top of score centering (a state-level KL mask and an age-scheduled KL penalty), and why sampling the rollout buffer at random beats oldest-first. The code, the runs and the plotting scripts behind every figure are open source.
 
 [11/2026] Two new preprints on vision-language agents! [GeoGuesser Bench](https://arxiv.org/abs/2611.02698) benchmarks VLM agents on interactive geolocation, and [DR Pixel](https://arxiv.org/abs/2611.03097) ([code](https://github.com/StarTrail-org/DRPixel)) does page-native deep research with vision-language models.
+
+[10/2026] Gave a talk on [Agentic RL Training in PyTorch](https://events.linuxfoundation.org/pytorch-conference-north-america/program/schedule/?id=1256335) with Shuhua Yu at PyTorch Conference 2026 in San Jose ([video](https://www.youtube.com/watch?v=dOTxc4-EqmE)).
 
 [10/2026] Passed my qualifying exam and became a PhD candidate!
 
