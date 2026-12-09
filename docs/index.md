@@ -191,7 +191,7 @@ Jingzhuo Hu, Aakash Suresh, Zhifei Li, Hanchen Li, **Yichuan Wang**
 
 **EMNLP 2026 Workshop REALM**
 
-Advised this project
+Served in an advisor role
 
 5.**FrontierSmith: Synthesizing Open-Ended Coding Problems at Scale** [pdf](https://arxiv.org/abs/2605.14445) [repo](https://github.com/FrontierCS/FrontierSmith)
 
