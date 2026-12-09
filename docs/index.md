@@ -17,6 +17,7 @@ I enjoy connecting with researchers and practitioners in the field. Feel free to
 In my spare time, I contribute to open-source projects like [SGLang](https://github.com/sgl-project/sglang) and [torchtitan](https://github.com/pytorch/torchtitan).
 More recently, I have dedicated significant time to maintaining [LEANN](https://github.com/yichuan-w/LEANN) ![GitHub Repo stars](https://img.shields.io/github/stars/yichuan-w/LEANN?style=social), a system that manages every piece of your context on device and enables seamless interaction with LLMs. It has evolved from a research prototype into an open-source community project with over 20 active contributors.
 I also maintain [PixelRAG](https://github.com/StarTrail-org/PixelRAG) ![GitHub Repo stars](https://img.shields.io/github/stars/StarTrail-org/PixelRAG?style=social), a multimodal RAG system that retrieves directly over web *screenshots* instead of extracted text — keeping the layout, tables, and figures that text-only pipelines throw away. You can try it in the [live playground](https://pixelrag.ai/).
+Many of our research projects on agent memory systems and personal agent systems are gathered under [StarTrail](https://startrail-org.github.io/), where you can find more.
 
 *:fontawesome-solid-inbox: Work Email: [yichuan_wang@berkeley.edu](mailto:yichuan_wang@berkeley.edu)*
 
@@ -134,7 +135,7 @@ Tiansheng Hu, **Yichuan Wang**, James V. Talwar, Nicholas Tomlin, Chen Zhao, Sew
 
 **Preprint**
 
-6.**StreamEmbed: Real-Time Indexing from Pixels for Screenshot Retrieval** [pdf](https://arxiv.org/abs/2611.18516)
+6.**StreamEmbed: Real-Time Indexing from Pixels for Screenshot Retrieval** [pdf](https://arxiv.org/abs/2611.18516) [repo](https://github.com/StarTrail-org/StreamEmbed) ![GitHub Repo stars](https://img.shields.io/github/stars/StarTrail-org/StreamEmbed?style=social) [pypi](https://pypi.org/project/streamembed/) [data](https://huggingface.co/datasets/dayoon/ScreenMemEval)
 
 Dayoon Ko, **Yichuan Wang**, Soyeong Jeong, Joseph E. Gonzalez, Gunhee Kim, Sewon Min
 
