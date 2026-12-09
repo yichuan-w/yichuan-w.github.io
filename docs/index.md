@@ -12,7 +12,7 @@ I am a PhD candidate fortunate to be advised by **[Joseph E. Gonzalez](https://p
 
 During my undergraduate studies, I collaborated with **Prof. [Jinyang Li](http://www.news.cs.nyu.edu/~jinyang/)** at NYU and **Dr. [Minjie Wang](https://jermainewang.github.io/)** on projects related to scaling up GNN training. At SJTU, I was supervised by **Prof. [Quan Chen](https://www.cs.sjtu.edu.cn/~chen-quan/)** at SJTU. 
 
-I enjoy connecting with researchers and practitioners in the field. Feel free to reach out via email or [Twitter](https://twitter.com/YichuanM). For more details about my background, you can view my [CV](asset/CV/YichuanCV.pdf) and [Statement of Purpose](https://docdro.id/OvdjJ6Q) from my graduate school applications.
+I enjoy connecting with researchers and practitioners in the field. Feel free to reach out via email, WeChat (yichuanwang0324), or [Twitter](https://twitter.com/YichuanM). For more details about my background, you can view my [CV](asset/CV/YichuanCV.pdf) and [Statement of Purpose](https://docdro.id/OvdjJ6Q) from my graduate school applications.
 
 In my spare time, I contribute to open-source projects like [SGLang](https://github.com/sgl-project/sglang) and [torchtitan](https://github.com/pytorch/torchtitan).
 More recently, I have dedicated significant time to maintaining [LEANN](https://github.com/yichuan-w/LEANN) ![GitHub Repo stars](https://img.shields.io/github/stars/yichuan-w/LEANN?style=social), a system that manages every piece of your context on device and enables seamless interaction with LLMs. It has evolved from a research prototype into an open-source community project with over 20 active contributors.
@@ -22,12 +22,15 @@ I also maintain [PixelRAG](https://github.com/StarTrail-org/PixelRAG) ![GitHub R
 
 *:fontawesome-solid-inbox: Personal Email: [yichuanmistygrass@gmail.com](mailto:yichuanmistygrass@gmail.com)*
 
+*:fontawesome-brands-weixin: WeChat: yichuanwang0324*
+
 <span style="font-size:2em;">
   [:fontawesome-solid-envelope:](mailto:yichuanmistygrass@gmail.com)
   [:academicons-google-scholar:](https://scholar.google.com/citations?user=N96BY7AAAAAJ&hl=en)
   [:fontawesome-brands-github:](https://github.com/yichuan-w)
   [:fontawesome-brands-linkedin:](https://www.linkedin.com/in/yichuan-wang-7518b4225/)
   [:fontawesome-brands-twitter:](https://twitter.com/YichuanM)
+  [:fontawesome-brands-weixin:](#bio "WeChat: yichuanwang0324")
   [:academicons-cv:](asset/CV/YichuanCV.pdf) <!-- Your CV link -->
 </span>
 
@@ -131,7 +134,13 @@ Tiansheng Hu, **Yichuan Wang**, James V. Talwar, Nicholas Tomlin, Chen Zhao, Sew
 
 **Preprint**
 
-6.**DS SERVE: A Framework for Efficient and Scalable Neural Retrieval** [pdf](https://berkeley-large-rag.github.io/RAG-DS-Serve/assets/DS_SERVE_Camera_Ready.pdf) [website](https://berkeley-large-rag.github.io/RAG-DS-Serve/) [poster](asset/AAAI_Poster_Draft.pdf) [repo](https://github.com/Berkeley-Large-RAG/RAG-DS-Serve) ![GitHub Repo stars](https://img.shields.io/github/stars/Berkeley-Large-RAG/RAG-DS-Serve?style=social)
+6.**StreamEmbed: Real-Time Indexing from Pixels for Screenshot Retrieval** [pdf](https://arxiv.org/abs/2611.18516)
+
+Dayoon Ko, **Yichuan Wang**, Soyeong Jeong, Joseph E. Gonzalez, Gunhee Kim, Sewon Min
+
+**Preprint**
+
+7.**DS SERVE: A Framework for Efficient and Scalable Neural Retrieval** [pdf](https://berkeley-large-rag.github.io/RAG-DS-Serve/assets/DS_SERVE_Camera_Ready.pdf) [website](https://berkeley-large-rag.github.io/RAG-DS-Serve/) [poster](asset/AAAI_Poster_Draft.pdf) [repo](https://github.com/Berkeley-Large-RAG/RAG-DS-Serve) ![GitHub Repo stars](https://img.shields.io/github/stars/Berkeley-Large-RAG/RAG-DS-Serve?style=social)
 
 Jinjian Liu\*, **Yichuan Wang\***, Xinxi Lyu, Rulin Shao, Joseph E. Gonzalez, Matei Zaharia, Sewon Min
 
@@ -139,7 +148,7 @@ Jinjian Liu\*, **Yichuan Wang\***, Xinxi Lyu, Rulin Shao, Joseph E. Gonzalez, Ma
 
 **Accepted by AAAI 2026 Demo**
 
-7.**Locality-aware Fair Scheduling in LLM Serving** [pdf](https://arxiv.org/pdf/2501.14312) [poster](asset/DLPM(poster).pdf)
+8.**Locality-aware Fair Scheduling in LLM Serving** [pdf](https://arxiv.org/pdf/2501.14312) [poster](asset/DLPM(poster).pdf)
 
 Shiyi Cao\*, **Yichuan Wang\***, Ziming Mao, Pin-Lun Hsu, Liangsheng Yin, Tian Xia, Dacheng Li, Shu Liu, Yineng Zhang, Yang Zhou, Ying Sheng,  Joseph E. Gonzalez, Ion Stoica
 
@@ -147,7 +156,7 @@ Shiyi Cao\*, **Yichuan Wang\***, Ziming Mao, Pin-Lun Hsu, Liangsheng Yin, Tian X
 
 **Preprint**
 
-8.**DiskGNN: Bridging I/O Efficiency and Model Accuracy for Out-of-Core GNN Training** [pdf](asset/diskgnn_paper.pdf) [poster](asset/DiskGNN_poster_yichuan.pdf) [slides](asset/SIGMOD%20Research%202_DiskGNN.pdf)
+9.**DiskGNN: Bridging I/O Efficiency and Model Accuracy for Out-of-Core GNN Training** [pdf](asset/diskgnn_paper.pdf) [poster](asset/DiskGNN_poster_yichuan.pdf) [slides](asset/SIGMOD%20Research%202_DiskGNN.pdf)
 
 Renjie Liu\*, **Yichuan Wang\***, Xiao Yan, Zhenkun Cai, Minjie Wang, Haitian Jiang, Bo Tang, Jinyang Li
 
@@ -157,77 +166,93 @@ Renjie Liu\*, **Yichuan Wang\***, Xiao Yan, Zhenkun Cai, Minjie Wang, Haitian Ji
 
 ### Other Publications
 
-1.**FrontierCS 2: A Benchmark for Computer Science R&D** [pdf](https://arxiv.org/abs/2610.29932) [website](https://frontier-cs.org) [repo](https://github.com/FrontierCS/FrontierCS-2)
-
-FrontierCS Team
-
-**Preprint**
-
-2.**StreamEval: Evaluating Interactive Streaming Video Generation Models** [pdf](https://arxiv.org/abs/2610.28402) [leaderboard](https://streameval.ai)
-
-StreamEval Team
-
-**Preprint**
-
-3.**EasyPPO: Stabilizing the Critic Is Key** [pdf](https://arxiv.org/abs/2609.36802)
+1.**EasyPPO: Stabilizing the Critic Is Key** [pdf](https://arxiv.org/abs/2609.36802)
 
 Xuanyi Zhou, Qiuyang Mang, Huanzhi Mao, Dacheng Li, Wenhao Chai, Mayank Mishra, **Yichuan Wang**, Karthik Narasimhan, Alvin Cheung, Joseph E. Gonzalez
 
 **Preprint**
 
-4.**OARS: On Post-Training for Cost-Efficient Heterogeneous Multi-Agent Systems** [pdf](https://drive.google.com/file/d/1wlYecy_dbmyFPkUrH7NoL9MtbyFcKkgE/view)
+2.**OARS: On Post-Training for Cost-Efficient Heterogeneous Multi-Agent Systems** [pdf](https://drive.google.com/file/d/1wlYecy_dbmyFPkUrH7NoL9MtbyFcKkgE/view)
 
 Shang Yang, Zhichen Zeng, Shi Dong, **Yichuan Wang**, Siqi Chen, Junxian Guo, Joseph E. Gonzalez, Banghua Zhu, Song Han
 
 **Preprint**
 
-5.**Token Latency Fairness: Performance Isolation for Multi-Tenant LLM Serving** [pdf](https://arxiv.org/abs/2609.18112)
+3.**Token Latency Fairness: Performance Isolation for Multi-Tenant LLM Serving** [pdf](https://arxiv.org/abs/2609.18112)
 
 Dev Bali, Soujanya Ponnapalli, **Yichuan Wang**, Natacha Crooks, Scott Shenker, Matei Zaharia
 
 **Preprint**
 
-6.**What Does Better Retrieval Buy Coding Agents? A Cross-Level Study of Retrieval, Context Acquisition, and Issue Resolution** [workshop](https://realm-workshop.github.io/accepted_papers/)
+4.**What Does Better Retrieval Buy Coding Agents? A Cross-Level Study of Retrieval, Context Acquisition, and Issue Resolution** [workshop](https://realm-workshop.github.io/accepted_papers/)
 
 Jingzhuo Hu, Aakash Suresh, Zhifei Li, Hanchen Li, **Yichuan Wang**
 
-**EMNLP 2026 Workshop REALM** (non-archival poster)
+**EMNLP 2026 Workshop REALM**
 
-7.**FrontierSmith: Synthesizing Open-Ended Coding Problems at Scale** [pdf](https://arxiv.org/abs/2605.14445) [repo](https://github.com/FrontierCS/FrontierSmith)
+Advised this project
+
+5.**FrontierSmith: Synthesizing Open-Ended Coding Problems at Scale** [pdf](https://arxiv.org/abs/2605.14445) [repo](https://github.com/FrontierCS/FrontierSmith)
 
 FrontierCS Team
 
 **Accepted by NeurIPS 2026 (Spotlight)**
 
-8.**FrontierCS: Evolving Challenges for Evolving Intelligence** [pdf](https://arxiv.org/abs/2512.15699) [repo](https://github.com/FrontierCS/Frontier-CS) ![GitHub Repo stars](https://img.shields.io/github/stars/FrontierCS/Frontier-CS?style=social)
-
-FrontierCS Team
-
-**Accepted by ICML 2026**
-
-9.**Autellix: An Efficient Serving Engine for LLM Agents as General Programs** [pdf](https://arxiv.org/abs/2502.13965)
+6.**Autellix: An Efficient Serving Engine for LLM Agents as General Programs** [pdf](https://arxiv.org/abs/2502.13965)
 
 Michael Luo, Xiaoxiang Shi, Colin Cai, Tianjun Zhang, Justin Wong, **Yichuan Wang**, Chi Wang, Yanping Huang, Zhifeng Chen, Joseph E. Gonzalez, Ion Stoica
 
 **Accepted by NSDI 2026**
 
-10.**The Danger of Overthinking: Examining the Reasoning-Action Dilemma in Agentic Tasks** [pdf](https://www.arxiv.org/abs/2502.08235)
+7.**The Danger of Overthinking: Examining the Reasoning-Action Dilemma in Agentic Tasks** [pdf](https://www.arxiv.org/abs/2502.08235)
 
 Alejandro Cuadron, Dacheng Li, Wenjie Ma, Xingyao Wang, **Yichuan Wang**, Siyuan Zhuang, Shu Liu, Luis Gaspar Schroeder, Tian Xia, Huanzhi Mao, Nicholas Thumiger, Aditya Desai, Ion Stoica, Ana Klimovic, Graham Neubig, Joseph E. Gonzalez
 
 **Preprint**
 
-11.**Forming Scalable, Convergent GNN Layers that Minimize a Sampling-Based Energy** [pdf](https://arxiv.org/abs/2310.12457)
+8.**Forming Scalable, Convergent GNN Layers that Minimize a Sampling-Based Energy** [pdf](https://arxiv.org/abs/2310.12457)
 
 Haitian Jiang, Renjie Liu, Zengfeng Huang, **Yichuan Wang**, Xiao Yan, Zhenkun Cai, Minjie Wang, David Wipf
 
 **Accepted by ICLR 2025**
 
-12.**Optimizing Dynamic Neural Networks with Brainstorm**  [pdf](https://www.usenix.org/system/files/osdi23-cui.pdf)
+9.**Optimizing Dynamic Neural Networks with Brainstorm**  [pdf](https://www.usenix.org/system/files/osdi23-cui.pdf)
 
 Weihao Cui, Zhenhua Han, Lingji Ouyang, **Yichuan Wang**, Ningxin Zheng, Lingxiao Ma, Yuqing Yang, Fan Yang, Jilong Xue, Lili Qiu, Lidong Zhou, Quan Chen, Haisheng Tan, Minyi Guo. 
 
 **Accepted by OSDI 2023**
+
+### Evaluation & Benchmarks (Team Efforts)
+
+1.**Fantastic ML Discoveries and Where to Find Them: Expert-Verified Evaluation of Agents at the Frontier of ML Research** [pdf](https://arxiv.org/abs/2612.03329)
+
+Bohan Lyu, Hengyu Fu, Zhifei Li, et al. (75 authors, including **Yichuan Wang**)
+
+**Preprint**
+
+2.**Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?** [pdf](https://mini-frontier-lab.ai/paper/) [website](https://mini-frontier-lab.ai/) [repo](https://github.com/facebookresearch/Mini-Frontier-Lab)
+
+Jiacheng Zhu, Yuxiang Wei, Fred Zhang, Kilian Lieret, John Yang, **Yichuan Wang**, Zhifei Li, et al. (25 authors)
+
+**Preprint**
+
+3.**FrontierCS 2: A Benchmark for Computer Science R&D** [pdf](https://arxiv.org/abs/2610.29932) [website](https://frontier-cs.org) [repo](https://github.com/FrontierCS/FrontierCS-2)
+
+FrontierCS Team
+
+**Preprint**
+
+4.**StreamEval: Evaluating Interactive Streaming Video Generation Models** [pdf](https://arxiv.org/abs/2610.28402) [leaderboard](https://streameval.ai)
+
+StreamEval Team
+
+**Preprint**
+
+5.**FrontierCS: Evolving Challenges for Evolving Intelligence** [pdf](https://arxiv.org/abs/2512.15699) [repo](https://github.com/FrontierCS/Frontier-CS) ![GitHub Repo stars](https://img.shields.io/github/stars/FrontierCS/Frontier-CS?style=social)
+
+FrontierCS Team
+
+**Accepted by ICML 2026**
 
 ## Services
 - [2026] ACM CAIS 2026 Workshop AID-Wild Reviewer
@@ -267,6 +292,10 @@ I like playing basketball! (But unfortunately, it seems that there aren't any go
 ## Blog Posts
 
 Here are my thoughts and comments on various research papers and topics in systems and ML, along with practical lessons learned from my development experience:
+
+### Selected Blog Posts
+- [Zero-KL RL: Defending Against the Training-Inference Numeric Mismatch in RL (Especially Linear Attention) — and Whether It Helps Async RL](/blog/GDN-train-inference-mismatch-asyncRL) - Aug 2026. Driving the trainer/generator logprob gap to exactly zero for linear attention, and measuring what it buys under async RL. **130k+ views** ([thread](https://x.com/YichuanM/status/2085463113189802207), [code](https://github.com/yichuan-w/torchtitan-batch-invarient-GDN)); presented in an invited talk at MiniMax.
+- [Beyond Score Centering: What Else Can We Optimize in Async RL?](https://sky-posttrain.github.io/score-centering-async-rl/) - Nov 2026. Our first study of how RL algorithms behave under async training ([code](https://github.com/yichuan-w/Async-RL-Science)); presented in an invited talk at MiniMax.
 
 ### Research Vision
 - [Rethinking the Search Stack for the AI Era](/blog/build-search-engine-for-AI) - Why we need to move beyond traditional search APIs for LLM agents and build native retrieval stacks.
