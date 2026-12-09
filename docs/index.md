@@ -175,49 +175,55 @@ Xuanyi Zhou, Qiuyang Mang, Huanzhi Mao, Dacheng Li, Wenhao Chai, Mayank Mishra, 
 
 **Preprint**
 
-4.**Token Latency Fairness: Performance Isolation for Multi-Tenant LLM Serving** [pdf](https://arxiv.org/abs/2609.18112)
+4.**OARS: On Post-Training for Cost-Efficient Heterogeneous Multi-Agent Systems** [pdf](https://drive.google.com/file/d/1wlYecy_dbmyFPkUrH7NoL9MtbyFcKkgE/view)
+
+Shang Yang, Zhichen Zeng, Shi Dong, **Yichuan Wang**, Siqi Chen, Junxian Guo, Joseph E. Gonzalez, Banghua Zhu, Song Han
+
+**Preprint**
+
+5.**Token Latency Fairness: Performance Isolation for Multi-Tenant LLM Serving** [pdf](https://arxiv.org/abs/2609.18112)
 
 Dev Bali, Soujanya Ponnapalli, **Yichuan Wang**, Natacha Crooks, Scott Shenker, Matei Zaharia
 
 **Preprint**
 
-5.**What Does Better Retrieval Buy Coding Agents? A Cross-Level Study of Retrieval, Context Acquisition, and Issue Resolution** [workshop](https://realm-workshop.github.io/accepted_papers/)
+6.**What Does Better Retrieval Buy Coding Agents? A Cross-Level Study of Retrieval, Context Acquisition, and Issue Resolution** [workshop](https://realm-workshop.github.io/accepted_papers/)
 
 Jingzhuo Hu, Aakash Suresh, Zhifei Li, Hanchen Li, **Yichuan Wang**
 
 **EMNLP 2026 Workshop REALM** (non-archival poster)
 
-6.**FrontierSmith: Synthesizing Open-Ended Coding Problems at Scale** [pdf](https://arxiv.org/abs/2605.14445) [repo](https://github.com/FrontierCS/FrontierSmith)
+7.**FrontierSmith: Synthesizing Open-Ended Coding Problems at Scale** [pdf](https://arxiv.org/abs/2605.14445) [repo](https://github.com/FrontierCS/FrontierSmith)
 
 FrontierCS Team
 
 **Accepted by NeurIPS 2026 (Spotlight)**
 
-7.**FrontierCS: Evolving Challenges for Evolving Intelligence** [pdf](https://arxiv.org/abs/2512.15699) [repo](https://github.com/FrontierCS/Frontier-CS) ![GitHub Repo stars](https://img.shields.io/github/stars/FrontierCS/Frontier-CS?style=social)
+8.**FrontierCS: Evolving Challenges for Evolving Intelligence** [pdf](https://arxiv.org/abs/2512.15699) [repo](https://github.com/FrontierCS/Frontier-CS) ![GitHub Repo stars](https://img.shields.io/github/stars/FrontierCS/Frontier-CS?style=social)
 
 FrontierCS Team
 
 **Accepted by ICML 2026**
 
-8.**Autellix: An Efficient Serving Engine for LLM Agents as General Programs** [pdf](https://arxiv.org/abs/2502.13965)
+9.**Autellix: An Efficient Serving Engine for LLM Agents as General Programs** [pdf](https://arxiv.org/abs/2502.13965)
 
 Michael Luo, Xiaoxiang Shi, Colin Cai, Tianjun Zhang, Justin Wong, **Yichuan Wang**, Chi Wang, Yanping Huang, Zhifeng Chen, Joseph E. Gonzalez, Ion Stoica
 
 **Accepted by NSDI 2026**
 
-9.**The Danger of Overthinking: Examining the Reasoning-Action Dilemma in Agentic Tasks** [pdf](https://www.arxiv.org/abs/2502.08235)
+10.**The Danger of Overthinking: Examining the Reasoning-Action Dilemma in Agentic Tasks** [pdf](https://www.arxiv.org/abs/2502.08235)
 
 Alejandro Cuadron, Dacheng Li, Wenjie Ma, Xingyao Wang, **Yichuan Wang**, Siyuan Zhuang, Shu Liu, Luis Gaspar Schroeder, Tian Xia, Huanzhi Mao, Nicholas Thumiger, Aditya Desai, Ion Stoica, Ana Klimovic, Graham Neubig, Joseph E. Gonzalez
 
 **Preprint**
 
-10.**Forming Scalable, Convergent GNN Layers that Minimize a Sampling-Based Energy** [pdf](https://arxiv.org/abs/2310.12457)
+11.**Forming Scalable, Convergent GNN Layers that Minimize a Sampling-Based Energy** [pdf](https://arxiv.org/abs/2310.12457)
 
 Haitian Jiang, Renjie Liu, Zengfeng Huang, **Yichuan Wang**, Xiao Yan, Zhenkun Cai, Minjie Wang, David Wipf
 
 **Accepted by ICLR 2025**
 
-11.**Optimizing Dynamic Neural Networks with Brainstorm**  [pdf](https://www.usenix.org/system/files/osdi23-cui.pdf)
+12.**Optimizing Dynamic Neural Networks with Brainstorm**  [pdf](https://www.usenix.org/system/files/osdi23-cui.pdf)
 
 Weihao Cui, Zhenhua Han, Lingji Ouyang, **Yichuan Wang**, Ningxin Zheng, Lingxiao Ma, Yuqing Yang, Fan Yang, Jilong Xue, Lili Qiu, Lidong Zhou, Quan Chen, Haisheng Tan, Minyi Guo. 
 
@@ -238,8 +244,8 @@ Weihao Cui, Zhenhua Han, Lingji Ouyang, **Yichuan Wang**, Ningxin Zheng, Lingxia
 - [11/2026] **MiniMax** - Async RL and the Training-Inference Mismatch, based on my blog posts [Beyond Score Centering: What Else Can We Optimize in Async RL?](https://sky-posttrain.github.io/score-centering-async-rl/) and [Defending Against the Training-Inference Numeric Mismatch in RL](/blog/GDN-train-inference-mismatch-asyncRL)
 - [10/2026] **PyTorch Conference 2026** - [Agentic RL Training in PyTorch](https://events.linuxfoundation.org/pytorch-conference-north-america/program/schedule/?id=1256335) (with Shuhua Yu) [[Video]](https://www.youtube.com/watch?v=dOTxc4-EqmE)
 - [05/2026] **MLSys 2026, Best Paper Session** - [LEANN: A Low-Storage Vector Index](https://mlsys.org/virtual/2026/oral/3786) [[Slides]](https://mlsys.org/media/mlsys-2026/Slides/3786_vlIWXsd.pdf)
-- [05/2026] **Sky Retreat** - [PixelRAG: Web Screenshots Beat Text for Retrieval-Augmented Generation](https://github.com/StarTrail-org/PixelRAG)
-- [01/2026] **Sky Winter Retreat** - [LEANN: A Low-Storage Vector Index](https://github.com/yichuan-w/LEANN)
+- [05/2026] **Sky Retreat** - [PixelRAG: Retrieval and Reading in Pixel Space over Millions of Web Screenshots](https://github.com/StarTrail-org/PixelRAG) [[Video]](https://www.youtube.com/watch?v=TU_BRALzrDg)
+- [01/2026] **Sky Winter Retreat** - [LEANN: Towards Lightweight Vector Search and RAG Everything on PC](https://github.com/yichuan-w/LEANN) [[Video]](https://www.youtube.com/watch?v=920S693B6L8)
 - [10/2025] **Lightspeed interview** - LEANN: Towards Lightweight Vector Search and RAG Everything on PC
 - [09/2025] **Bytedance Data Team** - [LEANN: Towards Lightweight Vector Search and RAG Everything on PC](https://docs.google.com/presentation/d/1JTiob6NWVzC_irqY0W9_fpnnYS-Ns6msh_O2IIXmOD8/edit?slide=id.g37d4d20d110_0_22#slide=id.g37d4d20d110_0_22)
 - [07/2025] **SIGMOD 2025** - [DiskGNN: Bridging I/O Efficiency and Model Accuracy for Out-of-Core GNN Training](https://docs.google.com/presentation/d/1QBVBRG2H1SIQPHLdntPPqw8rfbBgbNgnkqxfUW4kGSQ/edit?slide=id.g3aed71a66f8_2_75#slide=id.g3aed71a66f8_2_75)
