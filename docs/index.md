@@ -235,6 +235,11 @@ Weihao Cui, Zhenhua Han, Lingji Ouyang, **Yichuan Wang**, Ningxin Zheng, Lingxia
 - [04/2024] USENIX ATC'24  Artifact Evaluation Committee 	
 
 ## Invited Talks
+- [11/2026] **MiniMax** - Async RL and the Training-Inference Mismatch, based on my blog posts [Beyond Score Centering: What Else Can We Optimize in Async RL?](https://sky-posttrain.github.io/score-centering-async-rl/) and [Defending Against the Training-Inference Numeric Mismatch in RL](/blog/GDN-train-inference-mismatch-asyncRL)
+- [10/2026] **PyTorch Conference 2026** - [Agentic RL Training in PyTorch](https://events.linuxfoundation.org/pytorch-conference-north-america/program/schedule/?id=1256335) (with Shuhua Yu) [[Video]](https://www.youtube.com/watch?v=dOTxc4-EqmE)
+- [05/2026] **MLSys 2026, Best Paper Session** - [LEANN: A Low-Storage Vector Index](https://mlsys.org/virtual/2026/oral/3786) [[Slides]](https://mlsys.org/media/mlsys-2026/Slides/3786_vlIWXsd.pdf)
+- [05/2026] **Sky Retreat** - [PixelRAG: Web Screenshots Beat Text for Retrieval-Augmented Generation](https://github.com/StarTrail-org/PixelRAG)
+- [01/2026] **Sky Winter Retreat** - [LEANN: A Low-Storage Vector Index](https://github.com/yichuan-w/LEANN)
 - [10/2025] **Lightspeed interview** - LEANN: Towards Lightweight Vector Search and RAG Everything on PC
 - [09/2025] **Bytedance Data Team** - [LEANN: Towards Lightweight Vector Search and RAG Everything on PC](https://docs.google.com/presentation/d/1JTiob6NWVzC_irqY0W9_fpnnYS-Ns6msh_O2IIXmOD8/edit?slide=id.g37d4d20d110_0_22#slide=id.g37d4d20d110_0_22)
 - [07/2025] **SIGMOD 2025** - [DiskGNN: Bridging I/O Efficiency and Model Accuracy for Out-of-Core GNN Training](https://docs.google.com/presentation/d/1QBVBRG2H1SIQPHLdntPPqw8rfbBgbNgnkqxfUW4kGSQ/edit?slide=id.g3aed71a66f8_2_75#slide=id.g3aed71a66f8_2_75)
