@@ -221,48 +221,39 @@ Weihao Cui, Zhenhua Han, Lingji Ouyang, **Yichuan Wang**, Ningxin Zheng, Lingxia
 
 **Accepted by OSDI 2023**
 
-### Evaluation & Benchmarks
-
-1.**Fantastic ML Discoveries and Where to Find Them: Expert-Verified Evaluation of Agents at the Frontier of ML Research** [pdf](https://arxiv.org/abs/2612.03329)
+10.**Fantastic ML Discoveries and Where to Find Them: Expert-Verified Evaluation of Agents at the Frontier of ML Research** [pdf](https://arxiv.org/abs/2612.03329)
 
 Bohan Lyu, Hengyu Fu, Zhifei Li, et al. (75 authors, including **Yichuan Wang**)
 
 **Preprint**
 
-2.**Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?** [pdf](https://mini-frontier-lab.ai/paper/) [website](https://mini-frontier-lab.ai/) [repo](https://github.com/facebookresearch/Mini-Frontier-Lab)
+11.**Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?** [pdf](https://mini-frontier-lab.ai/paper/) [website](https://mini-frontier-lab.ai/) [repo](https://github.com/facebookresearch/Mini-Frontier-Lab)
 
 Jiacheng Zhu, Yuxiang Wei, Fred Zhang, Kilian Lieret, John Yang, **Yichuan Wang**, Zhifei Li, et al. (25 authors)
 
 **Preprint**
 
-3.**FrontierCS 2: A Benchmark for Computer Science R&D** [pdf](https://arxiv.org/abs/2610.29932) [website](https://frontier-cs.org) [repo](https://github.com/FrontierCS/FrontierCS-2)
+12.**FrontierCS 2: A Benchmark for Computer Science R&D** [pdf](https://arxiv.org/abs/2610.29932) [website](https://frontier-cs.org) [repo](https://github.com/FrontierCS/FrontierCS-2)
 
 FrontierCS Team
 
 **Preprint**
 
-4.**StreamEval: Evaluating Interactive Streaming Video Generation Models** [pdf](https://arxiv.org/abs/2610.28402) [leaderboard](https://streameval.ai)
+13.**StreamEval: Evaluating Interactive Streaming Video Generation Models** [pdf](https://arxiv.org/abs/2610.28402) [leaderboard](https://streameval.ai)
 
 StreamEval Team
 
 **Preprint**
 
-5.**FrontierCS: Evolving Challenges for Evolving Intelligence** [pdf](https://arxiv.org/abs/2512.15699) [repo](https://github.com/FrontierCS/Frontier-CS) ![GitHub Repo stars](https://img.shields.io/github/stars/FrontierCS/Frontier-CS?style=social)
+14.**FrontierCS: Evolving Challenges for Evolving Intelligence** [pdf](https://arxiv.org/abs/2512.15699) [repo](https://github.com/FrontierCS/Frontier-CS) ![GitHub Repo stars](https://img.shields.io/github/stars/FrontierCS/Frontier-CS?style=social)
 
 FrontierCS Team
 
 **Accepted by ICML 2026**
 
-## Services
-- [2026] ACM CAIS 2026 Workshop AID-Wild Reviewer
-- [2026] NeurIPS 2026 Conference Reviewer
-- [2026] ICML 2026 Workshop EMM-QA Reviewer
-- [04/2025] SIGMOD'25 Artifact Evaluation Committee
-- [03/2025] MLsys'25 Artifact Evaluation Committee
-- [02/2025] Eurosys'25 Artifact Evaluation Committee
-- [07/2024] SIGCOMM'24 Artifact Evaluation Committee
-- [04/2024] OSDI'24  Artifact Evaluation Committee 
-- [04/2024] USENIX ATC'24  Artifact Evaluation Committee 	
+## Selected Blog Posts
+- [Zero-KL RL: Defending Against the Training-Inference Numeric Mismatch in RL (Especially Linear Attention) — and Whether It Helps Async RL](/blog/GDN-train-inference-mismatch-asyncRL) - Aug 2026. Driving the trainer/generator logprob gap to exactly zero for linear attention, and measuring what it buys under async RL. **130k+ views** ([thread](https://x.com/YichuanM/status/2085463113189802207), [code](https://github.com/yichuan-w/torchtitan-batch-invarient-GDN)); presented in an invited talk at MiniMax.
+- [Beyond Score Centering: What Else Can We Optimize in Async RL?](https://sky-posttrain.github.io/score-centering-async-rl/) - Nov 2026. Our first study of how RL algorithms behave under async training ([thread](https://x.com/YichuanM/status/2122407135162282346), [code](https://github.com/yichuan-w/Async-RL-Science)); presented in an invited talk at MiniMax.
 
 ## Invited Talks
 - [11/2026] **MiniMax** - Async RL and the Training-Inference Mismatch, based on my blog posts [Beyond Score Centering: What Else Can We Optimize in Async RL?](https://sky-posttrain.github.io/score-centering-async-rl/) and [Defending Against the Training-Inference Numeric Mismatch in RL](/blog/GDN-train-inference-mismatch-asyncRL)
@@ -285,6 +276,17 @@ FrontierCS Team
 - [Zhifei Li](https://zhifei.li/) → Princeton CS PhD
 - Jinjian Liu → UIUC MSCS
 
+## Services
+- [2026] ACM CAIS 2026 Workshop AID-Wild Reviewer
+- [2026] NeurIPS 2026 Conference Reviewer
+- [2026] ICML 2026 Workshop EMM-QA Reviewer
+- [04/2025] SIGMOD'25 Artifact Evaluation Committee
+- [03/2025] MLsys'25 Artifact Evaluation Committee
+- [02/2025] Eurosys'25 Artifact Evaluation Committee
+- [07/2024] SIGCOMM'24 Artifact Evaluation Committee
+- [04/2024] OSDI'24  Artifact Evaluation Committee 
+- [04/2024] USENIX ATC'24  Artifact Evaluation Committee 	
+
 ## Misc/Hobbies
 
 I like playing basketball! (But unfortunately, it seems that there aren't any good basketball courts near Berkeley.) So now, I might (or rather, I can only) play more badminton(I still enjoy). Besides that, I've been an NBA fan for 15 years, and I like Chris Paul! In recent years, I've also become very interested in the Premier League(I love Manchester City, come on Blue Moon!). If you share the same interests, we should chat/hang out!
@@ -292,10 +294,6 @@ I like playing basketball! (But unfortunately, it seems that there aren't any go
 ## Blog Posts
 
 Here are my thoughts and comments on various research papers and topics in systems and ML, along with practical lessons learned from my development experience:
-
-### Selected Blog Posts
-- [Zero-KL RL: Defending Against the Training-Inference Numeric Mismatch in RL (Especially Linear Attention) — and Whether It Helps Async RL](/blog/GDN-train-inference-mismatch-asyncRL) - Aug 2026. Driving the trainer/generator logprob gap to exactly zero for linear attention, and measuring what it buys under async RL. **130k+ views** ([thread](https://x.com/YichuanM/status/2085463113189802207), [code](https://github.com/yichuan-w/torchtitan-batch-invarient-GDN)); presented in an invited talk at MiniMax.
-- [Beyond Score Centering: What Else Can We Optimize in Async RL?](https://sky-posttrain.github.io/score-centering-async-rl/) - Nov 2026. Our first study of how RL algorithms behave under async training ([thread](https://x.com/YichuanM/status/2122407135162282346), [code](https://github.com/yichuan-w/Async-RL-Science)); presented in an invited talk at MiniMax.
 
 ### Research Vision
 - [Rethinking the Search Stack for the AI Era](/blog/build-search-engine-for-AI) - Why we need to move beyond traditional search APIs for LLM agents and build native retrieval stacks.
@@ -328,5 +326,3 @@ Here are my thoughts and comments on various research papers and topics in syste
 </details>
 
 *[See all blog posts →](/blog)*
-
-
