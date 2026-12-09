@@ -277,9 +277,11 @@ FrontierCS Team
 - Jinjian Liu → UIUC MSCS
 
 ## Services
-- [2026] ACM CAIS 2026 Workshop AID-Wild Reviewer
+- [2026] ICLR 2027 Conference Reviewer
 - [2026] NeurIPS 2026 Conference Reviewer
+- [2026] ICML 2026 Conference Reviewer
 - [2026] ICML 2026 Workshop EMM-QA Reviewer
+- [2026] ACM CAIS 2026 Workshop AID-Wild Reviewer
 - [04/2025] SIGMOD'25 Artifact Evaluation Committee
 - [03/2025] MLsys'25 Artifact Evaluation Committee
 - [02/2025] Eurosys'25 Artifact Evaluation Committee
