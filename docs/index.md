@@ -223,7 +223,7 @@ Weihao Cui, Zhenhua Han, Lingji Ouyang, **Yichuan Wang**, Ningxin Zheng, Lingxia
 
 **Accepted by OSDI 2023**
 
-### Evaluation & Benchmarks (Team Efforts)
+### Evaluation & Benchmarks
 
 1.**Fantastic ML Discoveries and Where to Find Them: Expert-Verified Evaluation of Agents at the Frontier of ML Research** [pdf](https://arxiv.org/abs/2612.03329)
 
@@ -296,7 +296,7 @@ Here are my thoughts and comments on various research papers and topics in syste
 
 ### Selected Blog Posts
 - [Zero-KL RL: Defending Against the Training-Inference Numeric Mismatch in RL (Especially Linear Attention) — and Whether It Helps Async RL](/blog/GDN-train-inference-mismatch-asyncRL) - Aug 2026. Driving the trainer/generator logprob gap to exactly zero for linear attention, and measuring what it buys under async RL. **130k+ views** ([thread](https://x.com/YichuanM/status/2085463113189802207), [code](https://github.com/yichuan-w/torchtitan-batch-invarient-GDN)); presented in an invited talk at MiniMax.
-- [Beyond Score Centering: What Else Can We Optimize in Async RL?](https://sky-posttrain.github.io/score-centering-async-rl/) - Nov 2026. Our first study of how RL algorithms behave under async training ([code](https://github.com/yichuan-w/Async-RL-Science)); presented in an invited talk at MiniMax.
+- [Beyond Score Centering: What Else Can We Optimize in Async RL?](https://sky-posttrain.github.io/score-centering-async-rl/) - Nov 2026. Our first study of how RL algorithms behave under async training ([thread](https://x.com/YichuanM/status/2122407135162282346), [code](https://github.com/yichuan-w/Async-RL-Science)); presented in an invited talk at MiniMax.
 
 ### Research Vision
 - [Rethinking the Search Stack for the AI Era](/blog/build-search-engine-for-AI) - Why we need to move beyond traditional search APIs for LLM agents and build native retrieval stacks.
