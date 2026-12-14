@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+  {{ super() }}
+  {% if page and page.meta.scholar %}
+    <meta name="citation_title" content="{{ page.meta.title | e }}">
+    {% for author in page.meta.scholar.authors %}
+    <meta name="citation_author" content="{{ author | e }}">
+    {% endfor %}
+    <meta name="citation_publication_date" content="{{ page.meta.scholar.publication_date | e }}">
+    <meta name="citation_fulltext_html_url" content="{{ page.meta.scholar.url | e }}">
+    <link rel="canonical" href="{{ page.meta.scholar.url | e }}">
+  {% endif %}
+{% endblock %}

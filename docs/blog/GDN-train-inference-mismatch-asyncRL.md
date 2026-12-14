@@ -2,6 +2,12 @@
 title: "Defending Against the Training–Inference Numeric Mismatch in RL (Especially Linear Attention) — and Whether It Helps Async RL"
 date: 2026-08-01
 comments: true
+scholar:
+  authors:
+    - Yichuan Wang
+    - the TorchTitan team
+  publication_date: "2026/08"
+  url: "https://yichuan-w.github.io/blog/GDN-train-inference-mismatch-asyncRL/"
 ---
 
 # Defending Against the Training–Inference Numeric Mismatch in RL (Especially Linear Attention) — and Whether It Helps Async RL
