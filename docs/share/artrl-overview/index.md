@@ -1,24 +1,22 @@
 # ArtRL Overview: launch thread draft
 
+Each tweet's first ~280 characters show on mobile before "Show more"; the key point of every tweet sits in that part.
+
 ---
 
-## 1/8 🎬 video (46 s launch film; poster frame below)
+## 1/8 🎬 video (46 s launch film; first frame below)
 
-![poster](artrl-film-46s-poster.jpg)
+![poster](artrl-film-46s-thumb.jpg)
 
-New paper 🧵: 🎨 ArtRL, making your agentic RL run infinitely ♾️
+New paper 🧵 ArtRL: making your agentic RL run infinitely ♾️
 
-fixed task pools saturate, and RL plateaus. in ArtRL, coding agents read the rollouts and rewrite every task (instruction, environment, verifier) to be harder or easier while RL runs.
+RL alone takes Qwen3.5-9B from 22.2 → 40.2% on Terminal-Bench 2.1, a new open-source SOTA at 9B. 122B-A10B: 42.9 → 56.0%.
 
-🏆 new open-source SOTA at 9B on Terminal-Bench 2.1: 22.2 → 40.2%
-📈 scales to 122B-A10B: 42.9 → 56.0%
-🔌 plugs into any RL loop with 0 extra wall-clock
-
-a concrete step toward recursive self-improvement 🔁
+the trick: when a task stops teaching, coding agents read the rollouts and rewrite it, harder or easier, while RL runs. it plugs into any RL loop with 0 extra wall-clock, a concrete step toward recursive self-improvement.
 
 w/ UC Berkeley × Meta Superintelligence Labs × Princeton
-🌐 artrl.ai
-💻 github.com/facebookresearch/ArtRL
+artrl.ai
+github.com/facebookresearch/ArtRL
 
 ---
 
@@ -26,10 +24,10 @@ w/ UC Berkeley × Meta Superintelligence Labs × Princeton
 
 2/8 why? a fixed task pool dies at both ends.
 
-too easy: the policy soon passes every attempt. zero signal, and these tasks saturate fast.
+too easy: every attempt passes. zero signal.
 too hard or broken: every attempt fails. zero signal, forever.
 
-curriculum, filtering, and reordering only reshuffle the tasks you already have. none of them can make a task harder than your hardest one.
+filtering and curricula only reshuffle the tasks you have. none of them can make a task harder than your hardest one.
 
 ---
 
@@ -37,13 +35,9 @@ curriculum, filtering, and reordering only reshuffle the tasks you already have.
 
 ![overview](overview_tweet.png)
 
-3/8 our take: an all-pass or all-fail group gives zero gradient, but its traces still show where the policy gets stuck or how it breezes through.
+3/8 our take: all-pass/all-fail groups give zero gradient, but their traces show where the policy gets stuck or breezes through.
 
-so a coding agent reads them and rewrites the task harder or easier. we give it a recipe:
-1️⃣ trace-guided rewriting
-2️⃣ two-level memory: sets how much harder or easier
-3️⃣ decoupled verification: a 2nd agent writes the verifier without seeing the solution
-4️⃣ async refresh: 0 extra wall-clock, 5× faster than synchronous rewriting, plugs into any modern RL stack
+so coding agents read them and rewrite the task, with four pieces: trace-guided rewriting, two-level memory, decoupled verification, and async refresh: 0 extra wall-clock, 5× faster than synchronous rewriting, plugs into any modern RL stack.
 
 ---
 
@@ -51,14 +45,12 @@ so a coding agent reads them and rewrites the task harder or easier. we give it 
 
 ![lineage](lineage_diff.png)
 
-4/8 what does a rewrite actually look like? take one seed: fix an off-by-one in a C IPv4 checksum. 9B solves it 12/12, and fixed-task RL keeps it at 12/12 forever.
+4/8 what does a rewrite look like? seed: an off-by-one bug in a C IPv4 checksum. 9B solves it 12/12: no signal for fixed-task RL.
 
-ArtRL makes it harder 3 times, each time closer to real software:
-• the code must survive GCC strict aliasing at -O2/-O3 → 8/12
-• a stored checksum of 0xFFFF must count as valid → 2/12
-• it must parse variable-length IP options
-
-each time the policy climbs back.
+ArtRL makes it harder 3 times; each time the policy climbs back:
+• survive strict aliasing at -O2/-O3
+• accept a 0xFFFF checksum
+• parse IP options
 
 ---
 
@@ -66,13 +58,11 @@ each time the policy climbs back.
 
 ![main results](main_results_2x2.png)
 
-5/8 does it scale? yes. 1,235 seed tasks, RL only, no SFT, Terminal-Bench 2.1 avg@5:
+5/8 does it scale? yes: 1.7–2× the gain of fixed-task RL at every size (RL only, Terminal-Bench 2.1):
 
-• 9B: 22.2 → 40.2 (fixed-task RL 31.0). Tmax-9B, trained on 15K tasks, gets 26.5
+• 9B: 22.2 → 40.2 (fixed 31.0; Tmax-9B with 15K tasks: 26.5)
 • 35B-A3B: 31.7 → 46.1 (fixed 39.6), above the 122B base
 • 122B-A10B: 42.9 → 56.0 (fixed 50.8)
-
-1.7–2× the gain of fixed-task RL at every scale. fixed-task RL stalls, and ArtRL keeps climbing 📈
 
 ---
 
@@ -80,16 +70,13 @@ each time the policy climbs back.
 
 ![generalization](gen_unified.png)
 
-6/8 but does it just overfit to LLM-written tasks? no.
+6/8 overfitting to LLM-written tasks? no. trained only on terminal tasks, 9B still gains:
 
-trained only on terminal tasks, 9B still gains on held-out benchmarks:
-• SWE-bench Pro V2: 57.2 (fixed 54.1, base 40.3)
-• AutomationBench: 21.7 (16.2 / 10.6)
-• AIME 25: 93.9 (88.3) 👀 it learns to check its math with Python
-
-across 4 harnesses it never trained in (OpenHands, mini-SWE-agent, Claude Code, Codex), it beats fixed-task RL by +5 to +11.
-
-it also hacks less: 0 hacks on Impossible-LiveCodeBench, and under half fixed-task RL's attempted-hack rate 🛡️
+• SWE-bench Pro V2: 40.3 → 57.2 (fixed 54.1)
+• AutomationBench: 10.6 → 21.7 (fixed 16.2)
+• AIME 25: 93.9 (fixed 88.3)
+• 4 unseen harnesses: +5 to +11
+• 0 successful reward hacks
 
 ---
 
@@ -97,23 +84,22 @@ it also hacks less: 0 hacks on Impossible-LiveCodeBench, and under half fixed-ta
 
 ![code](video_code_frame.png)
 
-7/8 all code is open ⬇️ plug ArtRL into your RL loop in a few lines: TorchTitan, Tinker, veRL, TRL, OpenRLHF, or your own. you can try a full loop for $0 on Tinker's free tier.
+7/8 all code is open. plug ArtRL into any RL loop in a few lines (TorchTitan, Tinker, veRL, TRL, OpenRLHF, or your own), or try it for $0 on Tinker's free tier.
 
-📄 paper: arxiv.org/abs/XXXX.XXXXX
-💻 code: github.com/facebookresearch/ArtRL
-🌐 homepage: artrl.ai
+paper: arxiv.org/abs/XXXX.XXXXX
+code: github.com/facebookresearch/ArtRL
 
-what would you plug it into? tell us below 👇
+what would you plug it into?
 
 ---
 
 ## 8/8 (no image; or the video's end card `video_end_frame.png`)
 
-8/8 ArtRL is joint work with amazing folks at UC Berkeley @berkeley_ai @BerkeleySky, Meta Superintelligence Labs @metaai & Princeton 🙏
+8/8 the big picture: rollouts say much more than a 0/1 reward. feeding that signal back into better tasks is unstoppable: weights and tasks should co-evolve. agents roll out, agents write the next tasks. that's the road to RSI.
+
+joint work with amazing folks at UC Berkeley @berkeley_ai @BerkeleySky, Meta Superintelligence Labs @metaai & Princeton 🙏
 
 @andylizf @fangz_zzu @JiachengZhu_ML @shuhuayu_ @__tianyu Davide Italiano, Ravi Netravali, @tri_dao @AlexGDimakis @istoica05 @matei_zaharia @profjoeyg
-
-rollouts say much more than a 0/1 reward. feeding that signal back into better tasks is unstoppable: weights and tasks should co-evolve. agents roll out, agents write the next tasks. that's the road to RSI 🔁
 
 ---
 
