@@ -91,7 +91,7 @@ it also hacks less: 0 hacks on Impossible-LiveCodeBench, and under half fixed-ta
 
 ![code](video_code_frame.png)
 
-7/8 all code is open. plug ArtRL into your RL loop in a few lines: TorchTitan, Tinker, veRL, TRL, OpenRLHF, or your own. you can try a full loop for $0 on Tinker's free tier.
+7/8 all code is open, including the async RL stack we built from scratch on TorchTitan. you can also plug ArtRL into any RL loop in a few lines: Tinker, veRL, TRL, OpenRLHF, or your own. you can try a full loop for $0 on Tinker's free tier.
 
 paper: arxiv.org/abs/2612.21970
 code: github.com/facebookresearch/ArtRL
