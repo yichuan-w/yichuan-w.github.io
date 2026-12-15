@@ -15,7 +15,7 @@ RL alone takes Qwen3.5-9B from 22.2 → 40.2% on Terminal-Bench 2.1, a new open-
 the trick: when a task stops teaching, coding agents read the rollouts and rewrite it, harder or easier, while RL runs. it plugs into any RL loop with 0 extra wall-clock, a concrete step toward recursive self-improvement.
 
 w/ UC Berkeley × Meta Superintelligence Labs × Princeton
-artrl.ai
+🌐 homepage: ArtRL.ai
 
 ---
 
