@@ -169,25 +169,33 @@ Renjie Liu\*, **Yichuan Wang\***, Xiao Yan, Zhenkun Cai, Minjie Wang, Haitian Ji
 
 ### Other Publications
 
-1.**EasyPPO: Stabilizing the Critic Is Key** [pdf](https://arxiv.org/abs/2609.36802)
+1.**TitanRL: Unified Models for Large-Scale Agentic Reinforcement Learning** [repo](https://github.com/pytorch/torchtitan/tree/main/torchtitan/rl)
+
+Felipe Mello\*, Jiani Wang\*, Peng Zhang, **Yichuan Wang**, Angel Li, Tushar Jain, Andrew Or, Pian Pawakapan, Jessica Zhong, Shuhua Yu, Chen Zhang, Driss Guessous, Zhuohan Li, Tianyu Liu
+
+\*indicates equal contribution
+
+**Under Review at MLSys 2027**
+
+2.**EasyPPO: Stabilizing the Critic Is Key** [pdf](https://arxiv.org/abs/2609.36802)
 
 Xuanyi Zhou, Qiuyang Mang, Huanzhi Mao, Dacheng Li, Wenhao Chai, Mayank Mishra, **Yichuan Wang**, Karthik Narasimhan, Alvin Cheung, Joseph E. Gonzalez
 
 **Preprint**
 
-2.**OARS: On Post-Training for Cost-Efficient Heterogeneous Multi-Agent Systems** [pdf](https://drive.google.com/file/d/1wlYecy_dbmyFPkUrH7NoL9MtbyFcKkgE/view)
+3.**OARS: On Post-Training for Cost-Efficient Heterogeneous Multi-Agent Systems** [pdf](https://drive.google.com/file/d/1wlYecy_dbmyFPkUrH7NoL9MtbyFcKkgE/view)
 
 Shang Yang, Zhichen Zeng, Shi Dong, **Yichuan Wang**, Siqi Chen, Junxian Guo, Joseph E. Gonzalez, Banghua Zhu, Song Han
 
 **Preprint**
 
-3.**Token Latency Fairness: Performance Isolation for Multi-Tenant LLM Serving** [pdf](https://arxiv.org/abs/2609.18112)
+4.**Token Latency Fairness: Performance Isolation for Multi-Tenant LLM Serving** [pdf](https://arxiv.org/abs/2609.18112)
 
 Dev Bali, Soujanya Ponnapalli, **Yichuan Wang**, Natacha Crooks, Scott Shenker, Matei Zaharia
 
 **Preprint**
 
-4.**What Does Better Retrieval Buy Coding Agents? A Cross-Level Study of Retrieval, Context Acquisition, and Issue Resolution** [workshop](https://realm-workshop.github.io/accepted_papers/)
+5.**What Does Better Retrieval Buy Coding Agents? A Cross-Level Study of Retrieval, Context Acquisition, and Issue Resolution** [workshop](https://realm-workshop.github.io/accepted_papers/)
 
 Jingzhuo Hu, Aakash Suresh, Zhifei Li, Hanchen Li, **Yichuan Wang**
 
@@ -195,61 +203,61 @@ Jingzhuo Hu, Aakash Suresh, Zhifei Li, Hanchen Li, **Yichuan Wang**
 
 Served in an advisor role
 
-5.**FrontierSmith: Synthesizing Open-Ended Coding Problems at Scale** [pdf](https://arxiv.org/abs/2605.14445) [repo](https://github.com/FrontierCS/FrontierSmith)
+6.**FrontierSmith: Synthesizing Open-Ended Coding Problems at Scale** [pdf](https://arxiv.org/abs/2605.14445) [repo](https://github.com/FrontierCS/FrontierSmith)
 
 FrontierCS Team
 
 **Accepted by NeurIPS 2026 (Spotlight)**
 
-6.**Autellix: An Efficient Serving Engine for LLM Agents as General Programs** [pdf](https://arxiv.org/abs/2502.13965)
+7.**Autellix: An Efficient Serving Engine for LLM Agents as General Programs** [pdf](https://arxiv.org/abs/2502.13965)
 
 Michael Luo, Xiaoxiang Shi, Colin Cai, Tianjun Zhang, Justin Wong, **Yichuan Wang**, Chi Wang, Yanping Huang, Zhifeng Chen, Joseph E. Gonzalez, Ion Stoica
 
 **Accepted by NSDI 2026**
 
-7.**The Danger of Overthinking: Examining the Reasoning-Action Dilemma in Agentic Tasks** [pdf](https://www.arxiv.org/abs/2502.08235)
+8.**The Danger of Overthinking: Examining the Reasoning-Action Dilemma in Agentic Tasks** [pdf](https://www.arxiv.org/abs/2502.08235)
 
 Alejandro Cuadron, Dacheng Li, Wenjie Ma, Xingyao Wang, **Yichuan Wang**, Siyuan Zhuang, Shu Liu, Luis Gaspar Schroeder, Tian Xia, Huanzhi Mao, Nicholas Thumiger, Aditya Desai, Ion Stoica, Ana Klimovic, Graham Neubig, Joseph E. Gonzalez
 
 **Preprint**
 
-8.**Forming Scalable, Convergent GNN Layers that Minimize a Sampling-Based Energy** [pdf](https://arxiv.org/abs/2310.12457)
+9.**Forming Scalable, Convergent GNN Layers that Minimize a Sampling-Based Energy** [pdf](https://arxiv.org/abs/2310.12457)
 
 Haitian Jiang, Renjie Liu, Zengfeng Huang, **Yichuan Wang**, Xiao Yan, Zhenkun Cai, Minjie Wang, David Wipf
 
 **Accepted by ICLR 2025**
 
-9.**Optimizing Dynamic Neural Networks with Brainstorm**  [pdf](https://www.usenix.org/system/files/osdi23-cui.pdf)
+10.**Optimizing Dynamic Neural Networks with Brainstorm**  [pdf](https://www.usenix.org/system/files/osdi23-cui.pdf)
 
 Weihao Cui, Zhenhua Han, Lingji Ouyang, **Yichuan Wang**, Ningxin Zheng, Lingxiao Ma, Yuqing Yang, Fan Yang, Jilong Xue, Lili Qiu, Lidong Zhou, Quan Chen, Haisheng Tan, Minyi Guo. 
 
 **Accepted by OSDI 2023**
 
-10.**Fantastic ML Discoveries and Where to Find Them: Expert-Verified Evaluation of Agents at the Frontier of ML Research** [pdf](https://arxiv.org/abs/2612.03329)
+11.**Fantastic ML Discoveries and Where to Find Them: Expert-Verified Evaluation of Agents at the Frontier of ML Research** [pdf](https://arxiv.org/abs/2612.03329)
 
 Bohan Lyu, Hengyu Fu, Zhifei Li, et al. (75 authors, including **Yichuan Wang**)
 
 **Preprint**
 
-11.**Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?** [pdf](https://mini-frontier-lab.ai/paper/) [website](https://mini-frontier-lab.ai/) [repo](https://github.com/facebookresearch/Mini-Frontier-Lab)
+12.**Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?** [pdf](https://mini-frontier-lab.ai/paper/) [website](https://mini-frontier-lab.ai/) [repo](https://github.com/facebookresearch/Mini-Frontier-Lab)
 
 Jiacheng Zhu, Yuxiang Wei, Fred Zhang, Kilian Lieret, John Yang, **Yichuan Wang**, Zhifei Li, et al. (25 authors)
 
 **Preprint**
 
-12.**FrontierCS 2: A Benchmark for Computer Science R&D** [pdf](https://arxiv.org/abs/2610.29932) [website](https://frontier-cs.org) [repo](https://github.com/FrontierCS/FrontierCS-2)
+13.**FrontierCS 2: A Benchmark for Computer Science R&D** [pdf](https://arxiv.org/abs/2610.29932) [website](https://frontier-cs.org) [repo](https://github.com/FrontierCS/FrontierCS-2)
 
 FrontierCS Team
 
 **Preprint**
 
-13.**StreamEval: Evaluating Interactive Streaming Video Generation Models** [pdf](https://arxiv.org/abs/2610.28402) [leaderboard](https://streameval.ai)
+14.**StreamEval: Evaluating Interactive Streaming Video Generation Models** [pdf](https://arxiv.org/abs/2610.28402) [leaderboard](https://streameval.ai)
 
 StreamEval Team
 
 **Preprint**
 
-14.**FrontierCS: Evolving Challenges for Evolving Intelligence** [pdf](https://arxiv.org/abs/2512.15699) [repo](https://github.com/FrontierCS/Frontier-CS) ![GitHub Repo stars](https://img.shields.io/github/stars/FrontierCS/Frontier-CS?style=social)
+15.**FrontierCS: Evolving Challenges for Evolving Intelligence** [pdf](https://arxiv.org/abs/2512.15699) [repo](https://github.com/FrontierCS/Frontier-CS) ![GitHub Repo stars](https://img.shields.io/github/stars/FrontierCS/Frontier-CS?style=social)
 
 FrontierCS Team
 
