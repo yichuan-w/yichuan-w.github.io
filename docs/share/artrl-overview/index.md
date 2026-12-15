@@ -43,7 +43,7 @@ so a coding agent reads them and rewrites the task harder or easier. we give it 
 1️⃣ trace-guided rewriting
 2️⃣ two-level memory: sets how much harder or easier
 3️⃣ decoupled verification: a 2nd agent writes the verifier without seeing the solution
-4️⃣ async refresh: plugs into any modern RL stack, 5× faster than synchronous rewriting, 0 extra wall-clock
+4️⃣ async refresh: 0 extra wall-clock, 5× faster than synchronous rewriting, plugs into any modern RL stack
 
 ---
 
