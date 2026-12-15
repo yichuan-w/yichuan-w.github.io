@@ -58,7 +58,7 @@ ArtRL makes it harder 3 times, each time closer to real software, and each time 
 
 ## Tweet 5
 
-![main results](main_results_2x2.png)
+![main results](main_tweet.png)
 
 does it scale? yes. 1,235 seed tasks, RL only, no SFT, Terminal-Bench 2.1 avg@5:
 
@@ -67,8 +67,6 @@ does it scale? yes. 1,235 seed tasks, RL only, no SFT, Terminal-Bench 2.1 avg@5:
 • 122B-A10B: 42.9 → 56.0 (fixed 50.8)
 
 1.7–2× the gain of fixed-task RL at every scale. fixed-task RL stalls, and ArtRL keeps climbing.
-
-(figure: a–c are avg@5 over training steps, d is the final pass@5)
 
 ---
 
