@@ -112,11 +112,13 @@ what would you plug it into? tell us below 👇
 
 ## Tweet 9 (no image)
 
-want the full story? the paper and homepage go deep: how each of the 4 designs works, ablations, how tasks change over a run, and many real rewrites. highly recommend a read.
+want the full story?
 
-paper: arxiv.org/abs/2612.21970
 homepage: artrl.ai
+paper: arxiv.org/abs/2612.21970
 code: github.com/facebookresearch/ArtRL
+
+the paper and homepage go deep: how each of the 4 designs works, ablations, how tasks change over a run, and many real rewrites. highly recommend a read.
 
 ---
 
