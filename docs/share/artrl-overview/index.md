@@ -8,7 +8,7 @@ Tweet 1's first ~280 characters show on mobile before "Show more", so its key nu
 
 ![poster](artrl-film-46s-thumb.jpg)
 
-New paper ArtRL: RL where every task adapts to the policy, online.
+New paper: ArtRL, RL where every task adapts to the policy, online.
 
 RL alone takes Qwen3.5-9B from 22.2 → 40.2% on Terminal-Bench 2.1, a new open-source SOTA at 9B. 122B-A10B: 42.9 → 56.0%.
 
