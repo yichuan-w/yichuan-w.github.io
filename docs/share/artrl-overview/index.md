@@ -4,7 +4,7 @@ Tweet 1's first ~280 characters show on mobile before "Show more", so its key nu
 
 ---
 
-## 1/8 🎬 video (46 s launch film; first frame below)
+## 1/9 🎬 video (46 s launch film; first frame below)
 
 ![poster](artrl-film-46s-thumb.jpg)
 
@@ -21,9 +21,9 @@ w/ UC Berkeley × Meta Superintelligence Labs × Princeton
 
 ---
 
-## 2/8 (no image)
+## 2/9 (no image)
 
-2/8 why? a fixed task pool dies at both ends.
+2/9 why? a fixed task pool dies at both ends.
 
 too easy: the policy soon passes every attempt. zero signal, and these tasks saturate fast.
 too hard or broken: every attempt fails. zero signal, forever.
@@ -32,11 +32,11 @@ curriculum, filtering, and reordering only reshuffle the tasks you already have.
 
 ---
 
-## 3/8
+## 3/9
 
 ![overview](overview_tweet.png)
 
-3/8 our take: an all-pass or all-fail group gives zero gradient, but its traces still show where the policy gets stuck or how it breezes through.
+3/9 our take: an all-pass or all-fail group gives zero gradient, but its traces still show where the policy gets stuck or how it breezes through.
 
 so a coding agent reads them and rewrites the task harder or easier. we give it a recipe:
 1️⃣ trace-guided rewriting
@@ -46,21 +46,21 @@ so a coding agent reads them and rewrites the task harder or easier. we give it 
 
 ---
 
-## 4/8
+## 4/9
 
 ![lineage](lineage_tweet.png)
 
-4/8 what does a rewrite actually look like? take one seed: fix an off-by-one in a C IPv4 checksum. 9B solves it 12/12, and fixed-task RL keeps it at 12/12 forever.
+4/9 what does a rewrite actually look like? take one seed: fix an off-by-one in a C IPv4 checksum. 9B solves it 12/12, and fixed-task RL keeps it at 12/12 forever.
 
 ArtRL makes it harder 3 times, each time closer to real software, and each time the policy climbs back. more details in the paper.
 
 ---
 
-## 5/8
+## 5/9
 
 ![main results](main_results_2x2.png)
 
-5/8 does it scale? yes. 1,235 seed tasks, RL only, no SFT, Terminal-Bench 2.1 avg@5:
+5/9 does it scale? yes. 1,235 seed tasks, RL only, no SFT, Terminal-Bench 2.1 avg@5:
 
 • 9B: 22.2 → 40.2 (fixed-task RL 31.0). Tmax-9B, trained on 15K tasks, gets 26.5
 • 35B-A3B: 31.7 → 46.1 (fixed 39.6), above the 122B base
@@ -72,11 +72,11 @@ ArtRL makes it harder 3 times, each time closer to real software, and each time 
 
 ---
 
-## 6/8
+## 6/9
 
 ![generalization](gen_unified.png)
 
-6/8 but does it just overfit to LLM-written tasks? no.
+6/9 but does it just overfit to LLM-written tasks? no. ArtRL generalizes to OOD agentic benchmarks and unseen harnesses.
 
 trained only on terminal tasks, 9B still gains on held-out benchmarks:
 • SWE-bench Pro V2: 40.3 → 57.2 (fixed 54.1)
@@ -84,27 +84,39 @@ trained only on terminal tasks, 9B still gains on held-out benchmarks:
 
 across 4 harnesses it never trained in (OpenHands, mini-SWE-agent, Claude Code, Codex), it beats fixed-task RL by +5 to +11.
 
-it also hacks less: 0 hacks on Impossible-LiveCodeBench, and under half fixed-task RL's attempted-hack rate.
+---
+
+## 7/9
+
+![reward hacking](rhack_tweet.png)
+
+7/9 ArtRL also sharply cuts reward hacking, without losing capability.
+
+on Impossible-LiveCodeBench, cheating (e.g. editing the tests) is the only way to pass. ArtRL never passes by cheating, and tries to cheat on 4.2% of tasks: under half of fixed-task RL (10.7%), 1/5 of the base model (21.4%). its honest pass rate stays the highest: 74.0%.
+
+why? when a hack passes a whole group, the agents see it in the rollouts and harden the task. with fixed tasks, a hackable task stays hackable.
 
 ---
 
-## 7/8
+## 8/9
 
 ![code](video_code_frame.png)
 
-7/8 all code is open, including the async RL stack we built from scratch on TorchTitan. you can also plug ArtRL into any RL loop in a few lines: Tinker, veRL, TRL, OpenRLHF, or your own. you can try a full loop for $0 on Tinker's free tier.
+8/9 all code is open, including the async RL stack we built from scratch on TorchTitan. you can also plug ArtRL into any RL loop in a few lines: Tinker, veRL, TRL, OpenRLHF, or your own. you can try a full loop for $0 on Tinker's free tier.
 
-paper: arxiv.org/abs/2612.21970
 code: github.com/facebookresearch/ArtRL
+
+full details are in the paper and on the homepage. highly recommend a read:
+paper: arxiv.org/abs/2612.21970
 homepage: artrl.ai
 
 what would you plug it into? tell us below 👇
 
 ---
 
-## 8/8 (no image; or the video's end card `video_end_frame.png`)
+## 9/9 (no image; or the video's end card `video_end_frame.png`)
 
-8/8 ArtRL is joint work with amazing folks at UC Berkeley @berkeley_ai @BerkeleySky, Meta Superintelligence Labs @metaai & Princeton 🙏
+9/9 ArtRL is joint work with amazing folks at UC Berkeley @berkeley_ai @BerkeleySky, Meta Superintelligence Labs @metaai & Princeton 🙏
 
 @andylizf @fangz_zzu @JiachengZhu_ML @shuhuayu_ @__tianyu Davide Italiano, Ravi Netravali, @tri_dao @AlexGDimakis @istoica05 @matei_zaharia @profjoeyg
 
