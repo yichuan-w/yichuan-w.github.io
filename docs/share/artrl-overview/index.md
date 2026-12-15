@@ -28,7 +28,7 @@ why? a fixed task pool dies at both ends.
 too easy: the policy soon passes every attempt. zero signal, and these tasks saturate fast.
 too hard or broken: every attempt fails. zero signal, forever.
 
-curriculum, filtering, and reordering only reshuffle the tasks you already have. none of them can make a task harder than your hardest one.
+curriculum, filtering, and reordering only reshuffle the tasks you already have. they can't fix a broken task or make any task harder, so your hardest task caps how far RL can push the model.
 
 ---
 
