@@ -8,11 +8,13 @@ Tweet 1's first ~280 characters show on mobile before "Show more", so its key nu
 
 ![poster](artrl-film-46s-thumb.jpg)
 
-New paper 🧵 ArtRL: making your agentic RL run infinitely ♾️
+New paper: ArtRL, a new agentic RL paradigm where every task evolves with your agent, online.
 
 RL alone takes Qwen3.5-9B from 22.2 → 40.2% on Terminal-Bench 2.1, a new open-source SOTA at 9B. 122B-A10B: 42.9 → 56.0%.
 
-the trick: when a task stops teaching, coding agents read the rollouts and rewrite it, harder or easier, while RL runs. it plugs into any RL loop with 0 extra wall-clock, a concrete step toward recursive self-improvement.
+the trick: when a task stops teaching, we read its rollouts and rewrite it (instruction, environment, verifier) to match what the policy can do right now, then feed it straight back into RL. 0 extra wall-clock.
+
+the tasks train the agent; the agent's rollouts rewrite the tasks. a concrete step toward recursive self-improvement.
 
 w/ UC Berkeley × Meta Superintelligence Labs × Princeton
 🌐 homepage: ArtRL.ai
