@@ -112,9 +112,9 @@ what would you plug it into? tell us below 👇
 
 ## Tweet 9 (no image)
 
-want the full story?
+want the full story? check out our homepage, paper, and code!
 
-homepage: artrl.ai
+🌐 homepage: ArtRL.ai
 paper: arxiv.org/abs/2612.21970
 code: github.com/facebookresearch/ArtRL
 
