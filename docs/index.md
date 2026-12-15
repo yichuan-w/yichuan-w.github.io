@@ -34,7 +34,7 @@ Many of our research projects on agent memory systems and personal agent systems
 </span>
 
 ## News
-[11/2026] Released [StreamEmbed](https://github.com/StarTrail-org/StreamEmbed) ![GitHub Repo stars](https://img.shields.io/github/stars/StarTrail-org/StreamEmbed?style=social): search your screen history by describing what you saw. It indexes a screenshot every 5 s right on your laptop, 2.8–3.7× faster than Qwen3-VL-Embedding-2B. Check out the [paper](https://arxiv.org/abs/2611.18516), the [thread](https://x.com/YichuanM/status/2123166130877661551), and install it from [PyPI](https://pypi.org/project/streamembed/).
+[11/2026] Released [StreamEmbed](https://github.com/StarTrail-org/StreamEmbed): search your screen history by describing what you saw. It indexes a screenshot every 5 s right on your laptop, 2.8–3.7× faster than Qwen3-VL-Embedding-2B. Check out the [paper](https://arxiv.org/abs/2611.18516), the [thread](https://x.com/YichuanM/status/2123166130877661551), and install it from [PyPI](https://pypi.org/project/streamembed/).
 
 [11/2026] Released a blog post on RL algorithms: [Beyond Score Centering: What Else Can We Optimize in Async RL?](https://sky-posttrain.github.io/score-centering-async-rl/) ([code](https://github.com/yichuan-w/Async-RL-Science)). It is our first study of how RL algorithms behave under async training: what to add on top of score centering (a state-level KL mask and an age-scheduled KL penalty), and why sampling the rollout buffer at random beats oldest-first. The code, the runs and the plotting scripts behind every figure are open source.
 
@@ -101,7 +101,7 @@ Full list on [Google Scholar](https://scholar.google.com/citations?user=N96BY7AA
 
 *First, co-first, and second-author papers.*
 
-1.**ArtRL: Adaptively Rewriting Tasks Online for Agentic RL** [pdf](https://arxiv.org/pdf/2612.21970) [website](https://artrl.ai) [repo](https://github.com/facebookresearch/ArtRL)
+1.**ArtRL: Adaptively Rewriting Tasks Online for Agentic RL** [pdf](https://arxiv.org/pdf/2612.21970) [website](https://artrl.ai) [repo](https://github.com/facebookresearch/ArtRL) ![GitHub Repo stars](https://img.shields.io/github/stars/facebookresearch/ArtRL?style=social)
 
 **Yichuan Wang\***, Zhifei Li\*, Fangzhou Zhao\*, Jiacheng Zhu, Shuhua Yu, Tianyu Liu, Davide Italiano, Ravi Netravali, Tri Dao, Alex Dimakis, Ion Stoica, Matei Zaharia, Joseph E. Gonzalez
 
@@ -137,7 +137,7 @@ Tiansheng Hu, **Yichuan Wang**, James V. Talwar, Nicholas Tomlin, Chen Zhao, Sew
 
 **Preprint**
 
-6.**StreamEmbed: Real-Time Indexing from Pixels for Screenshot Retrieval** [pdf](https://arxiv.org/abs/2611.18516) [repo](https://github.com/StarTrail-org/StreamEmbed) ![GitHub Repo stars](https://img.shields.io/github/stars/StarTrail-org/StreamEmbed?style=social) [pypi](https://pypi.org/project/streamembed/) [data](https://huggingface.co/datasets/dayoon/ScreenMemEval)
+6.**StreamEmbed: Real-Time Indexing from Pixels for Screenshot Retrieval** [pdf](https://arxiv.org/abs/2611.18516) [repo](https://github.com/StarTrail-org/StreamEmbed) [pypi](https://pypi.org/project/streamembed/) [data](https://huggingface.co/datasets/dayoon/ScreenMemEval)
 
 Dayoon Ko, **Yichuan Wang**, Soyeong Jeong, Joseph E. Gonzalez, Gunhee Kim, Sewon Min
 
