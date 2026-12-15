@@ -8,7 +8,7 @@ hide:
 
 ## Bio ![profile](https://github.com/yichuan-w/yichuan-w.github.io/assets/73766326/9129f24b-aa5e-4674-a918-4b2160887792){align=right style="width:7.5em; margin-left: 0.5em; margin-top: 0.5em; border-radius: 1em;"}
 
-I am a PhD candidate fortunate to be advised by **[Joseph E. Gonzalez](https://people.eecs.berkeley.edu/~jegonzal/)** and **[Matei Zaharia](https://people.eecs.berkeley.edu/~matei/)** at **UC Berkeley** in **[SkyLab](https://sky.cs.berkeley.edu/)** and **[BAIR](https://bair.berkeley.edu/)**. I also collaborate closely with **[Sewon Min](https://www.sewonmin.com/)** and **[Ion Stoica](https://people.eecs.berkeley.edu/~istoica/)**. I received my B.E. in Computer Science and Technology from the **ACM Honored Class** at Shanghai Jiao Tong University (**SJTU**). My research focuses on **machine learning systems**, particularly agent infrastructure, especially search infrastructure, LLM serving, and LLM post-training. Recently, I have been working on **agentic RL**, e.g., [ArtRL](asset/artrl_paper.pdf), where coding agents rewrite training tasks online so that every task adapts its difficulty to the policy's current ability. My research has received **[best-paper awards at MLSys](https://mlsys.org/media/mlsys-2026/best-papers/Best-Research-Paper-LEANN.pdf)**. If you share similar research interests, I'd love to connect and chat!
+I am a PhD candidate fortunate to be advised by **[Joseph E. Gonzalez](https://people.eecs.berkeley.edu/~jegonzal/)** and **[Matei Zaharia](https://people.eecs.berkeley.edu/~matei/)** at **UC Berkeley** in **[SkyLab](https://sky.cs.berkeley.edu/)** and **[BAIR](https://bair.berkeley.edu/)**. I also collaborate closely with **[Sewon Min](https://www.sewonmin.com/)** and **[Ion Stoica](https://people.eecs.berkeley.edu/~istoica/)**. I received my B.E. in Computer Science and Technology from the **ACM Honored Class** at Shanghai Jiao Tong University (**SJTU**). My research focuses on **machine learning systems**, particularly agent infrastructure, especially search infrastructure, LLM serving, and LLM post-training. Recently, I have been working on **agentic RL**, e.g., [ArtRL](https://arxiv.org/pdf/2612.21970), where coding agents rewrite training tasks online so that every task adapts its difficulty to the policy's current ability. My research has received **[best-paper awards at MLSys](https://mlsys.org/media/mlsys-2026/best-papers/Best-Research-Paper-LEANN.pdf)**. If you share similar research interests, I'd love to connect and chat!
 
 During my undergraduate studies, I collaborated with **Prof. [Jinyang Li](http://www.news.cs.nyu.edu/~jinyang/)** at NYU and **Dr. [Minjie Wang](https://jermainewang.github.io/)** on projects related to scaling up GNN training. At SJTU, I was supervised by **Prof. [Quan Chen](https://www.cs.sjtu.edu.cn/~chen-quan/)** at SJTU. 
 
@@ -101,7 +101,7 @@ Full list on [Google Scholar](https://scholar.google.com/citations?user=N96BY7AA
 
 *First, co-first, and second-author papers.*
 
-1.**ArtRL: Adaptively Rewriting Tasks Online for Agentic RL** [pdf](asset/artrl_paper.pdf) [website](https://artrl.ai) [repo](https://github.com/facebookresearch/ArtRL)
+1.**ArtRL: Adaptively Rewriting Tasks Online for Agentic RL** [pdf](https://arxiv.org/pdf/2612.21970) [website](https://artrl.ai) [repo](https://github.com/facebookresearch/ArtRL)
 
 **Yichuan Wang\***, Zhifei Li\*, Fangzhou Zhao\*, Jiacheng Zhu, Shuhua Yu, Tianyu Liu, Davide Italiano, Ravi Netravali, Tri Dao, Alex Dimakis, Ion Stoica, Matei Zaharia, Joseph E. Gonzalez
 
