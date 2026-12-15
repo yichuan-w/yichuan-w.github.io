@@ -77,7 +77,7 @@ ArtRL makes it harder 3 times, each time closer to real software, and each time 
 6/8 but does it just overfit to LLM-written tasks? no.
 
 trained only on terminal tasks, 9B still gains on held-out benchmarks:
-• SWE-bench Pro V2: 57.2 (fixed 54.1, base 40.3)
+• SWE-bench Pro V2: 40.3 → 57.2 (fixed 54.1)
 • AutomationBench Partial: 45.2 → 63.1 (fixed 56.4)
 
 across 4 harnesses it never trained in (OpenHands, mini-SWE-agent, Claude Code, Codex), it beats fixed-task RL by +5 to +11.
