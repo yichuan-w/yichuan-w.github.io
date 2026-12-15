@@ -109,15 +109,11 @@ what would you plug it into? tell us below 👇
 
 ## 8/8 (no image; or the video's end card `video_end_frame.png`)
 
-8/8 ArtRL is joint work by amazing folks at UC Berkeley, Meta Superintelligence Labs & Princeton 🙏
+8/8 ArtRL is joint work with amazing folks at UC Berkeley @berkeley_ai @BerkeleySky, Meta Superintelligence Labs @metaai & Princeton 🙏
 
-equal-contribution co-authors @[Zhifei Li] @[Fangzhou Zhao]
-with @[Jiacheng Zhu] @[Shuhua Yu] @[Tianyu Liu] @[Davide Italiano] @[Ravi Netravali]
-advised by @[Tri Dao] @[Alex Dimakis] @[Ion Stoica] @[Matei Zaharia] @[Joseph Gonzalez]
+@andylizf @fangz_zzu @JiachengZhu_ML @shuhuayu_ @__tianyu Davide Italiano, Ravi Netravali, @tri_dao @AlexGDimakis @istoica05 @matei_zaharia @profjoeyg
 
-@[UC Berkeley Sky Lab] @[Meta AI] @[Princeton]
-
-(replace each @[...] with the real handle; drop anyone without an X account)
+this is just the start: we think tasks that evolve with the model are how agentic RL keeps scaling. try the code, break it, and tell us what you build 🚀
 
 ---
 
