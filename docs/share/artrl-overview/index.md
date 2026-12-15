@@ -106,15 +106,21 @@ all code is open, including the async RL stack we built from scratch on TorchTit
 
 code: github.com/facebookresearch/ArtRL
 
-full details are in the paper and on the homepage. highly recommend a read:
-paper: arxiv.org/abs/2612.21970
-homepage: artrl.ai
-
 what would you plug it into? tell us below 👇
 
 ---
 
-## Tweet 9 (no image; or the video's end card `video_end_frame.png`)
+## Tweet 9 (no image)
+
+want the full story? the paper and homepage go deep: how each of the 4 designs works, ablations, how tasks change over a run, and many real rewrites. highly recommend a read.
+
+paper: arxiv.org/abs/2612.21970
+homepage: artrl.ai
+code: github.com/facebookresearch/ArtRL
+
+---
+
+## Tweet 10 (no image; or the video's end card `video_end_frame.png`)
 
 ArtRL is joint work with amazing folks at UC Berkeley @berkeley_ai @BerkeleySky, Meta Superintelligence Labs @metaai & Princeton 🙏
 
