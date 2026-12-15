@@ -122,11 +122,11 @@ code: github.com/facebookresearch/ArtRL
 
 ## Tweet 10 (no image; or the video's end card `video_end_frame.png`)
 
-ArtRL is joint work with amazing folks at UC Berkeley @berkeley_ai @BerkeleySky, Meta Superintelligence Labs @metaai & Princeton 🙏
+This work cannot be done without my amazing collaborators and mentors. Huge shout-out to
 
 @andylizf @fangz_zzu @JiachengZhu_ML @shuhuayu_ @__tianyu Davide Italiano, Ravi Netravali, @tri_dao @AlexGDimakis @istoica05 @matei_zaharia @profjoeyg
 
-rollouts say much more than a 0/1 reward. feeding that signal back into better tasks is unstoppable: weights and tasks should co-evolve. agents roll out, agents write the next tasks. that's the road to RSI 🔁
+UC Berkeley @berkeley_ai @BerkeleySky × Meta Superintelligence Labs @metaai × Princeton 🙏
 
 ---
 
