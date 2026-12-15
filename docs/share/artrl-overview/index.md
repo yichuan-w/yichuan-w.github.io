@@ -102,7 +102,9 @@ why? when a hack passes a whole group, the agents see it in the rollouts and har
 
 ![code](video_code_frame.png)
 
-all code is open, including the async RL stack we built from scratch on TorchTitan. you can also plug ArtRL into any RL loop in a few lines: Tinker, veRL, TRL, OpenRLHF, or your own. you can try a full loop for $0 on Tinker's free tier.
+plugging in ArtRL is easy: 4 lines into any RL loop, whether Tinker, veRL, TRL, OpenRLHF, or your own.
+
+all code is open, including the async RL stack we built from scratch on TorchTitan, ready to run out of the box. ArtRL is fully compatible with Tinker, so you can try a full loop for $0 on its free tier.
 
 code: github.com/facebookresearch/ArtRL
 
