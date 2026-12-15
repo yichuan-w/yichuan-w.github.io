@@ -23,10 +23,10 @@ w/ UC Berkeley × Meta Superintelligence Labs × Princeton
 
 2/8 why? a fixed task pool dies at both ends.
 
-too easy: every attempt passes. zero signal.
+too easy: the policy soon passes every attempt. zero signal, and these tasks saturate fast.
 too hard or broken: every attempt fails. zero signal, forever.
 
-filtering and curricula only reshuffle the tasks you have. none of them can make a task harder than your hardest one.
+curriculum, filtering, and reordering only reshuffle the tasks you already have. none of them can make a task harder than your hardest one.
 
 ---
 
