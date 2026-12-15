@@ -47,11 +47,11 @@ so a coding agent reads them and rewrites the task harder or easier. we give it 
 
 ## 4/8
 
-![lineage](lineage_one.png)
+![lineage](lineage_tweet.png)
 
 4/8 what does a rewrite actually look like? take one seed: fix an off-by-one in a C IPv4 checksum. 9B solves it 12/12, and fixed-task RL keeps it at 12/12 forever.
 
-ArtRL makes it harder: it rewrites the checksum routine so GCC's strict aliasing breaks the old fix at -O2/-O3. the solve rate drops to 8/12, and the policy climbs back. two more rewrites follow; more details in the paper.
+ArtRL makes it harder 3 times, each time closer to real software, and each time the policy climbs back. more details in the paper.
 
 ---
 
