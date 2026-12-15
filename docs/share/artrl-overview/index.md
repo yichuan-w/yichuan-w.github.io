@@ -6,7 +6,7 @@ Tweet 1's first ~280 characters show on mobile before "Show more", so its key nu
 
 ## Tweet 1 🎬 video (46 s launch film; first frame below)
 
-![poster](artrl-film-46s-thumb.jpg)
+![poster](artrl-film-v30-cover.jpg)
 
 New paper: ArtRL, RL where every task adapts to the policy, online.
 
