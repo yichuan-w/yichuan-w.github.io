@@ -108,8 +108,6 @@ all code is open, including the async RL stack we built from scratch on TorchTit
 
 code: github.com/facebookresearch/ArtRL
 
-what would you plug it into? tell us below 👇
-
 ---
 
 ## Tweet 9 (no image)
@@ -154,7 +152,7 @@ What follows from this:
 
 1. **Tweet 1 has to stand alone.** `OONRetweetReplyFilter` drops replies from accounts a viewer does not follow, so most non-followers only ever see tweet 1. That is why tweet 1 carries the paradigm, the SOTA number, the plug-in claim, the three institutions, and both links.
 2. **Ask coauthors to quote-tweet with their own one-line take, not just repost.** A quote weighs 7 and a repost weighs 1, and each quote pushes the thread to that person's followers.
-3. **Reply to every comment in the first hours.** Replies weigh 5, and 15× that between accounts that follow each other. Tweet 8 ends with a question to invite replies.
+3. **Reply to every comment in the first hours.** Replies weigh 5, and 15× that between accounts that follow each other.
 4. **Don't post other tweets right before or after.** Author diversity decay (0.5, with a 0.25 floor) discounts each further post from the same author in one viewer's feed.
 5. **Upload the video natively** rather than linking YouTube. Watch time counts (video continuation at 0.005 per second), and dwell counts too.
 6. **Avoid anything that reads as overclaiming.** "Not interested" and "mute" carry very large negative weights (−61.8, −58.8).
