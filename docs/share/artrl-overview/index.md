@@ -38,7 +38,7 @@ curriculum, filtering, and reordering only reshuffle the tasks you already have.
 
 so a coding agent reads them and rewrites the task harder or easier. we give it a recipe:
 1️⃣ trace-guided rewriting
-2️⃣ two-level memory: all-pass/all-fail says which way, not how far. so the agent checks how this task reacted to its past rewrites, and what the policy solves on other tasks right now
+2️⃣ two-level memory: revision history + results on other tasks → calibrated difficulty
 3️⃣ decoupled verification: a 2nd agent writes the verifier without seeing the solution
 4️⃣ async refresh: 0 extra wall-clock, 5× faster than synchronous rewriting, plugs into any modern RL stack
 
