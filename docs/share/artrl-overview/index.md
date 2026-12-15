@@ -16,7 +16,6 @@ the trick: when a task stops teaching, coding agents read the rollouts and rewri
 
 w/ UC Berkeley × Meta Superintelligence Labs × Princeton
 artrl.ai
-github.com/facebookresearch/ArtRL
 
 ---
 
@@ -94,7 +93,7 @@ it also hacks less: 0 hacks on Impossible-LiveCodeBench, and under half fixed-ta
 
 7/8 all code is open. plug ArtRL into your RL loop in a few lines: TorchTitan, Tinker, veRL, TRL, OpenRLHF, or your own. you can try a full loop for $0 on Tinker's free tier.
 
-paper: arxiv.org/abs/XXXX.XXXXX
+paper: arxiv.org/abs/2612.21970
 code: github.com/facebookresearch/ArtRL
 homepage: artrl.ai
 
