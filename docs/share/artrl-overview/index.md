@@ -126,7 +126,7 @@ This work cannot be done without my amazing collaborators and mentors. Huge shou
 
 @andylizf @fangz_zzu @JiachengZhu_ML @shuhuayu_ @__tianyu Davide Italiano, Ravi Netravali, @tri_dao @AlexGDimakis @istoica05 @matei_zaharia @profjoeyg
 
-UC Berkeley @berkeley_ai @BerkeleySky × Meta Superintelligence Labs @metaai × Princeton 🙏
+UC Berkeley @berkeley_ai @BerkeleySky × Meta Superintelligence Labs @metaai @PyTorch × Princeton 🙏
 
 ---
 
