@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Rethinking Education in the Age of AI · 10 min</title>
+<style>:root { color-scheme: light; --ink:#0b0b0b; --ink2:#3d3c39; --muted:#898781; --rule:#e1e0d9; --card:#f6f5f2;
+  --orange:#eb6834; --orange-t:#c4501f; --blue:#2a78d6; --blue-t:#1f6fc9; --surface:#fcfcfb; --page:#e9e8e3;
+  --good:#1a7f37; --bad:#cf222e; }
+* { box-sizing: border-box; }
+html, body { margin:0; height:100%; background:var(--page); }
+body { font-family: -apple-system, system-ui, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif; color:var(--ink2); overflow:hidden; }
+#viewport { position:fixed; inset:0 0 44px 0; display:flex; align-items:center; justify-content:center; }
+#stage { width:1280px; height:720px; position:relative; transform-origin:center center; flex:none; }
+.slide { position:absolute; inset:0; background:var(--surface); padding:34px 56px 46px; display:none; flex-direction:column;
+  box-shadow:0 1px 3px rgba(0,0,0,.08), 0 8px 30px rgba(0,0,0,.08); border-radius:6px; overflow:hidden; }
+.slide.active { display:flex; }
+header .kicker { font-size:13.5px; letter-spacing:.06em; color:var(--orange-t); font-weight:600; }
+header h2 { margin:6px 0 0; font-size:34px; line-height:1.2; color:var(--ink); font-weight:700; }
+header .rule { width:72px; height:4px; background:var(--orange); margin:14px 0 18px; border-radius:2px; }
+.content { flex:1; min-height:0; font-size:20px; line-height:1.55; display:flex; flex-direction:column; justify-content:center; padding-bottom:26px; }
+.content > * { flex:none; }
+footer { position:absolute; left:56px; right:56px; bottom:16px; display:flex; justify-content:space-between; font-size:12px; color:var(--muted); }
+b { color:var(--ink); }
+.o { color:var(--orange-t); font-weight:700; } .b { color:var(--blue-t); font-weight:700; } .m { color:var(--muted); font-weight:400; }
+b.o { color:var(--orange-t); } b.b { color:var(--blue-t); }
+p { margin:0; } p + p { margin-top:8px; }
+.cols { display:grid; grid-template-columns:1fr 1fr; gap:26px; align-items:center; }
+.cols3 { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.cols4 { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+.mt { margin-top:18px; }
+.center { text-align:center; } .small { font-size:17px; } .cap { font-size:14.5px; color:var(--muted); }
+ul { margin:0; padding-left:1.25em; } li { margin:0 0 10px; } li::marker { color:var(--orange); }
+li.sub { list-style:"–  "; margin-left:1.2em; font-size:.93em; } li.sub::marker { color:var(--muted); }
+ul.plain { list-style:none; padding:0; } ul.plain li { margin-bottom:8px; }
+.card { background:var(--card); border-radius:12px; padding:15px 20px 14px 24px; position:relative; }
+.card::before { content:""; position:absolute; left:0; top:12px; bottom:12px; width:5px; border-radius:3px; background:var(--orange); }
+.card.c-b::before { background:var(--blue); } .card.c-m::before { background:var(--muted); }
+.card h4 { margin:0 0 8px; font-size:19px; color:var(--orange-t); } .card.c-b h4 { color:var(--blue-t); } .card.c-m h4 { color:var(--muted); }
+.card .eq { margin:4px 0 8px; }
+.eq { text-align:center; color:var(--ink); } .eq .katex-display { margin:0; }
+.eq.left .katex-display > .katex { text-align:left; }
+.katex { font-size:1.05em; } .eq .katex { font-size:1em; }
+table { width:100%; border-collapse:collapse; font-size:17px; table-layout:fixed; }
+th { background:#efeee9; color:var(--ink); text-align:left; padding:9px 12px; font-weight:700; }
+td { padding:9px 12px; border-bottom:1px solid #d6d4cc; vertical-align:middle; }
+table.dense td, table.dense th { padding:8px 11px; font-size:15.5px; }
+pre { margin:0; background:#f6f8fa; border:1px solid #e1e4e8; border-radius:10px; padding:14px 16px; font-size:14.5px; line-height:1.5;
+  font-family:ui-monospace, Menlo, "SF Mono", monospace; color:var(--ink); overflow:auto; }
+a { color:var(--blue-t); text-decoration:none; } a:hover { text-decoration:underline; }
+/* cover */
+.cover { padding-left:110px; } .cover::before { content:""; position:absolute; left:0; top:0; bottom:0; width:22px; background:var(--orange); }
+.title-slide .kick { font-size:15px; color:var(--orange-t); letter-spacing:.05em; font-weight:600; }
+.title-slide h1 { font-size:62px; margin:10px 0 10px; color:var(--ink); letter-spacing:-.01em; }
+.title-slide .subtitle { font-size:25px; line-height:1.5; color:var(--ink2); }
+.title-slide .src { font-size:14px; color:var(--muted); margin-top:40px; }
+.title-slide .hint { font-size:13px; color:var(--muted); margin-top:6px; }
+/* timeline */
+.timeline { display:grid; grid-template-columns:repeat(auto-fit,minmax(0,1fr)); grid-auto-flow:column; position:relative; margin-top:6px; }
+.timeline::before { content:""; position:absolute; left:7%; right:7%; top:9px; height:3px; background:var(--rule); }
+.tl-node { text-align:center; position:relative; padding:0 6px; }
+.tl-dot { width:20px; height:20px; border-radius:50%; background:var(--orange); border:4px solid var(--surface); box-shadow:0 0 0 2px var(--orange); margin:0 auto 10px; position:relative; }
+.tl-node:last-child .tl-dot { background:var(--blue); box-shadow:0 0 0 2px var(--blue); }
+.tl-name { font-weight:700; color:var(--ink); font-size:18px; } .tl-year { font-size:13px; color:var(--muted); }
+.tl-fix { font-size:15px; margin-top:6px; color:var(--ink2); }
+/* svg figures */
+.diag { width:100%; height:auto; }
+.bx { fill:#fff; stroke-width:2; } .bx.b { stroke:var(--blue); } .bx.o { stroke:var(--orange); } .bx.m { stroke:#c3c2b7; }
+.bt { font-size:19px; font-weight:700; text-anchor:middle; fill:var(--ink); } .bs { font-size:13.5px; text-anchor:middle; fill:var(--muted); }
+.bc { font-size:16px; text-anchor:middle; fill:var(--orange-t); font-weight:600; }
+.ar1 { stroke:#52514e; stroke-width:2; marker-end:url(#ah1); } .ar2 { stroke:#52514e; stroke-width:2.2; marker-end:url(#ah2); }
+.barpair { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.bars, .clip { width:100%; height:auto; }
+.bt2 { font-size:14px; font-weight:700; fill:var(--ink); text-anchor:middle; }
+.bl { font-size:14px; fill:var(--ink2); } .bv { font-size:13px; fill:var(--ink2); }
+.bs2 { font-size:12px; fill:var(--muted); }
+.plotbox { background:#fff; border:1px solid var(--rule); border-radius:10px; padding:6px 6px 2px; }
+/* GRPO group */
+.group { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+.ro { border-radius:10px; padding:10px 8px; text-align:center; border:2px solid; background:#fff; }
+.ro.ok { border-color:var(--blue); } .ro.bad { border-color:var(--orange); }
+.ro-a { font-size:15px; color:var(--ink2); } .ro-r { font-size:15px; color:var(--muted); margin-top:2px; }
+.ro-adv { font-size:20px; font-weight:800; margin-top:4px; } .ro.ok .ro-adv { color:var(--blue-t); } .ro.bad .ro-adv { color:var(--orange-t); }
+/* logit row */
+.logit-row { display:grid; grid-template-columns:auto auto 1fr; gap:18px; align-items:center; background:#fff; border:1px solid var(--rule); border-radius:12px; padding:10px 18px; }
+.lr-lab { font-weight:700; color:var(--ink); font-size:17px; } .lr-note { font-size:15.5px; color:var(--ink2); }
+.qa { font-size:44px; font-weight:800; color:var(--orange); text-align:center; margin-top:26px; letter-spacing:.05em; }
+ul.refs { font-size:16px; } ul.refs li { margin-bottom:9px; }
+/* chrome */
+#bar { position:fixed; left:0; right:0; bottom:0; height:44px; display:flex; align-items:center; gap:10px; padding:0 16px; font-size:13px; color:#52514e; }
+#bar button { border:1px solid #c3c2b7; background:#fff; border-radius:7px; height:28px; min-width:34px; padding:0 10px; cursor:pointer; color:#3d3c39; font-size:13px; }
+#bar button:hover { background:#f6f5f2; }
+#progress { flex:1; height:4px; background:#d6d4cc; border-radius:2px; overflow:hidden; }
+#progress div { height:100%; background:var(--orange); width:0; transition:width .2s; }
+#timer { font-variant-numeric:tabular-nums; padding:3px 8px; border-radius:6px; }
+#timer.behind { background:#fde7e1; color:var(--orange-t); font-weight:700; } #timer.ahead { background:#e3eefb; color:var(--blue-t); }
+#notes { position:fixed; left:50%; transform:translateX(-50%); bottom:52px; width:min(1000px,94vw); max-height:34vh; overflow:auto; background:#fff;
+  border:1px solid #c3c2b7; border-radius:10px; padding:14px 18px; font-size:16px; line-height:1.7; color:var(--ink2); box-shadow:0 8px 30px rgba(0,0,0,.15); display:none; z-index:10; }
+#notes h5 { margin:0 0 6px; font-size:12px; letter-spacing:.06em; color:var(--orange-t); }
+/* all-slides / print */
+body.all { overflow:auto; } body.all #viewport { position:static; display:block; padding:20px; } body.all #stage { transform:none !important; height:auto; margin:0 auto; }
+body.all .slide { display:flex; position:relative; height:720px; margin-bottom:24px; } body.all #bar, body.all #notes { display:none !important; }
+@media print {
+  @page { size:1280px 720px; margin:0; }
+  html, body { background:#fff; overflow:visible; height:auto; }
+  #viewport { position:static; display:block; padding:0; } #stage { transform:none !important; height:auto; }
+  .slide { display:flex !important; position:relative; height:720px; box-shadow:none; border-radius:0; break-after:page; margin:0; }
+  #bar, #notes { display:none !important; }
+}
+#bar a.btn { border:1px solid #c3c2b7; background:#fff; border-radius:7px; height:28px; padding:0 10px; color:#3d3c39; font-size:13px; display:inline-flex; align-items:center; text-decoration:none; }
+#bar a.btn:hover { background:#f6f5f2; }
+/* v2 additions */
+ul.big { font-size:21px; } ul.big li { margin-bottom:12px; }
+.fig { display:block; width:100%; height:auto; border-radius:8px; border:1px solid var(--rule); background:#fff; }
+.center .fig { margin:0 auto; }
+.figrow { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.figcap { font-size:15px; color:var(--ink2); margin-top:6px; text-align:center; }
+.stats { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+.stat { background:var(--card); border-radius:12px; padding:12px 10px; text-align:center; }
+.stat .sv { font-size:34px; font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums; line-height:1.1; }
+.stat.o .sv { color:var(--orange-t); } .stat.b .sv { color:var(--blue-t); }
+.stat .sl { font-size:13.5px; color:var(--ink2); margin-top:4px; line-height:1.35; }
+ol.steps { margin:0; padding-left:1.4em; font-size:19px; } ol.steps li { margin-bottom:14px; } ol.steps li::marker { color:var(--orange); font-weight:800; }
+code { font-family:ui-monospace, Menlo, monospace; font-size:.88em; background:#f1f0ec; padding:1px 5px; border-radius:4px; }
+.bt3 { font-size:14px; font-weight:700; text-anchor:middle; fill:var(--ink); }
+.leaf { fill:#fff; stroke:#c3c2b7; stroke-width:1.5; } .node { fill:#eef4fc; stroke:var(--blue); stroke-width:1.5; } .root { fill:#fdeee7; stroke:var(--orange); stroke-width:1.5; }
+.lt { font-size:13px; text-anchor:middle; fill:var(--ink); font-family:ui-monospace, Menlo, monospace; }
+.tl { stroke:#898781; stroke-width:1.5; }
+/* v3 additions: infra layers */
+.layers { display:flex; align-items:center; gap:8px; margin:-6px 0 14px; font-size:14px; font-weight:700; }
+.layers .lp { padding:4px 12px; border-radius:999px; background:#efeee9; color:var(--ink3, #8a8984); }
+.layers .lp.done { background:#e6eef9; color:var(--blue-t); }
+.layers .lp.on { background:var(--orange); color:#fff; }
+.layers .la { color:#b5b4ad; }
+.stack3 { display:flex; flex-direction:column; gap:8px; }
+.st-row { display:grid; grid-template-columns:180px 1fr; align-items:center; border-radius:12px; overflow:hidden; background:var(--card); }
+.st-row .st-name { align-self:stretch; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:17px; color:#fff; background:var(--orange); padding:14px 8px; }
+.st-row:nth-child(1) .st-name { background:#c9541f; } .st-row:nth-child(2) .st-name { background:#e0703f; } .st-row:nth-child(3) .st-name { background:#eb8a5f; }
+.st-row .st-q { padding:10px 14px; font-size:15.5px; color:var(--ink2); line-height:1.45; } .st-row .st-q b { color:var(--ink); }
+.st-up { text-align:right; font-size:13.5px; color:var(--ink2); }
+.bits { display:flex; height:58px; border-radius:8px; overflow:hidden; font-size:13px; text-align:center; line-height:1.3; margin-top:4px; }
+.bits .bf { display:flex; flex-direction:column; justify-content:center; color:#fff; } .bits .bf b { font-size:17px; }
+.bits .s { flex:1.6; background:#898781; } .bits .e { flex:8; background:var(--blue); } .bits .m { flex:7; background:var(--orange); }
+/* v4: engine diagram, batch rows */
+.eng { display:grid; grid-template-columns:1fr 1fr; gap:10px 14px; align-content:start; }
+.eng .theta { grid-column:1/3; text-align:center; background:#efeee9; border-radius:999px; padding:7px; font-weight:800; font-size:15px; }
+.eng .col { display:flex; flex-direction:column; gap:4px; text-align:center; }
+.eng .hd { font-weight:800; padding:8px; border-radius:10px; color:#fff; font-size:15px; line-height:1.3; } .eng .hd span { font-weight:500; font-size:13px; opacity:.9; }
+.eng .tr .hd { background:var(--blue); } .eng .gn .hd { background:var(--orange); }
+.eng .bx { background:var(--card); border-radius:10px; padding:8px; font-size:14.5px; color:var(--ink2); line-height:1.35; }
+.eng .bx.out { color:var(--ink); font-size:17px; }
+.eng .ar { color:#b5b4ad; font-size:13px; line-height:1; }
+.batchrow code { display:block; margin:4px 0; font-size:13.5px; padding:5px 8px; }
+.term { background:#121620; border-radius:10px; padding:12px 16px; font-family:ui-monospace, Menlo, monospace; font-size:13px; line-height:1.75; white-space:pre; overflow:hidden; }
+.term .sk { color:#e8995a; } .term .ns { color:#4fb3a0; }
+.term.code { color:#d8dbe2; font-size:14px; line-height:1.65; } .term .cm { color:#7f8796; }
+.notation { font-size:14.5px; color:var(--ink2); background:#efeee9; border-radius:10px; padding:8px 14px; line-height:1.55; }
+/* binary alignment blocks */
+.bin { font-family:ui-monospace, Menlo, monospace; font-size:15px; background:#fff; border:1px solid var(--rule); border-radius:8px; padding:8px 10px; }
+.bin .br { display:grid; grid-template-columns:34px 1fr 36px auto; gap:6px; align-items:baseline; line-height:1.7; }
+.bin .bl { color:var(--ink2); text-align:right; } .bin .bk { letter-spacing:.5px; } .bin .be { color:var(--ink2); font-size:13px; }
+.bin .bn { font-family:inherit; font-size:12.5px; color:var(--ink2); text-align:right; } .bin .bn b { font-size:16px; color:var(--ink); }
+.bin .bline { border-top:1.5px solid var(--ink2); margin:3px 0 2px 40px; }
+.drop { color:#b9b7ae; text-decoration:line-through; }
+/* v5 timeline */
+.tl2 { position:relative; display:grid; grid-template-columns:repeat(7,1fr); margin-top:18px; }
+.tl2::before { content:""; position:absolute; left:6%; right:6%; top:41px; height:4px; border-radius:2px; background:linear-gradient(90deg,#9aa7b8 0%,#6f8fb9 45%,#eb6834 65%,#eb6834 100%); }
+.tl2 .n { text-align:center; position:relative; padding:0 4px; }
+.tl2 .yr { display:inline-block; font-weight:800; font-size:14px; line-height:18px; padding:3px 11px; border-radius:999px; background:#eef1f5; color:#5b6b80; margin-bottom:10px; font-variant-numeric:tabular-nums; letter-spacing:.02em; }
+.tl2 .dot { box-sizing:border-box; width:18px; height:18px; border-radius:50%; margin:0 auto; background:#fff; border:4px solid #7f90a8; position:relative; z-index:1; }
+.tl2 .n.l .yr { background:#fdeee7; color:var(--orange-t); } .tl2 .n.l .dot { border-color:var(--orange); }
+.tl2 .n.focus .dot { background:var(--orange); box-shadow:0 0 0 7px rgba(235,104,52,.16); }
+.tl2 .n.focus .nm { color:var(--orange-t); }
+.tl2 .nm { font-weight:800; font-size:17px; margin-top:12px; color:var(--ink); }
+.tl2 .fx { font-size:13.5px; color:var(--ink2); margin-top:4px; line-height:1.35; }
+.eras { display:grid; grid-template-columns:4fr 3fr; gap:10px; margin-top:12px; }
+.era { text-align:center; font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; padding:5px; border-radius:8px; }
+.era.c { background:#eef1f5; color:#5b6b80; } .era.l { background:#fdeee7; color:var(--orange-t); }
+
+.qtag { display:inline-block; font-size:13px; font-weight:800; letter-spacing:.06em; padding:3px 12px; border-radius:999px; background:#fdeee7; color:var(--orange-t); margin-bottom:10px; }
+.qcards { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+.qcard { background:var(--card); border-radius:14px; padding:20px 22px; border-top:5px solid var(--orange); }
+.qcard .qn { font-size:40px; font-weight:800; color:var(--orange); line-height:1; }
+.qcard h3 { margin:10px 0 8px; font-size:22px; color:var(--ink); line-height:1.3; }
+.qcard p { font-size:16px; line-height:1.5; }
+.qcard.qb { border-top-color:var(--blue); } .qcard.qb .qn { color:var(--blue); }
+.qcard.qg { border-top-color:#1a7f37; } .qcard.qg .qn { color:#1a7f37; }
+.stats4 { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+.stat .sv.lg { font-size:40px; }
+.stat .sl { font-weight:400; font-size:15px; line-height:1.45; color:var(--ink2); } .stat .sl b { font-weight:700; color:var(--ink); }
+.tlm { display:flex; flex-direction:column; gap:10px; }
+.tlm .row { display:grid; grid-template-columns:110px 1fr; gap:16px; align-items:start; background:var(--card); border-radius:12px; padding:11px 16px; }
+.tlm .row .d { font-weight:800; color:var(--orange-t); font-size:15px; font-variant-numeric:tabular-nums; padding-top:2px; }
+.tlm .row .t { font-size:16.5px; line-height:1.45; } .tlm .row.hl { background:#fdeee7; }
+.spectrum { display:grid; grid-template-columns:1fr 1fr; border-radius:14px; overflow:hidden; }
+.spectrum > div { padding:16px 20px; }
+.spectrum .v { background:#e6eef9; } .spectrum .nv { background:#fdeee7; }
+.spectrum h4 { margin:0 0 6px; font-size:19px; } .spectrum .v h4 { color:var(--blue-t); } .spectrum .nv h4 { color:var(--orange-t); }
+.spectrum p { font-size:16px; }
+.arrowbar { height:10px; border-radius:5px; background:linear-gradient(90deg,var(--blue),#c9c6bd 50%,var(--orange)); margin:10px 0 4px; }
+.arrowlab { display:flex; justify-content:space-between; font-size:13.5px; color:var(--ink2); font-weight:700; }
+.quote { font-size:21px; line-height:1.5; color:var(--ink); border-left:5px solid var(--orange); padding:6px 0 6px 18px; font-style:italic; }
+.quote .who { display:block; font-style:normal; font-size:14px; color:var(--muted); margin-top:4px; }
+.formula { font-size:46px; font-weight:800; color:var(--ink); text-align:center; letter-spacing:.01em; }
+.formula .h { color:var(--orange-t); } .formula .a { color:var(--blue-t); } .formula .x { color:var(--muted); font-weight:400; padding:0 10px; }
+.chips { display:flex; flex-wrap:wrap; gap:8px; } .chip { background:#fff; border:1.5px solid var(--rule); border-radius:999px; padding:5px 14px; font-size:15.5px; color:var(--ink); font-weight:600; }
+.chip.o { border-color:var(--orange); color:var(--orange-t); } .chip.b { border-color:var(--blue); color:var(--blue-t); }
+.gapbar { display:grid; grid-template-columns:120px 1fr 64px; gap:10px; align-items:center; font-size:15.5px; margin-bottom:8px; }
+.gapbar .track { height:24px; background:#efeee9; border-radius:6px; overflow:hidden; } .gapbar .fill { height:100%; border-radius:6px; }
+.dontdo { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.yes, .no { border-radius:12px; padding:13px 18px; font-size:16px; line-height:1.5; }
+.yes { background:#e8f4ec; } .no { background:#fbe9e9; }
+.yes h4 { margin:0 0 4px; color:#1a7f37; font-size:17px; } .no h4 { margin:0 0 4px; color:#cf222e; font-size:17px; }
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+<section class="slide cover" id="s1" data-notes="Hi everyone. My topic is rethinking education in the age of AI. AI and large language models are getting so capable that, in many knowledge domains, they already exceed any single person. That raises three basic questions for education, and I&#x27;ll take them one at a time: what to teach, what the human role is, and how to use AI for human flourishing rather than disruption or inequality." data-min="0.5" data-cum="0.5">
+  <div class="content">
+<div class="title-slide">
+  <div class="kick">Final presentation · 10 minutes</div>
+  <h1>Rethinking Education<br>in the Age of AI</h1>
+  <p class="subtitle">What to teach · The human role · AI for human flourishing</p>
+  <p class="src">Yichuan Wang · December 2026</p>
+  <p class="hint">← → to navigate · N for notes · F for fullscreen</p>
+</div></div>
+  <footer><span>Rethinking Education in the Age of AI</span><span>1 / 13</span></footer>
+</section><section class="slide " id="s2" data-notes="Here are the three questions. For each I&#x27;ll give some background first, meaning what is actually happening right now, and then my proposal for education and policy." data-min="0.5" data-cum="1.0">
+  <header><div class="kicker">Roadmap</div><h2>Three questions</h2><div class="rule"></div></header><div class="content">
+<div class="qcards">
+  <div class="qcard"><div class="qn">1</div><h3>What should we teach?</h3><p>If AI beats humans on many knowledge tasks, which skills should education prioritize?</p></div>
+  <div class="qcard qb"><div class="qn">2</div><h3>What is the human role?</h3><p>If intelligence becomes cheap and everywhere, what is uniquely valuable about people?</p></div>
+  <div class="qcard qg"><div class="qn">3</div><h3>How does AI serve flourishing?</h3><p>Beyond productivity and test scores: how do we widen opportunity instead of deepening inequality?</p></div>
+</div>
+<p class="center mt small">For each one: <b>background → what’s happening</b>, then <b class="o">what education and policy should do</b>.</p></div>
+  <footer><span>Rethinking Education in the Age of AI</span><span>2 / 13</span></footer>
+</section><section class="slide " id="s3" data-notes="Let&#x27;s start with some facts. At the International Math Olympiad in July 2025, systems from DeepMind and OpenAI both reached gold-medal level, 35 out of 42, writing proofs in natural language within the time limit. At the ICPC World Finals, the top college programming contest, OpenAI&#x27;s system solved all 12 problems, which no human team did. On GPQA, a set of PhD-level science questions, experts answering in their own field get around 65%, while frontier models are well above 85%. So the tasks schools find easiest to grade (facts, textbook math, standard code) are exactly where AI has already caught up with or passed us." data-min="1.0" data-cum="2.0">
+  <header><div class="kicker">Q1 · What to teach · Background</div><h2>AI already outperforms experts on knowledge tests</h2><div class="rule"></div></header><div class="content">
+<div class="stats4">
+  <div class="stat o"><div class="sv lg">Gold</div><div class="sl"><b>IMO 2025</b>: Google DeepMind (Gemini Deep Think) and OpenAI both scored <b>35 / 42</b>, gold-medal level, in natural language within the 4.5-hour limit</div></div>
+  <div class="stat o"><div class="sv lg">12 / 12</div><div class="sl"><b>ICPC World Finals 2025</b>: OpenAI’s system solved every problem, ahead of every human team. Gemini solved 10 / 12</div></div>
+  <div class="stat b"><div class="sv lg">&gt;85%</div><div class="sl"><b>GPQA Diamond</b> (PhD-level science): frontier models now score above 85%; PhD experts in their own field get about 65%</div></div>
+</div>
+<div class="card c-b mt"><p>The things schools grade most easily (<b>recalling facts, solving textbook math, writing standard code</b>) are exactly where AI is now <b>at or above</b> the best humans.</p></div>
+<p class="cap mt">Sources: DeepMind &amp; OpenAI IMO announcements (Jul 2025); ICPC 2025 results (Sep 2025); Rein et al., GPQA (2023) and public model reports.</p></div>
+  <footer><span>Rethinking Education in the Age of AI</span><span>3 / 13</span></footer>
+</section><section class="slide " id="s4" data-notes="It&#x27;s also more than passing tests. AI is now producing new mathematics. In 2025 AlphaEvolve found a faster way to multiply 4 by 4 complex matrices, the first improvement on Strassen&#x27;s 1969 result for that case. In 2026 things sped up. The biggest result came in May, when an OpenAI general-purpose model disproved Erdős&#x27;s unit-distance conjecture from 1946. Tim Gowers said he&#x27;d recommend it for the Annals of Mathematics without hesitation. The same month, a DeepMind agent resolved 9 open Erdős problems, verified in Lean, for a few hundred dollars each. One caveat to be fair: human mathematicians cleaned up and quickly improved the unit-distance result, so this looks like collaboration, not replacement." data-min="1.0" data-cum="3.0">
+  <header><div class="kicker">Q1 · What to teach · Background</div><h2>And it is not just tests: AI is now making new math</h2><div class="rule"></div></header><div class="content">
+<div class="tlm">
+  <div class="row"><div class="d">May 2025</div><div class="t"><b>AlphaEvolve</b> (DeepMind) multiplies 4×4 complex matrices with <b>48</b> multiplications, the first improvement on Strassen’s 1969 algorithm for this case</div></div>
+  <div class="row"><div class="d">Jan 2026</div><div class="t">DeepMind uses Gemini to work through <b>700 open Erdős problems</b>: solves 4 and finds forgotten existing solutions to 9 more</div></div>
+  <div class="row hl"><div class="d">May 2026</div><div class="t"><b>An OpenAI general-purpose reasoning model disproves Erdős’s 1946 unit-distance conjecture.</b> Tim Gowers: he would recommend it to the <i>Annals</i> “without any hesitation”</div></div>
+  <div class="row"><div class="d">May 2026</div><div class="t">A DeepMind agent autonomously resolves <b>9 of 353</b> open Erdős problems, formally verified in Lean, for <b>a few hundred dollars per problem</b></div></div>
+</div>
+<p class="cap mt">Caveat: humans cleaned up and quickly improved the unit-distance result. AI did not replace mathematicians, but it is now a real contributor. Sources: DeepMind (2025), Nature, Quanta, Scientific American (2026).</p></div>
+  <footer><span>Rethinking Education in the Age of AI</span><span>4 / 13</span></footer>
+</section><section class="slide " id="s5" data-notes="Why is this happening, and why in these areas? It comes from how the next generation of AI is trained. The key method is reinforcement learning with verifiable rewards. The model attempts a problem many times, an automatic checker grades each attempt (is the answer right, do the tests pass, does the proof check in Lean), and the model is pushed toward what passes. DeepSeek-R1-Zero went from about 16% to 71% on the AIME math competition this way. Jason Wei calls this the verifier&#x27;s law: how easy a task is to train AI on is proportional to how verifiable it is. Here&#x27;s the uncomfortable part. Schools mostly assess the verifiable side, since it&#x27;s what we can grade with an answer key, and that&#x27;s exactly the side AI automates first." data-min="1.0" data-cum="4.0">
+  <header><div class="kicker">Q1 · What to teach · Why</div><h2>AI improves fastest where answers can be checked</h2><div class="rule"></div></header><div class="content">
+<div class="cols" style="grid-template-columns:1.05fr 1fr;align-items:start">
+  <div>
+    <p><b>How next-generation AI is trained:</b> reinforcement learning with <b class="b">verifiable rewards</b> (RLVR). The model tries many times, an automatic checker grades each try, and the model is reinforced toward what passes.</p>
+    <ul class="mt small"><li>Math: does the answer match? Code: do the tests pass? Lean: does the proof check?</li><li>DeepSeek-R1-Zero: pure RL took AIME accuracy from <b>15.6% → 71.0%</b></li></ul>
+    <div class="quote mt">“The ease of training AI to solve a task is proportional to how verifiable the task is.”<span class="who">Jason Wei, “Verifier’s law” (2025)</span></div>
+  </div>
+  <div>
+    <div class="spectrum">
+      <div class="v"><h4>Verifiable</h4><p>Exam answers · arithmetic · proofs · code that passes tests · factual recall</p></div>
+      <div class="nv"><h4>Non-verifiable</h4><p>Taste &amp; aesthetics · original ideas · persuasion · judgment under ambiguity · care &amp; trust</p></div>
+    </div>
+    <div class="arrowbar"></div>
+    <div class="arrowlab"><span>AI gets superhuman fast</span><span>humans keep the edge longer</span></div>
+    <div class="card c-o mt"><p class="small">Traditional schooling puts most of its weight on the <b>verifiable</b> side, because that’s what we can grade with an answer key. That is the side AI automates first.</p></div>
+  </div>
+</div></div>
+  <footer><span>Rethinking Education in the Age of AI</span><span>5 / 13</span></footer>
+</section><section class="slide " id="s6" data-notes="So my answer to question one: education should move weight toward non-verifiable capabilities. First, creativity and taste: knowing which questions are worth asking and what is actually good. Second, communication and human connection: persuading, collaborating, building trust. Third, critical judgment, including judging the AI itself. I&#x27;m not saying drop math. We keep the foundations, but the reason changes. We learn math so we can understand and verify, because you can&#x27;t evaluate an AI&#x27;s proof if you&#x27;ve never written one yourself. And assessment has to change too: more projects, oral defenses and portfolios, grading the thinking and not just the answer." data-min="1.0" data-cum="5.0">
+  <header><div class="kicker">Q1 · What to teach · Proposal</div><h2>Shift weight toward non-verifiable capabilities</h2><div class="rule"></div></header><div class="content">
+<div class="cols3">
+  <div class="card"><h4>Creativity &amp; taste</h4><p class="small">Ask the questions worth asking; know what is <b>good</b>, beautiful, worth building. Studio-style projects, critique, iteration.</p></div>
+  <div class="card"><h4>Communication &amp; connection</h4><p class="small">Persuade, collaborate, lead, build trust and care. Debate, team projects, mentoring, real audiences.</p></div>
+  <div class="card"><h4>Critical judgment</h4><p class="small">Decide under ambiguity; weigh evidence; <b>check what the AI says</b>. Open-ended problems with no answer key.</p></div>
+</div>
+<div class="cols mt" style="grid-template-columns:1fr 1fr">
+  <div class="card c-b"><h4>Keep the foundations, change why we teach them</h4><p class="small">Math and facts still matter, but as the base for <b>understanding and verifying</b>, not as the end product. You can’t judge an AI’s proof if you have never written one.</p></div>
+  <div class="card c-m"><h4>Change how we assess</h4><p class="small">Fewer answer-key exams, more <b>process, projects, oral defenses, portfolios</b>. Grade the thinking, not just the final answer.</p></div>
+</div></div>
+  <footer><span>Rethinking Education in the Age of AI</span><span>6 / 13</span></footer>
+</section><section class="slide " id="s7" data-notes="Second question: what&#x27;s the human role? Background first. Intelligence is getting cheap and widely available. According to the Stanford AI Index, the cost of GPT-3.5-level AI fell about 280 times in two years, from 20 dollars to 7 cents per million tokens. You can now run strong open-weight models offline on an ordinary 16-gigabyte laptop. And almost one in five working-age adults worldwide already uses generative AI. Knowledge itself is turning into a commodity, like electricity or search." data-min="0.75" data-cum="5.75">
+  <header><div class="kicker">Q2 · The human role · Background</div><h2>Intelligence is getting cheap and everywhere</h2><div class="rule"></div></header><div class="content">
+<div class="stats4">
+  <div class="stat o"><div class="sv lg">280×</div><div class="sl">drop in the cost of GPT-3.5-level AI: <b>$20 → $0.07</b> per million tokens (Nov 2022 → Oct 2024)</div></div>
+  <div class="stat b"><div class="sv lg">16 GB</div><div class="sl">a laptop with 16 GB of memory can run strong <b>open-weight</b> models such as gpt-oss-20b and Gemma, offline</div></div>
+  <div class="stat"><div class="sv lg">18.8%</div><div class="sl">of the world’s working-age population used generative AI by mid-2026</div></div>
+</div>
+<div class="card c-b mt"><p>Knowledge and raw problem-solving are becoming a <b>commodity</b>, like electricity or search. What used to need an expert can now be had on a laptop for almost nothing.</p></div>
+<p class="cap mt">Sources: Stanford HAI AI Index 2025; OpenAI gpt-oss release (2025); Microsoft Global AI Diffusion Report Q2 2026.</p></div>
+  <footer><span>Rethinking Education in the Age of AI</span><span>7 / 13</span></footer>
+</section><section class="slide " id="s8" data-notes="So what is unique about humans? I don&#x27;t think the answer is human versus AI. I think future human capability is human plus AI, so the unit of capability becomes a person working with AI. The human supplies goals and questions, taste, context, verification, responsibility for the result, and relationships with other people. The AI supplies knowledge, speed and scale. So the gap that matters most isn&#x27;t humans against machines. It&#x27;s between people who know how to direct AI and people who don&#x27;t." data-min="1.0" data-cum="6.75">
+  <header><div class="kicker">Q2 · The human role · Proposal</div><h2>The future human capability is human + AI</h2><div class="rule"></div></header><div class="content">
+<div class="formula"><span class="h">Human</span><span class="x">+</span><span class="a">AI</span></div>
+<p class="center small" style="margin-top:4px">The unit of capability is no longer the individual. It is the individual <b>with</b> AI.</p>
+<div class="cols mt" style="grid-template-columns:1fr 1fr;align-items:stretch">
+  <div class="card"><h4>What the human brings</h4>
+    <div class="chips"><span class="chip o">Goals &amp; questions</span><span class="chip o">Taste</span><span class="chip o">Context</span><span class="chip o">Verification</span><span class="chip o">Responsibility</span><span class="chip o">Relationships</span></div></div>
+  <div class="card c-b"><h4>What the AI brings</h4>
+    <div class="chips"><span class="chip b">Knowledge</span><span class="chip b">Speed</span><span class="chip b">Scale</span><span class="chip b">Tireless search</span><span class="chip b">Drafts &amp; options</span></div></div>
+</div>
+<p class="center mt">So the gap that matters is not human vs. AI. It is <b class="o">people who can direct AI</b> vs. people who can’t.</p></div>
+  <footer><span>Rethinking Education in the Age of AI</span><span>8 / 13</span></footer>
+</section><section class="slide " id="s9" data-notes="So education needs to teach students how to use and steer AI. Step one is knowing what it can and can&#x27;t do. The frontier is jagged. The same model that solves olympiad problems can still invent citations, flatter you, miss your context, or fail without telling you. Then the core skills: specify the task clearly, decide what to delegate, verify the output, and iterate. I&#x27;d treat this like writing: something taught across every subject, not one elective. A simple assignment: use AI for a draft, then defend and correct it in class." data-min="1.0" data-cum="7.75">
+  <header><div class="kicker">Q2 · The human role · Proposal</div><h2>Teach students to use and steer AI</h2><div class="rule"></div></header><div class="content">
+<div class="cols" style="grid-template-columns:1fr 1fr;align-items:start">
+  <div>
+    <p><b>Know what AI can and can’t do.</b> The frontier is <i>jagged</i>: superhuman at olympiad math, yet it can still</p>
+    <ul class="mt small"><li><b>hallucinate</b> citations and facts with confidence</li><li>be <b>sycophantic</b>, telling you what you want to hear</li><li>lack your <b>context</b>, values and goals</li><li>fail quietly on tasks outside its training</li></ul>
+  </div>
+  <div>
+    <p><b>Core “AI steering” skills</b> for every student:</p>
+    <ol class="steps mt" style="font-size:17px"><li><b>Specify</b>: break a goal into clear tasks and give context</li><li><b>Delegate</b>: decide what to hand off and what to keep</li><li><b>Verify</b>: check, test, cross-examine the output</li><li><b>Iterate</b>: critique, redirect, combine with your own work</li></ol>
+  </div>
+</div>
+<div class="card c-o mt"><p class="small">Treat AI literacy like writing literacy: taught in <b>every subject</b>, not as a single elective. Example: “use AI to draft, then defend and correct it in class.”</p></div></div>
+  <footer><span>Rethinking Education in the Age of AI</span><span>9 / 13</span></footer>
+</section><section class="slide " id="s10" data-notes="Third question: how do we use AI for human flourishing? The trend here worries me. Whoever controls GPUs and tokens gets more productive. Four companies alone are spending about 730 billion dollars on capex this year, mostly on AI data centers. If productivity scales with compute, access to tokens becomes a new kind of capital. We can already see it in adoption. Microsoft&#x27;s data show 29% usage in the Global North against 16% in the Global South, and the gap has widened every quarter. Left alone, AI could make inequality worse." data-min="1.0" data-cum="8.75">
+  <header><div class="kicker">Q3 · AI for flourishing · Background</div><h2>The risk: whoever owns GPUs and tokens gets ahead</h2><div class="rule"></div></header><div class="content">
+<div class="cols" style="grid-template-columns:1fr 1.1fr;align-items:start">
+  <div>
+    <div class="stat o" style="text-align:left;padding:16px 20px"><div class="sv lg">≈ $730B</div><div class="sl">2026 capex by just <b>four companies</b> (Amazon, Alphabet, Microsoft, Meta), up ~78% from 2025, mostly on AI data centers and GPUs</div></div>
+    <p class="small mt">If productivity scales with compute, <b>access to tokens</b> becomes a new kind of capital. Token-rich people, firms and countries pull further ahead.</p>
+  </div>
+  <div>
+    <p class="small"><b>Share of working-age population using generative AI</b> (Microsoft):</p>
+    <div class="mt">
+      <div class="gapbar"><span>Global North</span><div class="track"><div class="fill" style="width:57.6%;background:var(--blue)"></div></div><b>28.8%</b></div>
+      <div class="gapbar"><span>Global South</span><div class="track"><div class="fill" style="width:32.4%;background:var(--orange)"></div></div><b>16.2%</b></div>
+    </div>
+    <p class="small mt">The gap is <b class="o">widening</b>: 10.6 → 12.1 → 12.6 percentage points (H2 2025 → Q2 2026).</p>
+    <p class="cap mt">Sources: company Q3 2026 earnings guidance; Microsoft Global AI Diffusion Reports Q1 &amp; Q2 2026.</p>
+  </div>
+</div></div>
+  <footer><span>Rethinking Education in the Age of AI</span><span>10 / 13</span></footer>
+</section><section class="slide " id="s11" data-notes="So policy and education should push against concentration. First, democratize access: public compute and token credits for schools, support for open-weight and local-language models, and AI that runs on cheap devices. Second, create new opportunities: AI literacy in every school, not just elite ones, reskilling for adults, and AI tutors for students who can&#x27;t afford human tutors. Third, point AI at good uses. Teach students to use it to create and help, in games, film, art, science, medicine and their own communities, and not for weapons, surveillance or manipulation. Ethics should be part of how AI is taught, not a footnote." data-min="1.0" data-cum="9.75">
+  <header><div class="kicker">Q3 · AI for flourishing · Proposal</div><h2>Design policy and education against concentration</h2><div class="rule"></div></header><div class="content">
+<div class="cols3">
+  <div class="card"><h4>1 · Democratize access</h4><p class="small">Public compute and <b>token credits</b> for schools and students; support <b>open-weight</b> and local-language models; AI that runs on cheap devices.</p></div>
+  <div class="card c-b"><h4>2 · Create new opportunity</h4><p class="small">AI literacy for <b>every</b> school, not just elite ones; reskilling for adults; AI tutors for students who can’t afford human ones.</p></div>
+  <div class="card" style="--x:1"><h4>3 · Point it at good uses</h4><p class="small">Teach students to apply AI to <b>create and help</b>, with ethics built in, not taught as an afterthought.</p></div>
+</div>
+<div class="dontdo mt">
+  <div class="yes"><h4>Encourage</h4>Games, film, music and art · science and medicine · tutoring and accessibility · local community problems</div>
+  <div class="no"><h4>Steer away from</h4>Weapons development · mass surveillance and manipulation · uses that concentrate power or replace people without giving anything back</div>
+</div></div>
+  <footer><span>Rethinking Education in the Age of AI</span><span>11 / 13</span></footer>
+</section><section class="slide " id="s12" data-notes="To sum up. Question one: AI is superhuman wherever answers can be checked, so education should prioritize the capabilities that can&#x27;t be checked automatically. Question two: intelligence is becoming cheap, so the future human capability is human plus AI, and every student should learn to steer and verify it. Question three: compute concentrates power, so we should democratize access and aim AI at creative and helpful uses. Thank you, and I&#x27;m happy to take questions." data-min="0.5" data-cum="10.25">
+  <header><div class="kicker">Summary</div><h2>Rethinking education in the age of AI</h2><div class="rule"></div></header><div class="content">
+<table><colgroup><col style="width:22%"><col style="width:36%"><col style="width:42%"></colgroup>
+<thead><tr><th>Question</th><th>What’s happening</th><th>What education should do</th></tr></thead><tbody>
+<tr><td><b>1 · What to teach</b></td><td>AI is superhuman where answers are <b>verifiable</b> (RLVR)</td><td>Prioritize creativity, taste, communication and judgment; assess the process</td></tr>
+<tr><td><b>2 · Human role</b></td><td>Intelligence is cheap, local, everywhere</td><td><b>Human + AI</b>: teach every student to use, steer and verify AI</td></tr>
+<tr><td><b>3 · Flourishing</b></td><td>Compute and tokens concentrate power; the adoption gap is widening</td><td>Democratize access, create opportunity, aim AI at <b>creative and helpful</b> uses</td></tr>
+</tbody></table>
+<div class="qa">Thank you · Q &amp; A</div></div>
+  <footer><span>Rethinking Education in the Age of AI</span><span>12 / 13</span></footer>
+</section><section class="slide " id="s13" data-notes="Backup slide: sources." data-min="0.0" data-cum="10.25">
+  <header><div class="kicker">References</div><h2>Sources</h2><div class="rule"></div></header><div class="content">
+<ul class="refs">
+<li>Google DeepMind, <a href="https://deepmind.google/discover/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/">Gemini Deep Think achieves IMO gold-medal standard</a> (Jul 2025) · OpenAI IMO &amp; ICPC 2025 announcements</li>
+<li>D. Rein et al., <a href="https://arxiv.org/abs/2311.12022">GPQA: A Graduate-Level Google-Proof Q&amp;A Benchmark</a> (2023)</li>
+<li>Google DeepMind, <a href="https://deepmind.google/discover/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/">AlphaEvolve</a> (May 2025)</li>
+<li>OpenAI, <a href="https://openai.com/index/model-disproves-discrete-geometry-conjecture/">A model has disproved a central conjecture in discrete geometry</a> (May 2026) · <a href="https://www.nature.com/articles/d41586-026-01651-0">Nature news</a> · <a href="https://www.quantamagazine.org/why-the-legendary-erdos-problems-are-falling-to-ai-20260803/">Quanta: Why the Erdős problems are falling to AI</a> (Aug 2026)</li>
+<li>DeepSeek-AI, <a href="https://arxiv.org/abs/2501.12948">DeepSeek-R1</a> (2025) · J. Wei, <a href="https://www.jasonwei.net/blog/asymmetry-of-verification-and-verifiers-law">Asymmetry of verification and verifier’s law</a> (2025)</li>
+<li>Stanford HAI, <a href="https://hai.stanford.edu/ai-index/2025-ai-index-report">AI Index Report 2025</a></li>
+<li>Microsoft AI Economy Institute, <a href="https://blogs.microsoft.com/on-the-issues/2026/09/21/the-continued-state-of-global-ai-diffusion-in-2026/">Global AI Diffusion, Q2 2026</a> · <a href="https://www.tomshardware.com/tech-industry/big-tech/big-techs-ai-spending-plans-reach-725-billion">Big Tech 2026 capex</a></li>
+</ul></div>
+  <footer><span>Rethinking Education in the Age of AI</span><span>13 / 13</span></footer>
+</section>
+</div></div>
+<div id="notes"><h5>Speaker notes <span id="nmin"></span></h5><div id="notes-body"></div></div>
+<div id="bar">
+  <button id="prev" aria-label="Previous slide">←</button>
+  <button id="next" aria-label="Next slide">→</button>
+  <span id="count"></span>
+  <div id="progress"><div></div></div>
+  <span id="timer" title="Elapsed time / where the plan says you should be at the end of this slide">⏱ 00:00</span>
+  <button id="treset" title="Reset timer">↺</button>
+  <button id="tnotes">Notes (N)</button>
+  <button id="tfull">Fullscreen (F)</button>
+</div>
+<script>
+const UI = {"plan": "plan", "suggest": "suggested", "mins": "min"};
+const slides = [...document.querySelectorAll('.slide')];
+let cur = 0, t0 = null;
+const fmt = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+function fit() {
+  if (document.body.classList.contains('all')) return;
+  const vp = document.getElementById('viewport');
+  document.getElementById('stage').style.transform = `scale(${Math.min(vp.clientWidth / 1300, vp.clientHeight / 740)})`;
+}
+function tick() {
+  const el = document.getElementById('timer');
+  const plan = parseFloat(slides[cur].dataset.cum) * 60, start = plan - parseFloat(slides[cur].dataset.min) * 60;
+  if (t0 === null) { el.textContent = `⏱ 00:00 · ${UI.plan} ${fmt(plan)}`; el.className = ''; return; }
+  const e = (Date.now() - t0) / 1000;
+  el.textContent = `⏱ ${fmt(e)} · ${UI.plan} ${fmt(plan)}`;
+  el.className = e > plan + 60 ? 'behind' : (e < start - 60 ? 'ahead' : '');
+}
+function show(i) {
+  cur = Math.max(0, Math.min(slides.length - 1, i));
+  if (t0 === null && cur > 0) t0 = Date.now();
+  slides.forEach((s, k) => s.classList.toggle('active', k === cur));
+  document.getElementById('count').textContent = `${cur + 1} / ${slides.length}`;
+  document.querySelector('#progress div').style.width = `${100 * (cur + 1) / slides.length}%`;
+  document.getElementById('notes-body').textContent = slides[cur].dataset.notes || '—';
+  document.getElementById('nmin').textContent = `· ${UI.suggest} ${slides[cur].dataset.min} ${UI.mins}`;
+  if (location.hash !== '#' + (cur + 1)) history.replaceState(null, '', '#' + (cur + 1));
+  tick();
+}
+function toggleNotes() { const n = document.getElementById('notes'); n.style.display = n.style.display === 'block' ? 'none' : 'block'; }
+function toggleFull() { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+document.addEventListener('keydown', e => {
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); show(cur + 1); }
+  else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(cur - 1); }
+  else if (e.key === 'Home') show(0); else if (e.key === 'End') show(slides.length - 1);
+  else if (e.key === 'n' || e.key === 'N') toggleNotes(); else if (e.key === 'f' || e.key === 'F') toggleFull();
+});
+document.getElementById('prev').onclick = () => show(cur - 1);
+document.getElementById('next').onclick = () => show(cur + 1);
+document.getElementById('tnotes').onclick = toggleNotes;
+document.getElementById('tfull').onclick = toggleFull;
+document.getElementById('treset').onclick = () => { t0 = Date.now(); tick(); };
+let tx = null;
+document.addEventListener('touchstart', e => tx = e.touches[0].clientX, {passive: true});
+document.addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx;
+  if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); tx = null; });
+window.addEventListener('resize', fit);
+setInterval(tick, 1000);
+window.addEventListener('DOMContentLoaded', () => {
+  if (new URLSearchParams(location.search).has('all')) document.body.classList.add('all');
+  fit();
+  const h = parseInt(location.hash.slice(1)); show(isNaN(h) ? 0 : h - 1);
+  window.READY = true;
+});
+</script>
+</body>
+</html>
