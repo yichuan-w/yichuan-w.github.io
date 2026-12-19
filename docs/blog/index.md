@@ -48,6 +48,12 @@ Longer running logs and notes that do not fit the buckets above.
 
 - [Opportunities in the Open-Source Agentic RL Landscape](summer-plan.md) — June 2026. The missing end-to-end open-source pipeline: domain-specialized RL plus on-policy distillation, and where the highest-impact contributions are.
 
+## Interesting Finding with AI
+
+Experiments where an AI agent does the digging.
+
+- [What 230 arXiv Source Archives Leak](arxiv-source-archaeology.md) — December 2026. Reading the LaTeX comments behind a month of top Hugging Face Daily Papers: one removed results row, one table that does not add up, and a lot of clean sources.
+
 ## About
 
 This blog is where I share my thoughts on research papers, system design, and technical insights from my work in machine learning systems and high-performance computing. I also document practical lessons learned from building real-world systems, including the challenges and surprises encountered during development.
