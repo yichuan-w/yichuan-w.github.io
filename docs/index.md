@@ -34,23 +34,21 @@ Many of our research projects on agent memory systems and personal agent systems
 </span>
 
 ## News
-[12/2026] Two papers accepted to **ICLR 2027**: [DR Pixel](https://arxiv.org/abs/2611.03097) ([code](https://github.com/StarTrail-org/DRPixel)) and [OARS](https://drive.google.com/file/d/1wlYecy_dbmyFPkUrH7NoL9MtbyFcKkgE/view)!
+[12/2026] Excited to release [ArtRL](https://artrl.ai) ![GitHub Repo stars](https://img.shields.io/github/stars/facebookresearch/ArtRL?style=social): agentic RL where every task adapts to the policy, online. Instead of training on a fixed task set, ArtRL rewrites tasks as the policy improves, giving 1.7–2× the gain of fixed-task RL, better generalization to OOD agentic benchmarks, and far less reward hacking. It plugs into any RL loop in 4 lines. Check out the [paper](https://arxiv.org/abs/2612.21970) and the [code](https://github.com/facebookresearch/ArtRL)!
 
-[12/2026] Released [ArtRL](https://artrl.ai) ![GitHub Repo stars](https://img.shields.io/github/stars/facebookresearch/ArtRL?style=social): agentic RL where every task adapts to the policy, online, with 1.7–2× the gain of fixed-task RL. [paper](https://arxiv.org/abs/2612.21970), [code](https://github.com/facebookresearch/ArtRL).
+[11/2026] Released [StreamEmbed](https://github.com/StarTrail-org/StreamEmbed): search your screen history by describing what you saw. It indexes a screenshot every 5 s right on your laptop, 2.8–3.7× faster than Qwen3-VL-Embedding-2B. Check out the [paper](https://arxiv.org/abs/2611.18516), the [thread](https://x.com/YichuanM/status/2123166130877661551), and install it from [PyPI](https://pypi.org/project/streamembed/).
 
-[11/2026] Released [StreamEmbed](https://github.com/StarTrail-org/StreamEmbed): search your screen history by describing what you saw. [paper](https://arxiv.org/abs/2611.18516), [thread](https://x.com/YichuanM/status/2123166130877661551), [PyPI](https://pypi.org/project/streamembed/).
+[11/2026] Released a blog post on RL algorithms: [Beyond Score Centering: What Else Can We Optimize in Async RL?](https://sky-posttrain.github.io/score-centering-async-rl/) ([code](https://github.com/yichuan-w/Async-RL-Science)). It is our first study of how RL algorithms behave under async training: what to add on top of score centering (a state-level KL mask and an age-scheduled KL penalty), and why sampling the rollout buffer at random beats oldest-first. The code, the runs and the plotting scripts behind every figure are open source.
 
-[11/2026] New blog post: [Beyond Score Centering: What Else Can We Optimize in Async RL?](https://sky-posttrain.github.io/score-centering-async-rl/) ([code](https://github.com/yichuan-w/Async-RL-Science)), our first study of how RL algorithms behave under async training.
-
-[11/2026] Two new preprints on vision-language agents: [GeoGuesser Bench](https://arxiv.org/abs/2611.02698) and [DR Pixel](https://arxiv.org/abs/2611.03097) ([code](https://github.com/StarTrail-org/DRPixel)).
+[11/2026] Two new preprints on vision-language agents! [GeoGuesser Bench](https://arxiv.org/abs/2611.02698) benchmarks VLM agents on interactive geolocation, and [DR Pixel](https://arxiv.org/abs/2611.03097) ([code](https://github.com/StarTrail-org/DRPixel)) does page-native deep research with vision-language models.
 
 [10/2026] Gave a talk on [Agentic RL Training in PyTorch](https://events.linuxfoundation.org/pytorch-conference-north-america/program/schedule/?id=1256335) at PyTorch Conference 2026 in San Jose ([video](https://www.youtube.com/watch?v=dOTxc4-EqmE)).
 
 [10/2026] Passed my qualifying exam and became a PhD candidate!
 
-[08/2026] New [blog post](/blog/GDN-train-inference-mismatch-asyncRL) on killing the training-inference numeric mismatch in RL for linear attention ([thread](https://x.com/YichuanM/status/2085463113189802207)).
+[08/2026] We wrote a [blog post](/blog/GDN-train-inference-mismatch-asyncRL) on killing the training-inference numeric mismatch in RL for linear attention, and on whether it actually helps async RL. There is also a [thread](https://x.com/YichuanM/status/2085463113189802207) on it.
 
-[06/2026] Released [PixelRAG](https://github.com/StarTrail-org/PixelRAG) ![GitHub Repo stars](https://img.shields.io/github/stars/StarTrail-org/PixelRAG?style=social): RAG that retrieves directly over web *screenshots* instead of extracted text. [paper](https://arxiv.org/abs/2606.28344), [playground](https://pixelrag.ai/).
+[06/2026] Excited to release [PixelRAG](https://github.com/StarTrail-org/PixelRAG) ![GitHub Repo stars](https://img.shields.io/github/stars/StarTrail-org/PixelRAG?style=social), a next-generation search assistant for LLMs: it retrieves directly over web *screenshots* instead of extracted text, keeping the layout, tables and figures that text-only pipelines throw away. Read the [paper](https://arxiv.org/abs/2606.28344), or try it in the [live playground](https://pixelrag.ai/)!
 
 [05/25/2026] I joined the Meta MSL Infra PyTorch team as a Research Scientist Intern, working on post-training infrastructure.
 
@@ -62,7 +60,7 @@ Many of our research projects on agent memory systems and personal agent systems
 
 [09/22/2025] DLPM is verified to work on real workload at [Yandex LLM serving stack](https://github.com/tazjin/sglang/pull/1)!
 
-[08/10/2025] Released [LEANN](https://github.com/StarTrail-org/LEANN) ![GitHub Repo stars](https://img.shields.io/github/stars/StarTrail-org/LEANN?style=social), a fully local RAG with 97% storage savings, and one of the first open-source engines to bring semantic search to Claude Code.
+[08/10/2025] We release [LEANN](https://github.com/StarTrail-org/LEANN) ![GitHub Repo stars](https://img.shields.io/github/stars/StarTrail-org/LEANN?style=social), a fully local RAG with 97% storage savings. One of the first open-source engines to bring semantic search to Claude Code, all with zero cloud cost and full privacy. Drop me an email if you’d like to contribute — we’re on a mission to build an engine that understands every piece of data on your PC.
 
 [06/20/2025] I will attend SIGMOD in Berlin this year. Let's chat about vector database, RAG, LLM and we can hang around!
 
