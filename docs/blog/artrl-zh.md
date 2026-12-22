@@ -4,7 +4,7 @@ date: 2026-12-21
 comments: true
 ---
 
-# ArtRL：迈向无限运行、永不枯竭的 Agentic RL
+# ArtRL：迈向无限运行、永不枯竭的 Agentic RL { .artrl-title }
 
 *Yichuan Wang · 2026 年 12 月 21 日 · [English](artrl.md)*
 

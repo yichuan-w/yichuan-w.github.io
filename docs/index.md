@@ -272,7 +272,7 @@ FrontierCS Team
 **Accepted by ICML 2026**
 
 ## Selected Blog Posts
-- [ArtRL: Toward Agentic RL That Never Runs Out of Tasks](blog/artrl.md) · [中文版](blog/artrl-zh.md) · December 2026. What can a coding task still teach a model that solves it 12 times out of 12?
+- [ArtRL: Toward Agentic RL That Can Run Forever Without Running Out of Tasks](blog/artrl.md) · [中文版](blog/artrl-zh.md) · December 2026. What can a coding task still teach a model that solves it 12 times out of 12?
 - [Zero-KL RL: Defending Against the Training-Inference Numeric Mismatch in RL (Especially Linear Attention) — and Whether It Helps Async RL](/blog/GDN-train-inference-mismatch-asyncRL) - Aug 2026. Driving the trainer/generator logprob gap to exactly zero for linear attention, and measuring what it buys under async RL. **130k+ views** ([thread](https://x.com/YichuanM/status/2085463113189802207), [code](https://github.com/yichuan-w/torchtitan-batch-invarient-GDN)); presented in an invited talk at MiniMax.
 - [Beyond Score Centering: What Else Can We Optimize in Async RL?](https://sky-posttrain.github.io/score-centering-async-rl/) - Nov 2026. Our first study of how RL algorithms behave under async training ([thread](https://x.com/YichuanM/status/2122407135162282346), [code](https://github.com/yichuan-w/Async-RL-Science)); presented in an invited talk at MiniMax.
 

@@ -80,3 +80,14 @@
   --md-typeset-color:                  hsla(272, 91%, 29%, 1);
   --md-typeset-a-color:                hsla(272, 91%, 29%, 1);
 }
+
+/* ArtRL article headings */
+.md-typeset h1.artrl-title {
+  font-size: 1.6em;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--md-default-fg-color--light);
+  margin-bottom: .55em;
+}
+.md-typeset h1.artrl-title ~ h2 { font-size: 1.35em; font-weight: 500; }
+.md-typeset h1.artrl-title ~ h3 { font-size: 1.12em; font-weight: 500; }

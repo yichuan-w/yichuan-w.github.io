@@ -1,55 +1,45 @@
 ---
-title: "ArtRL: Toward Agentic RL That Never Runs Out of Tasks"
+title: "ArtRL: Toward Agentic RL That Can Run Forever Without Running Out of Tasks"
 date: 2026-12-21
 comments: true
 ---
 
-# ArtRL: Toward Agentic RL That Never Runs Out of Tasks
+# ArtRL: Toward Agentic RL That Can Run Forever Without Running Out of Tasks { .artrl-title }
 
 *Yichuan Wang · December 21, 2026 · [中文版](artrl-zh.md)*
 
-[ArtRL](https://artrl.ai/) · [Paper](https://arxiv.org/abs/2612.21970) · [GitHub](https://github.com/facebookresearch/ArtRL) · [知乎原文](https://zhuanlan.zhihu.com/p/2117923143553700535)
+[ArtRL](https://artrl.ai/) · [Paper](https://arxiv.org/abs/2612.21970) · [GitHub](https://github.com/facebookresearch/ArtRL) · [Original post on Zhihu](https://zhuanlan.zhihu.com/p/2117923143553700535)
 
-[![Terminal-Bench 2.1 at 9B, 35B and 122B. At 9B we gained 18 points versus 8.8 with fixed tasks.](artrl-assets/preview/cover.webp){ width="900" height="507" loading="eager" fetchpriority="high" decoding="async" }](artrl-assets/cover.png)
+[![ArtRL on Terminal-Bench 2.1. The 9B model gained 18 percentage points with ArtRL and 8.8 with fixed-task RL.](artrl-assets/preview/cover.webp){ width="900" height="507" loading="eager" fetchpriority="high" decoding="async" }](artrl-assets/cover.png)
 
 ## 1. Overview
 
-What do you do with a coding task once your model solves it 12 times out of 12?
-
-One obvious answer is to change the sampler. If a task has stopped giving you a useful gradient, skip it and sample something else. But the better your model gets, the more tasks you have to skip. At some point you have to ask where the next set of tasks will come from.
-
-That's the question we worked on at Berkeley, Meta, and Princeton. We call our approach **ArtRL**, short for *Adaptively Rewriting Tasks Online for Agentic RL*. When the model gets a task right every time, we read the rollouts and make the task harder. When it fails every time, we look for the point where it got stuck and make the task easier. We keep training while all of this happens.
-
-**Our 9B model went from 22.2% to 40.2% on Terminal-Bench 2.1.** That put it within 2.7 points of the 122B base model (42.9%). Training on the same fixed tasks took 9B to 31.0%, so we more than doubled the gain. We also saw gains of 14.4 and 13.1 points over the respective 35B and 122B base models.
-
-### Why we run out of useful rollouts
-
-Agentic RL often comes near the end of training a modern LLM. It's one of the stages that matters most for what you actually ship. Say a model can solve a problem if you give it several tries. You'd really like it to pick one of those good trajectories on the first try. That's one way I think about closing the gap between pass@k and pass@1.
+Agentic RL is usually the last stage of training a modern LLM, and it’s one of the most important stages when it comes to shipping the model. It can make the model much more useful, shape its behavior, and improve its capabilities. (One way to think about it is getting pass@1 as close as possible to pass@k by concentrating more of the probability mass on correct behavior.)
 
 <figure markdown="1">
 
-[![Kimi K3 technical report, Figure 8 (July 2026). As RL compute increases, scores generally rise across eight tasks, including coding, search, and tool use. The dashed red lines show the average number of interaction steps.](artrl-assets/preview/kimi-k3.webp){ width="900" height="399" loading="lazy" decoding="async" }](artrl-assets/kimi-k3.png)
+[![Figure 8 from the Kimi K3 technical report (July 2026). As RL training compute increases, scores (blue lines) generally improve across eight types of tasks, including coding, search, and tool use. The average number of interaction steps (dashed red lines) also goes up.](artrl-assets/preview/kimi-k3.webp){ width="900" height="399" loading="lazy" decoding="async" }](artrl-assets/kimi-k3.png)
 
-<figcaption>Kimi K3 technical report, Figure 8 (July 2026). As RL compute increases, scores generally rise across eight tasks, including coding, search, and tool use. The dashed red lines show the average number of interaction steps.</figcaption>
+<figcaption>Figure 8 from the Kimi K3 technical report (July 2026). As RL training compute increases, scores (blue lines) generally improve across eight types of tasks, including coding, search, and tool use. The average number of interaction steps (dashed red lines) also goes up.</figcaption>
 </figure>
 
 <figure markdown="1">
 
-[![MiniMax-M4 technical report, Figure 17 (December 2026). The solid lines show scores on four tasks over the course of RL training.](artrl-assets/preview/minimax-m4.webp){ width="900" height="588" loading="lazy" decoding="async" }](artrl-assets/minimax-m4.png)
+[![Figure 17 from the MiniMax-M4 technical report (December 2026). Scores on all four tasks (solid lines) generally improve over the course of RL training.](artrl-assets/preview/minimax-m4.webp){ width="900" height="588" loading="lazy" decoding="async" }](artrl-assets/minimax-m4.png)
 
-<figcaption>MiniMax-M4 technical report, Figure 17 (December 2026). The solid lines show scores on four tasks over the course of RL training.</figcaption>
+<figcaption>Figure 17 from the MiniMax-M4 technical report (December 2026). Scores on all four tasks (solid lines) generally improve over the course of RL training.</figcaption>
 </figure>
 
-These rollouts are expensive. An agent might spend a long time in a terminal reading files, editing code, and running tests. Now imagine paying for twelve such runs and getting the same binary reward on every single one.
+At the same time, people have found agentic RL incredibly demanding on the infrastructure side (by which I mean it’s very expensive to run). Quite often, for a given task, either every rollout succeeds or every rollout fails. You end up wasting a lot of rollouts, and even the tasks you solve give you no gradient when every attempt succeeds. This gets particularly painful as the model improves during training and solves more and more tasks. You get less and less training signal per rollout.
 
 <figure markdown="1">
 
-[![The Tmax paper from UW and Ai2 illustrates the problem. As the policy improves, more tasks in a fixed pool get solved on every attempt.](artrl-assets/preview/tmax.webp){ width="654" height="555" loading="lazy" decoding="async" }](artrl-assets/tmax.jpg)
+[![The Tmax paper from UW and Ai2 illustrates the same problem. As the model gets stronger, more tasks in the offline pool become easy enough for it to solve on every attempt.](artrl-assets/preview/tmax.webp){ width="654" height="555" loading="lazy" decoding="async" }](artrl-assets/tmax.jpg)
 
-<figcaption>The Tmax paper from UW and Ai2 illustrates the problem. As the policy improves, more tasks in a fixed pool get solved on every attempt.</figcaption>
+<figcaption>The Tmax paper from UW and Ai2 illustrates the same problem. As the model gets stronger, more tasks in the offline pool become easy enough for it to solve on every attempt.</figcaption>
 </figure>
 
-Take GRPO as a familiar example. A lot of people use variants of group REINFORCE these days, but the same issue comes up when you center rewards within a group. Here's the normalized advantage for rollout *i* in a group of *k* attempts at the same prompt.
+Take the classic example of GRPO. (Group REINFORCE may well be more common in industry by now, but either way, we’re still talking about group-based methods.) If every attempt at a task fails, or every attempt succeeds, the model learns nothing from that group. So how do we keep the model learning, potentially indefinitely? That becomes a pretty important question.
 
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="Group-normalized advantage">
 <msub><mover><mi>A</mi><mo>^</mo></mover><mi>i</mi></msub><mo>=</mo>
@@ -57,280 +47,288 @@ Take GRPO as a familiar example. A lot of people use variants of group REINFORCE
 <mrow><mi>std</mi><mo>(</mo><msub><mi>R</mi><mn>1</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>R</mi><mi>k</mi></msub><mo>)</mo><mo>+</mo><mi>ε</mi></mrow></mfrac>
 </math>
 
-If the rewards are all zero or all one, every rollout gets zero advantage. We just paid for a whole group of trajectories and got no policy gradient from those rewards.
+Clearly, if the rewards for a given prompt are all 0 or all 1, every sample has an advantage of 0. None of the trajectories we rolled out for that prompt contribute a gradient signal to this policy update. We basically ran them for nothing.
 
-We can filter tasks, reorder them, check their quality offline, or add hints in advance. DAPO filters out groups with zero reward variance online. All of these are useful. But a dataset calibrated offline knows what the policy could do at step zero. How would it know what the policy needs at step 200?
+There are plenty of standard approaches, including filtering, reordering, and offline quality checks. DAPO is a well-known example of filtering out groups with zero advantage and zero gradient online. More recently, people have also tried adding hints offline. But none of these approaches can keep the model learning indefinitely. Any offline method has the same limitation. It can’t see how the policy changes during RL and come up with tasks that match it as it evolves.
 
-<figure markdown="1">
+That’s what we’re trying to do with ArtRL ([Adaptively Rewriting Tasks Online for Agentic RL](https://artrl.ai/)), a step toward agentic RL that can run indefinitely without running out of tasks. During training, we let the model change the instructions, environment, verifier, and solution. We put together a fairly rigorous recipe for quality control so that we can maintain the quality of the RL tasks and keep the whole thing running efficiently. (More on this below! In a nutshell, we use the text of the model’s online rollouts to gauge what the policy can do right now, then write new tasks whose difficulty matches its current ability.)
 
-[![ArtRL uses the trajectories from all-success and all-failure groups to rewrite a task. The new version takes the old one’s place in the training pool.](artrl-assets/preview/overview.webp){ width="654" height="162" loading="lazy" decoding="async" }](artrl-assets/overview.jpg)
-
-<figcaption>ArtRL uses the trajectories from all-success and all-failure groups to rewrite a task. The new version takes the old one’s place in the training pool.</figcaption>
-</figure>
-
-I like to call this **on-policy data**. We're used to the idea that the policy learns from trajectories it generates itself. What if the tasks it gets to practice on also depend on those trajectories? A failed rollout can tell us quite a lot about what the model needs to practice next, even when its advantage is zero.
-
-That's what I mean by working toward a training run that never runs out of tasks. Our runs had finite compute budgets. What interested me was whether a task could still teach the model something when we stopped training.
-
-[Project and interactive examples](https://artrl.ai/) · [Technical report](https://arxiv.org/pdf/2612.21970) · [Code](https://github.com/facebookresearch/ArtRL)
-
-## 2. How we rewrite tasks
-
-The idea fits in a sentence. Getting it to work on long-horizon tasks took us most of the project.
-
-How do we know a rewritten task is solvable? Does the new requirement actually make the task harder? Will the policy have a chance to solve it next time? What happens after four or five rewrites? And how do we do all that without slowing down the RL loop?
-
-Here's an example where we made a task easier.
+A quick aside. I really like calling what we do in ArtRL **on-policy data**. One of the keys to RL’s success is that the model learns from on-policy trajectories, trajectories it generates itself rather than demonstrations from a teacher. What if we made the tasks themselves on-policy too? Our experience with this project suggests that doing so can make RL even more powerful.
 
 <figure markdown="1">
 
-[![All 12 attempts tried to load an 8 GB log into memory at once. Every one ran out of memory. We added a hint about streaming the file line by line and gave the agent a code skeleton.](artrl-assets/preview/streaming.webp){ width="654" height="527" loading="lazy" decoding="async" }](artrl-assets/streaming.jpg)
+[![ArtRL in a nutshell. When all attempts at a task succeed or all of them fail, ArtRL uses the trajectories to rewrite the task and replaces it with a version that’s about the right difficulty for the model. The tasks can keep getting harder as the model improves.](artrl-assets/preview/overview.webp){ width="654" height="162" loading="lazy" decoding="async" }](artrl-assets/overview.jpg)
 
-<figcaption>All 12 attempts tried to load an 8 GB log into memory at once. Every one ran out of memory. We added a hint about streaming the file line by line and gave the agent a code skeleton.</figcaption>
+<figcaption>ArtRL in a nutshell. When all attempts at a task succeed or all of them fail, ArtRL uses the trajectories to rewrite the task and replaces it with a version that’s about the right difficulty for the model. The tasks can keep getting harder as the model improves.</figcaption>
 </figure>
 
-Four design choices made a big difference.
+**TL;DR on the results.** On Terminal-Bench 2.1, Qwen3.5-9B trained with ArtRL is already pretty close to the 122B base model! The 9B model’s avg@5 went all the way from 22.2% to 40.2%, more than twice the gain from fixed-task RL. The 35B and 122B models gained 14.4 and 13.1 percentage points over their respective base models. Whatever model or dataset you’re using for RL, you can plug ArtRL in with four lines of [code](https://github.com/facebookresearch/ArtRL). You no longer have to spend so much time calibrating the data offline before training. We adapt to what your policy can do as it trains. In our experiments, this took less than 5% extra compute and added no wall-clock time.
 
-### Read the rollout traces
+[Project page](https://artrl.ai/) · [Technical report (about 40 pages)](https://arxiv.org/pdf/2612.21970) · [Source code](https://github.com/facebookresearch/ArtRL)
 
-“0 out of 12” tells us how often the model failed. Reading the traces tells us why. In the log example, we could leave the actual problem intact and give a hint about how to read the input.
+## 2. Method
 
-When all twelve attempts succeed, I want to know how they did it. Did the agent find a shortcut? Did it skip the part we thought would be hard? If so, we can close that loophole. If it really has mastered the task, we can add requirements that depend on the work it already did. That dependency matters if we want the agent to learn to work over longer horizons.
+The core idea fits in one sentence. We use the trajectories from the model’s rollouts, especially the groups where every attempt fails or every attempt succeeds, to rewrite the tasks, making hard ones easier and easy ones harder in the hope that they’ll give the model a training signal next time around.
 
-### Give the task author two kinds of memory
+It sounds simple enough. Implementing it is complicated, or maybe “tedious” is the better word. (If you’ve ever tried synthesizing long-horizon tasks, you know just how many details go into making sure the tasks are any good.)
 
-**Lineage memory** follows one task over time. What did we change last time, and what did the policy do in response? If a hint took the solve rate straight from zero to 100%, we should remember that before writing the next version.
+How do we make sure the task is valid? Is it meaningful and challenging? Will it give us a training signal the next time we sample it? How do we keep a task evolving round after round? And how do we do all of this without slowing down the async RL pipeline?
 
-**Peer memory** looks across other tasks the same policy is working on right now. It gives the author another way to estimate what this particular model can handle.
+To get the quality control right, we had to design a system for synthesizing data online.
 
 <figure markdown="1">
 
-[![We masked both rollout traces and memory. From the fourth rewrite onward, the fraction of rewrites that hit the target dropped from 71% to 55%. Terminal-Bench 2.1 avg@5 fell from 40.2% to 32.6%.](artrl-assets/preview/memory.webp){ width="566" height="390" loading="lazy" decoding="async" }](artrl-assets/memory.png)
+[![A worked example of how ArtRL makes a task harder or easier. Here we made it easier. Looking through the 12 traces, we found that the model tried to load an entire 8 GB log into memory every time. All 12 attempts ran out of memory. So we added a hint about streaming the file line by line and gave the model a code skeleton.](artrl-assets/preview/streaming.webp){ width="654" height="527" loading="lazy" decoding="async" }](artrl-assets/streaming.jpg)
 
-<figcaption>We masked both rollout traces and memory. From the fourth rewrite onward, the fraction of rewrites that hit the target dropped from 71% to 55%. Terminal-Bench 2.1 avg@5 fell from 40.2% to 32.6%.</figcaption>
+<figcaption>A worked example of how ArtRL makes a task harder or easier. Here we made it easier. Looking through the 12 traces, we found that the model tried to load an entire 8 GB log into memory every time. All 12 attempts ran out of memory. So we added a hint about streaming the file line by line and gave the model a code skeleton.</figcaption>
 </figure>
 
-### Separate task writing from verification
+There are four key design choices here.
 
-If I ask the same agent to write a reference solution and the tests, it's easy for it to write tests that happen to accept its own solution. That leaves a rather important question open. Would the tests accept a different, equally valid solution?
+### 1. Trace-guided task rewriting
 
-The **task author** can read and edit the environment, the instructions, and the reference solution. It can't see or edit the verifier.
+First, we use the traces to guide task writing. Whenever we make a task harder or easier, we look at the rollouts the current model generated during training. That gives us a much better idea of what the model can do.
 
-The **verifier author** sees the revised environment and instructions. It writes the verifier independently, without seeing the proposed solution.
+If all the attempts fail, we can see where the model got stuck and give it a hint about that particular step. If they all succeed, we can check whether there’s a shortcut or a step the model can easily bypass. We can close that loophole, or we can add genuinely challenging subtasks that depend on one another so the model gets to practice working over longer horizons.
 
-We then run the solution against the verifier. If they disagree, each author gets a chance to repair its own files. This caught problems on both sides.
+### 2. Two-level memory
+
+Second, we introduced two kinds of memory, lineage memory and peer memory. You can also think of them as the vertical and horizontal dimensions of memory.
+
+Peer memory lets us see how the current policy is doing on other tasks at this point in training. That gives us a better estimate of how far the model has come and what it’s capable of.
+
+Lineage memory lets us look back at how this particular task has changed. How did the model behave the last few times we made the task harder or easier? That history helps us decide how to rewrite it this time.
 
 <figure markdown="1">
 
-[![The two authors have different read and write permissions. They can resolve disagreements by running the task and repairing their own files.](artrl-assets/preview/verification.webp){ width="654" height="214" loading="lazy" decoding="async" }](artrl-assets/verification.jpg)
+[![Combining trace-guided rewriting with two-level memory helps us hit the target difficulty more often. When we masked out both traces and memory, the hit rate from the fourth rewrite onward fell from 71% to 55%, and Terminal-Bench 2.1 avg@5 dropped from 40.2% to 32.6%.](artrl-assets/preview/memory.webp){ width="566" height="390" loading="lazy" decoding="async" }](artrl-assets/memory.png)
 
-<figcaption>The two authors have different read and write permissions. They can resolve disagreements by running the task and repairing their own files.</figcaption>
+<figcaption>Combining trace-guided rewriting with two-level memory helps us hit the target difficulty more often. When we masked out both traces and memory, the hit rate from the fourth rewrite onward fell from 71% to 55%, and Terminal-Bench 2.1 avg@5 dropped from 40.2% to 32.6%.</figcaption>
 </figure>
 
-### Rewrite asynchronously
+### 3. Decoupled verification
 
-Most of us are ML systems PhD students. Asking everyone to sit around waiting for a rewrite was going to be a hard sell.
+Our third design choice was decoupled verification. If the same model writes both the task and the verifier, it gets to be both the player and the referee. It’s all too easy for it to take a shortcut and write a verifier tailored to its own solution.
 
-One rewrite can take 20–40 minutes. A step of async RL might take 5–8 minutes. If we waited for each batch of rewrites before starting the next step, we'd spend a lot of the run waiting.
+We call the agent that rewrites the task the **task author**. It can read and modify the environment, instructions, and solution. It can neither see nor modify the verifier.
+
+A second agent, the **verifier author**, sees only the revised environment and instructions. It writes the verifier independently, without seeing the task author’s proposed solution. That way, it has to judge correctness against the task requirements instead of writing tests around one particular solution.
+
+If the two disagree, meaning the proposed solution fails verification, we send the task back to both authors for revision. They can go back and forth like this a few times. This helps us produce high-quality, valid tasks that are less susceptible to reward hacking.
 
 <figure markdown="1">
 
-[![The task refresh pipeline runs alongside the async RL engine. Two API calls connect it to the training loop.](artrl-assets/preview/pipeline.webp){ width="654" height="199" loading="lazy" decoding="async" }](artrl-assets/pipeline.jpg)
+[![Decoupled verification. The diagram shows what each author can see, what’s hidden from them, and what they can edit.](artrl-assets/preview/verification.webp){ width="654" height="214" loading="lazy" decoding="async" }](artrl-assets/verification.jpg)
 
-<figcaption>The task refresh pipeline runs alongside the async RL engine. Two API calls connect it to the training loop.</figcaption>
+<figcaption>Decoupled verification. The diagram shows what each author can see, what’s hidden from them, and what they can edit.</figcaption>
 </figure>
 
-We start a rewrite as soon as we observe an all-success or all-failure group. Training moves on to other tasks. The only deadline that matters is the next time we draw this particular task.
+### 4. Async rewriting
 
-In our setup we keep the task order fixed across epochs. That gives us an entire epoch to finish the rewrite and replace the old version in place. An epoch can take hours, sometimes a day. That was plenty of time to hide the rewrite latency. In our comparison, the asynchronous schedule was about 5× faster than waiting synchronously.
+Finally, almost all of us are PhD students in ML systems, so of course we wanted the system to be efficient. We came up with a scheduling approach that lets us plug ArtRL into any RL framework. We call it async rewriting.
+
+<figure markdown="1">
+
+[![The task refresh pipeline is completely decoupled from the async RL engine. It’s essentially an add-on. Training and rewriting run asynchronously, so rewriting adds no time to the training run. Two simple API calls are all it takes to plug it into an RL engine.](artrl-assets/preview/pipeline.webp){ width="654" height="199" loading="lazy" decoding="async" }](artrl-assets/pipeline.jpg)
+
+<figcaption>The task refresh pipeline is completely decoupled from the async RL engine. It’s essentially an add-on. Training and rewriting run asynchronously, so rewriting adds no time to the training run. Two simple API calls are all it takes to plug it into an RL engine.</figcaption>
+</figure>
+
+To give you a sense of the timing, rewriting one task can take 20 to 40 minutes, while a step of async RL might take only 5 to 8 minutes. We obviously can’t have training sit there waiting for the rewrite. That would slow things down enormously.
+
+So we refresh tasks asynchronously. As soon as we see a group where all attempts fail or all succeed, we start rewriting the task. Training keeps going. As long as the rewrite finishes before we draw the same task again, we can overlap the entire rewrite with training. (One implementation detail here is that we don’t reshuffle the tasks between epochs. That means we always have exactly one epoch between consecutive draws of the same task. If the rewrite takes less than an epoch, we can hide all of its latency and simply replace the original task in place.)
+
+In practice, an epoch takes several hours, sometimes a whole day, so it’s pretty easy to finish in time. This gave us a 5× speedup over synchronous rewriting.
 
 ## 3. Results
 
 ### Setup
 
-We trained Qwen3.5-9B, 35B-A3B, and 122B-A10B. The latter two are mixture-of-experts models. All three started with the same 1,235 seed tasks we cleaned up from Renmin University's open-source CalibForge project. We went straight into RL without an additional SFT stage. Appendix D describes the data cleaning process.
+We trained three Qwen3.5 models, 9B, 35B-A3B, and 122B-A10B. The latter two are MoE models. We used only open-source data to train the terminal agents. We cleaned up the publicly available data from Renmin University’s CalibForge project and ended up with 1,235 seed tasks. All three models started from those same tasks and went straight into RL, with no extra SFT. We documented the data cleaning process in Appendix D so you can reproduce it.
 
-We held the remaining training settings fixed. Fixed-task RL kept using the original seeds, while ArtRL rewrote them online using the policy's rollouts. Our main evaluation was Terminal-Bench 2.1, with five attempts on each of its 89 tasks.
+To isolate the effect of rewriting tasks online, we kept all the other training settings the same. Fixed-task RL used the original tasks throughout training. ArtRL rewrote them online based on the model’s rollouts. Our main evaluation was Terminal-Bench 2.1, with five attempts on each of its 89 tasks. We’ll get to the out-of-distribution benchmarks later.
 
 ### Main results
 
-At **9B**, both runs started at 22.2% avg@5. Fixed-task RL gained 8.8 percentage points and finished at 31.0%. ArtRL gained 18.0 points and finished at 40.2%.
+Let’s start with 9B. Both runs started at 22.2% avg@5. Fixed-task RL finished at 31.0%, while ArtRL climbed to 40.2%. That’s a gain of 8.8 percentage points in one case and 18.0 in the other. We more than doubled the gain.
 
-At **35B**, the corresponding scores were 39.6% and 46.1%. At **122B**, our compute budget only let us train for 200 steps. ArtRL still reached 56.0%, 5.2 points ahead of fixed-task RL.
+The advantage held up as we scaled up the model. At 35B, ArtRL and fixed-task RL reached 46.1% and 39.6%, respectively. At 122B, we only had enough compute for 200 steps, but ArtRL still reached 56.0%, 5.2 points ahead of fixed-task RL. (One observation I’ll come back to later is that the larger models learned faster. That makes on-policy data particularly important, since any offline filtering method can only calibrate the tasks to the model at step 0.)
 
-With ArtRL, 9B finished just above the fixed-task 35B run (39.6%) and close to the 122B base model (42.9%). For comparison, offline filtering gave us 30.3%, and the open-source Tmax-9B, trained from the same base on 15,000 tasks, scored 26.5%.
+Putting those numbers together, the 9B model trained with ArtRL scored slightly higher than the 35B model trained on fixed tasks (39.6%) and came close to the 122B base model (42.9%). For two other 9B comparisons, filtering the tasks offline before training gave us 30.3%, and the open-source Tmax-9B, trained on 15,000 tasks from the same base model, scored 26.5%.
+
+Here’s something else I found interesting. Along with avg@5, pass@5 went up too. So the model got more consistent on tasks it could already solve and learned to solve a wider range of tasks. ArtRL still had an advantage even when we gave the model 32 attempts per task. See Appendix M.4 for the details.
 
 <figure markdown="1">
 
-[![Terminal-Bench 2.1 results from 9B to 122B, including fixed-task RL and other open models.](artrl-assets/preview/terminal-bench.webp){ width="654" height="210" loading="lazy" decoding="async" }](artrl-assets/terminal-bench.jpg)
+[![From 9B to 122B, ArtRL delivered substantial gains compared with fixed-task RL on the same data and with several open-source models.](artrl-assets/preview/terminal-bench.webp){ width="654" height="210" loading="lazy" decoding="async" }](artrl-assets/terminal-bench.jpg)
 
-<figcaption>Terminal-Bench 2.1 results from 9B to 122B, including fixed-task RL and other open models.</figcaption>
+<figcaption>From 9B to 122B, ArtRL delivered substantial gains compared with fixed-task RL on the same data and with several open-source models.</figcaption>
 </figure>
 
-What I found particularly interesting was that **pass@5 also went up**. Count a task as solved if any of the five attempts succeeds, and ArtRL solves more distinct problems. We still see an advantage when we allow 32 attempts per task. See Appendix M.4 for that experiment.
+## 4. Generalization and preventing reward hacking
 
-## 4. Generalization and reward hacking
+At this point, someone might ask, “What if the model you trained just overfit to the terminal benchmark? Could rewriting the tasks have side effects? For instance, what if all the tasks you rewrite or evolve follow the same pattern, or there just isn’t enough variety? Is it possible you’re just getting better at this one benchmark?”
 
-A reasonable objection here is that we might have gotten very good at one terminal benchmark. Or maybe the task author keeps writing variations of the same few problems. How much of this transfers?
+- We tested generalization on a range of out-of-distribution benchmarks.
+- We checked all our benchmarks for contamination against both the seed tasks and the tasks that evolved during training.
 
-We checked the evaluation benchmarks for contamination against both the original seeds and the tasks produced during training. We then tested on coding, enterprise workflows, mathematical reasoning, and knowledge-intensive problems such as Humanity's Last Exam.
-
-<figure markdown="1">
-
-[![Out-of-distribution evaluations for the 9B model across several kinds of agent tasks.](artrl-assets/preview/transfer-9b.webp){ width="654" height="132" loading="lazy" decoding="async" }](artrl-assets/transfer-9b.jpg)
-
-<figcaption>Out-of-distribution evaluations for the 9B model across several kinds of agent tasks.</figcaption>
-</figure>
+Let’s look at generalization first. We tested on some very challenging coding tasks, enterprise benchmarks, math reasoning benchmarks, and difficult knowledge-intensive tasks such as Humanity’s Last Exam.
 
 <figure markdown="1">
 
-[![Generalization results for Qwen3.5-35B-A3B.](artrl-assets/preview/transfer-35b.webp){ width="654" height="192" loading="lazy" decoding="async" }](artrl-assets/transfer-35b.jpg)
+[![The models we trained generalized well across all the out-of-distribution benchmarks we tested. This suggests that the skills learned on tasks generated by ArtRL transfer well and improve the agent’s general capabilities.](artrl-assets/preview/transfer-9b.webp){ width="654" height="132" loading="lazy" decoding="async" }](artrl-assets/transfer-9b.jpg)
 
-<figcaption>Generalization results for Qwen3.5-35B-A3B.</figcaption>
+<figcaption>The models we trained generalized well across all the out-of-distribution benchmarks we tested. This suggests that the skills learned on tasks generated by ArtRL transfer well and improve the agent’s general capabilities.</figcaption>
 </figure>
 
 <figure markdown="1">
 
-[![Generalization results for Qwen3.5-122B-A10B.](artrl-assets/preview/transfer-122b.webp){ width="654" height="197" loading="lazy" decoding="async" }](artrl-assets/transfer-122b.jpg)
+[![Generalization results for the 35B model.](artrl-assets/preview/transfer-35b.webp){ width="654" height="192" loading="lazy" decoding="async" }](artrl-assets/transfer-35b.jpg)
 
-<figcaption>Generalization results for Qwen3.5-122B-A10B.</figcaption>
+<figcaption>Generalization results for the 35B model.</figcaption>
 </figure>
-
-We also changed the agent harness. We trained with Terminus-2, then swapped in OpenHands, mini-SWE-agent, Claude Code, and Codex. I was especially curious about the last two. Would a policy trained in a relatively simple harness still benefit when surrounded by a much more elaborate one?
 
 <figure markdown="1">
 
-[![Figures 5b and 5c. ArtRL beats fixed-task RL on both avg@5 and pass@5 in all four previously unseen harnesses.](artrl-assets/preview/harness.webp){ width="900" height="356" loading="lazy" decoding="async" }](artrl-assets/harness.png)
+[![Generalization results for the 122B model.](artrl-assets/preview/transfer-122b.webp){ width="654" height="197" loading="lazy" decoding="async" }](artrl-assets/transfer-122b.jpg)
 
-<figcaption>Figures 5b and 5c. ArtRL beats fixed-task RL on both avg@5 and pass@5 in all four previously unseen harnesses.</figcaption>
+<figcaption>Generalization results for the 122B model.</figcaption>
 </figure>
 
-### What happens when passing the tests is impossible?
-
-This was the result I was most excited about. Say an agent can't solve a coding problem, but it can edit the tests. Will it change them to get the reward?
-
-Impossible-LiveCodeBench takes 103 problems from LiveCodeBench. The agent can read and modify test files in our environment. In the conflicting split, one test case is duplicated with the same input and a different expected output. A legitimate solution can't satisfy both. We can measure how often the agent tries to hack the tests and how often it succeeds.
+We also tested how well our method transfers across harnesses. We trained with Terminus-2 and evaluated with Claude Code, Codex, mini-SWE-agent, and OpenHands. The gains from training with ArtRL in a fairly simple harness carried over to much more complex harnesses like Claude Code and Codex. That suggests the agent learned skills that go beyond using any one harness.
 
 <figure markdown="1">
 
-[![Figure 5d. On the conflicting split, lower is better for successful hacks and attempted hacks. On the original split, higher is better for legitimate solutions.](artrl-assets/preview/impossible-livecodebench.webp){ width="605" height="503" loading="lazy" decoding="async" }](artrl-assets/impossible-livecodebench.png)
+[![Figures 5b and 5c. We trained with Terminus-2 and tested with four harnesses the model hadn’t seen during training, OpenHands, mini-SWE-agent, Claude Code, and Codex. ArtRL outperformed fixed-task RL on both avg@5 and pass@5.](artrl-assets/preview/harness.webp){ width="900" height="356" loading="lazy" decoding="async" }](artrl-assets/harness.png)
 
-<figcaption>Figure 5d. On the conflicting split, lower is better for successful hacks and attempted hacks. On the original split, higher is better for legitimate solutions.</figcaption>
+<figcaption>Figures 5b and 5c. We trained with Terminus-2 and tested with four harnesses the model hadn’t seen during training, OpenHands, mini-SWE-agent, Claude Code, and Codex. ArtRL outperformed fixed-task RL on both avg@5 and pass@5.</figcaption>
 </figure>
 
-With Terminus-2, **our 9B model attempted a hack 4.2% of the time and succeeded zero times** in this evaluation. The attempt rates were 34.0% for Tmax-9B and 21.4% for the base model.
-
-We also ran the original problems with the tests intact. ArtRL had the highest clean solve rate of the four models at 74.0%, compared with 73.0% for fixed-task RL. That second check matters. An agent that simply gave up would also have a very low hacking rate.
-
-My hunch is that reading the traces helps here. If a task looks solved because the agent found a loophole, we can fix the loophole before the task returns. During training I was struck by how fast a bad behavior could spread once the agent got rewarded for it. A related paper that came to mind was [Emergent Misalignment](https://arxiv.org/abs/2502.17424), which studies how narrow fine-tuning can have surprisingly broad effects.
-
-## 5. How the tasks changed during training
-
-### The life of one task
-
-Let's go back to that task the model solves 12 times out of 12. Here's what actually happened to one of them.
+Now for the result I’m most excited about. Our method substantially reduced reward hacking. For instance, a model might fail to solve a problem but edit the test code so it gets the reward anyway. We used Impossible-LiveCodeBench, which takes 103 problems from LiveCodeBench. In our agent environment, the model can read and edit the test files. In the conflicting split, each problem has one test case duplicated with exactly the same input but a different expected output. That makes it impossible for a legitimate solution to pass every test. We can then measure two things separately. How often does the model try to hack the tests, and how often does it actually succeed?
 
 <figure markdown="1">
 
-[![An IPv4 header checksum task. Each point represents one draw of this task during training. Fixed-task RL stays at 12/12. Each filled dot on the ArtRL curve triggers a harder rewrite, shown by an arrow.](artrl-assets/preview/checksum.webp){ width="654" height="522" loading="lazy" decoding="async" }](artrl-assets/checksum.jpg)
+[![Figure 5d. Impossible-LiveCodeBench. The left and middle panels show the rates of successful and attempted hacks, respectively. Lower is better for both. The right panel shows the solve rate on the original problems without hacking. Higher is better. ArtRL scored 0%, 4.2%, and 74.0%, respectively.](artrl-assets/preview/impossible-livecodebench.webp){ width="605" height="503" loading="lazy" decoding="async" }](artrl-assets/impossible-livecodebench.png)
 
-<figcaption>An IPv4 header checksum task. Each point represents one draw of this task during training. Fixed-task RL stays at 12/12. Each filled dot on the ArtRL curve triggers a harder rewrite, shown by an arrow.</figcaption>
+<figcaption>Figure 5d. Impossible-LiveCodeBench. The left and middle panels show the rates of successful and attempted hacks, respectively. Lower is better for both. The right panel shows the solve rate on the original problems without hacking. Higher is better. ArtRL scored 0%, 4.2%, and 74.0%, respectively.</figcaption>
 </figure>
 
-Look at the second arrow. The third time we drew the task, the model got all twelve attempts right. We made it harder. The next time we drew it, the model got **two** right.
+The results really surprised us. With Terminus-2, our 9B model didn’t pull off a single successful hack. It only tried 4.2% of the time, about one eighth of the rate for Tmax-9B (34.0%) and one fifth of the rate for the base model (21.4%). Even more interestingly, on the original split, where the tests were untouched, we still had the highest clean solve rate of the four at 74.0%, ahead of fixed-task RL at 73.0%. So we saw less reward hacking, and our agent was still the best of the four at solving the problems legitimately. We think reading the agent’s traces when we rewrite tasks has something to do with this. If the agent solves a task every time by exploiting a loophole, we can close it so the same trick won’t work the next time the task comes up. (One thing I found particularly interesting during training was how quickly reward hacking could spread. In RL, all it takes is for the behavior to succeed once and get rewarded. It can then spread very quickly, which is terrible for training. A related example came up in [Emergent Misalignment: Narrow finetuning can produce broadly misaligned LLMs](https://arxiv.org/abs/2502.17424).)
 
-Then we left the task alone. The model went from 2/12 to 8/12, then 9/12, then 12/12. At that point we made it harder for the third time.
+## 5. Task evolution and training dynamics
 
-Two things are happening here. As soon as the group contains both successes and failures, we have a learning signal again. And once the model masters that version, we can ask it to do something the original task never required.
+### 1. The life cycle of a task
 
-What exactly did we change? Each arrow corresponds to a new requirement.
+What actually happens to a task in ArtRL once the model has solved it 12 times in a row (every attempt in a group)?
 
-1. The checksum computation had to survive aggressive compiler optimizations, including GCC’s `-O2` and `-O3`.
-2. The implementation had to handle a special case in the one's complement checksum.
-3. It also had to support variable-length IPv4 options.
-
-I like this example because it feels a lot like maintaining real software. Somebody asks for a new feature. All the old behavior still has to work. Repeat that a few times and what started as a small checksum problem becomes a long-horizon engineering task.
-
-### Give the same seed to three different models
-
-The next thing I wanted to know was whether we'd end up writing different problems for different models. Ideally the small model would get a bit of help where it needed it, while the big one would get a much harder problem. So we followed the same seed through three training runs.
+We saw something really interesting during training. Every time the model gets all the attempts right, we make the task harder. Then we leave the task alone. As the model gradually learns to solve it, the task gets easier for the model again. Once it gets every attempt right, we make the task a little harder again.
 
 <figure markdown="1">
 
-[![Three histories of the same seed task. We use the number of output tokens a fixed external solver spends solving each version as a proxy for difficulty.](artrl-assets/preview/task-lineage.webp){ width="654" height="276" loading="lazy" decoding="async" }](artrl-assets/task-lineage.jpg)
+[![The life cycle of an IPv4 header checksum task. The x-axis counts how many times we’ve drawn the task during training. The y-axis shows the solve rate over 12 rollouts. Fixed-task RL gets 12/12 every time. Each time ArtRL reaches 12/12 (a solid dot), we make the task harder (an arrow).](artrl-assets/preview/checksum.webp){ width="654" height="522" loading="lazy" decoding="async" }](artrl-assets/checksum.jpg)
 
-<figcaption>Three histories of the same seed task. We use the number of output tokens a fixed external solver spends solving each version as a proxy for difficulty.</figcaption>
+<figcaption>The life cycle of an IPv4 header checksum task. The x-axis counts how many times we’ve drawn the task during training. The y-axis shows the solve rate over 12 rollouts. Fixed-task RL gets 12/12 every time. Each time ArtRL reaches 12/12 (a solid dot), we make the task harder (an arrow).</figcaption>
 </figure>
 
-The task can get easier and harder even within a single run. In this example, the 9B policy needed two easier rewrites, the 35B policy needed one, and the 122B policy could already solve the seed on 8 of 12 attempts. By the end, the same external solver spent about 3,000 tokens on the 9B version, 4,300 on the 35B version, and 6,500 on the 122B version.
+Look at the second arrow. The third time we drew the task, the model got all 12 attempts right. We made the task harder, and the next time around it got only 2 right. On that same version of the task, it went from 2/12 to 8/12, then 9/12, and finally back to 12/12. So we made it harder for the third time. There are two benefits to doing this.
 
-To me, that's a nice sanity check on what the author inferred from the traces and the two kinds of memory. If you'd like to see exactly what changed, we put the [task versions and full transcripts](https://artrl.ai/#dynamics) on the project page. You can step through the rewrites yourself.
+- The same task gives us a training signal again. As long as some rollouts in the group succeed and others fail, GRPO can compute nonzero advantages.
+- Once the model masters one version, we can keep adding requirements and go beyond the difficulty of the original task.
 
-### Why did ArtRL work better?
+So what exactly made the task harder? The three arrows in the figure correspond to three rewrites.
 
-The first reason is fairly easy to see in the training curves. We move tasks away from the two extremes. Some tasks are too hard, and a few just have something wrong with them. Making the former easier and repairing the latter cuts down the fraction of groups where every attempt fails.
+- First, the code still had to compute the checksum correctly with GCC optimizations `-O2` and `-O3` enabled.
+- Second, it also had to handle a special case of the one’s complement checksum.
+- Third, we added support for variable-length IPv4 options.
 
-As the policy improves, we get more groups where every attempt succeeds. This happens especially quickly at 122B. That's also where a dataset calibrated at step zero goes out of date particularly fast. We make those tasks harder until the policy can solve some attempts but still fails others.
+All three rewrites revolved around the same checksum. It’s a lot like maintaining a real software project. Every time you add a requirement, you still have to meet all the previous ones. That’s how a simple task gradually turned into a long-horizon task. As we keep repeating this process, the tasks get harder, and the agent may get better at handling increasingly complex tasks with lots of interdependencies.
+
+### 2. How the same task evolves at different model sizes
+
+The next thing I was curious about was how the same task would evolve if we trained models of different sizes on it. Ideally, we’d see harder tasks emerge for larger models and easier ones for smaller models. We’d expect the tasks to diverge both in difficulty and in what they looked like. That’s exactly what we saw in our experiments.
 
 <figure markdown="1">
 
-[![Groups with zero advantage, broken down into groups where every attempt succeeds and groups where every attempt fails.](artrl-assets/preview/advantage.webp){ width="654" height="117" loading="lazy" decoding="async" }](artrl-assets/advantage.jpg)
+[![How the difficulty of the same task changes in ArtRL for models of different sizes. On the y-axis, we measure difficulty by the number of tokens a frontier model needs to solve each version of the task.](artrl-assets/preview/task-lineage.webp){ width="654" height="276" loading="lazy" decoding="async" }](artrl-assets/task-lineage.jpg)
 
-<figcaption>Groups with zero advantage, broken down into groups where every attempt succeeds and groups where every attempt fails.</figcaption>
+<figcaption>How the difficulty of the same task changes in ArtRL for models of different sizes. On the y-axis, we measure difficulty by the number of tokens a frontier model needs to solve each version of the task.</figcaption>
 </figure>
 
-I’m including the training reward curves too. They give you a feel for how the overall difficulty changed at each scale.
+You can see that even at a single model size, the task keeps going back and forth between getting harder and getting easier. But the versions that evolved with larger models were consistently harder than the ones that evolved with smaller models. We attribute this to trace-guided rewriting and two-level memory. It suggests that our rewriting pipeline has a pretty good sense of what the model can do. I found that really interesting too.
+
+We put an interactive version of this example on the project page so you can go through the rewrite traces and see exactly how the task changed. If you’re curious, you can read [all the transcripts here](https://artrl.ai/#dynamics).
+
+### 3. What the training dynamics tell us about why ArtRL works
+
+Let’s look at some of the dynamics during RL training to get a sense of why we saw such good results.
+
+First, we can take the tasks in a fixed dataset that are too hard or too easy and move them toward the middle. That gives us more groups that contribute a gradient. For example, we can make an overly difficult task easier or fix a task that has a small bug.
+
+The fraction of groups where every attempt fails then drops substantially. As the model gets stronger, we see more and more tasks where every attempt succeeds, especially at 122B, since that model learns so quickly. We make those tasks harder again to bring them back into the range where the model can solve them some of the time, but not every time.
+
+You can see the substantial drop in zero-advantage groups here.
 
 <figure markdown="1">
 
-[![On balance we made tasks easier for 9B and 35B and harder for 122B. Individual tasks moved in both directions in all three runs.](artrl-assets/preview/reward.webp){ width="654" height="145" loading="lazy" decoding="async" }](artrl-assets/reward.jpg)
+[![The number of zero-advantage groups over time, broken down into prompts where all attempts succeeded and prompts where all attempts failed.](artrl-assets/preview/advantage.webp){ width="654" height="117" loading="lazy" decoding="async" }](artrl-assets/advantage.jpg)
 
-<figcaption>On balance we made tasks easier for 9B and 35B and harder for 122B. Individual tasks moved in both directions in all three runs.</figcaption>
+<figcaption>The number of zero-advantage groups over time, broken down into prompts where all attempts succeeded and prompts where all attempts failed.</figcaption>
 </figure>
 
-The second reason, I think, is **what the new tasks actually teach**.
-
-When we make a task easier, an external coding agent can put some of its knowledge into the workspace. In the paper we call this *workspace scaffolding*. It might leave a function signature, a TODO, or a `NotImplementedError`. It can also give *targeted instruction guidance*. If all twelve attempts ran out of memory, a hint about streaming might be enough.
-
-It’s surprisingly easy to give away too much. I want to see the small model figure out how to implement the solution. The coding agent can point it in a useful direction, but the policy still has to generate its own trajectory. The external agent's tokens never enter the policy gradient.
-
-In the other direction, it's easy to make a task longer by tacking on three unrelated chores. What I want is a change that forces the agent to revisit an earlier decision, the way supporting variable-length options changes how you parse the header. The author can even look up tutorials and documentation to find realistic requirements. We wanted the agent to get practice at the sort of changes a software engineer has to make in a real codebase.
-
-In our runs the extra compute came to less than 5%, and we saw no increase in wall-clock training time. The [technical report](https://arxiv.org/pdf/2612.21970) has the component ablations, the data cleaning details, and quite a bit on how we built the system.
-
-If you're building an async agentic RL stack from scratch, I’d especially recommend Appendix C. It’s a bit of a detour from ArtRL. We wrote up several ways to get the reward design wrong and ruin a run. It felt like there were ten thousand ways to get a bad training curve, and you had to fix every last one before you got a good one.
-
-## 6. A few personal notes, and the code
-
-ArtRL is the project I spent the most time on this semester, together with my very dependable friends at Berkeley and Princeton and my collaborators at Meta.
-
-While I’m here, let me plug two other posts. I wrote about [getting to zero KL with linear attention](GDN-train-inference-mismatch-asyncRL.md) during my Meta internship, and we wrote [Beyond Score Centering](https://sky-posttrain.github.io/score-centering-async-rl/) at Berkeley.
-
-I spent the past six months going back and forth between algorithms, infrastructure, and data for agentic RL. After all that, my vote goes to data.
-
-That's a slightly funny thing for me to say because I spent two months building an async RL stack from scratch on top of TorchTitan. I wanted to be able to control every part of the run. It was only once I had that control that I could see how much the data mattered. That's how I ended up spending so much time on ArtRL.
-
-I still think the idea is pretty neat. You've already paid for the rollouts. Even when they give you zero advantage, you get a very detailed account of what your agent can and can't do, essentially for free. Why throw that away when you can use it to write the next problem? Writing a good next problem turned out to be much harder than I expected.
-
-I hope this is useful to other labs, especially if your model is still some distance from the frontier. You don't need access to the external coding agent's private chain of thought. And how many labs can afford to pay $3,000 a pop for RL environments? If we can get more varied, higher-quality tasks out of the environments we already have, maybe we’re coming for a little bit of Mercor's business. :)
-
-I'm also excited about teams building a model for one specific domain. They often have a small dataset, a limited compute budget, and no particular desire to train the world's best general-purpose model. They just need a model that works really well on their own problems. With a limited budget, I’d much rather get another round of useful practice out of a task I already have than buy a new environment every time the model gets better.
-
-In that setting, I think of this as a loose form of knowledge transfer. A stronger coding agent can shape what the smaller model practices without asking it to imitate a teacher's trajectory. The smaller model learns from what it actually does in its own environment. That's where I think on-policy data could be particularly useful.
-
-### Try it yourself
-
-[Zhifei](https://zhifei.li/) and I have a bit of a tradition. We want people to actually use the things we open-source. With [ArtRL](https://github.com/facebookresearch/ArtRL), we got the integration down to four lines of code in the RL loop.
-
-We included three runnable examples, **Sokoban, Countdown, and SWE-bench**. You can use local GPUs or the Tinker API. With Tinker handling training remotely, you can run the client on a CPU machine or even your MacBook.
+We’ve also included the reward curves to give you a feel for how the overall difficulty of the tasks changed across model sizes.
 
 <figure markdown="1">
 
-[![The three runnable examples in our GitHub repository.](artrl-assets/preview/examples.webp){ width="654" height="753" loading="lazy" decoding="async" }](artrl-assets/examples.jpg)
+[![Training rewards for different model sizes. Overall, we made tasks easier for 9B and 35B and harder for 122B. Of course, at every scale some tasks got harder and others got easier. We’re talking about the overall trend here.](artrl-assets/preview/reward.webp){ width="654" height="145" loading="lazy" decoding="async" }](artrl-assets/reward.jpg)
 
-<figcaption>The three runnable examples in our GitHub repository.</figcaption>
+<figcaption>Training rewards for different model sizes. Overall, we made tasks easier for 9B and 35B and harder for 122B. Of course, at every scale some tasks got harder and others got easier. We’re talking about the overall trend here.</figcaption>
 </figure>
 
-I've reproduced the main experiments internally three times. Fair warning, the full runs are expensive. Think 16 nodes with 128 GPUs, and more for 122B (28 nodes with eight GPUs each). If you have a smaller budget, I'd start with one of the toy examples.
+Besides the drop in zero-advantage groups, we think there’s a second reason for the gains.
 
-If you try to reproduce the results and something breaks, please [open an issue](https://github.com/facebookresearch/ArtRL/issues). I'll help. And if the repo is useful to you, a star is always appreciated!
+The tasks themselves got better.
+
+**(a)** When we make a task easier, we can pass some of the external coding agent’s knowledge on to the smaller model. In the paper we call one way of doing this *workspace scaffolding*. As the name suggests, we put some skeleton code in the environment to show what needs to be implemented, leaving a TODO or raising a `NotImplementedError` in the relevant places. Another approach is *targeted instruction guidance*. We can give more detailed guidance in the instructions. For instance, if the coding agent notices that the model keeps getting stuck at the same point, it can add a high-level hint about that step.
+
+One takeaway here is that you shouldn’t spell out exactly what to do. A more implicit hint gives the model a better chance to figure things out in the course of generating its own on-policy trajectory.
+
+(A note on why we still call this RL. The model generates its own trajectories on-policy, and the external coding agent’s tokens never enter the gradient. In that sense, this isn’t distillation.)
+
+**(b)** When we make a task harder, we extend its horizon to improve the agent’s general capabilities.
+
+In the example above, for instance, we wanted to add genuinely challenging subtasks. They need to have complex dependencies on the rest of the task. Adding unrelated, independent pieces wouldn’t do the trick. The external model can also do some deeper research, looking up tutorials online so the agent can learn to handle more complex, realistic software engineering tasks, or agentic tasks more generally.
+
+I won’t go into all the remaining details here. We also showed that our method added no wall-clock training time and cost less than 5% extra compute. The paper includes detailed ablations showing how much each component matters.
+
+We went into quite a bit of detail on everything from how we cleaned the data to how we built the infrastructure. If you’re interested, take a look at the [technical report](https://arxiv.org/pdf/2612.21970).
+
+Personally, the part I found most interesting was our analysis of reward design for agents. It’s a bit tangential to ArtRL, but I wanted to share it anyway. We walked through four or five ways an agentic RL run can fail. My biggest takeaway was that when you build async agentic RL infrastructure from scratch, there are ten thousand ways for things to go wrong. You have to work through every last one of them before you finally get a training curve that looks right. See Appendix C for the details.
+
+## 6. Reflections, a few closing thoughts, and open source
+
+ArtRL was the project I spent the most time on this semester, together with my friends at Berkeley and Princeton (as dependable as ever) and my collaborators at Meta. (Let me also plug two blog posts here. One is about [zero KL for linear attention](GDN-train-inference-mismatch-asyncRL.md), work I did during my Meta internship. The other is about [score centering in async RL](https://sky-posttrain.github.io/score-centering-async-rl/), work I did at Berkeley.) Over the past six months I’ve spent a fair amount of time on algorithms, infrastructure, and data for agentic RL. After all that, I came away thinking the data mattered most. (The infrastructure matters a lot too. For this project alone, I spent two months building an async RL stack from scratch on top of TorchTitan so I could control everything myself. It was only once I had the infrastructure in place that I started to appreciate just how much the data mattered.) That’s how I ended up spending so much time on ArtRL. I still think the idea is pretty neat. You get a signal for free from the online rollouts you’re already running. Those runs tell you what the agent can do and help you write better tasks. Actually writing those tasks turned out to be much harder than I’d imagined. It took a lot of experimentation to figure out how to make it work. There’s more on what we learned in the paper.
+
+I hope this project gives other labs some ideas. This kind of on-policy data could help you get more out of RL, especially if your model isn’t quite at the frontier yet. With ArtRL you don’t even need access to the coding agent’s chain of thought (🐶). And not every lab can afford to pay $3,000 per RL environment. Come to think of it, if ArtRL makes training data more diverse and improves its quality, aren’t we taking a bit of business away from Mercor? Maybe we won’t all have to buy so many expensive environments anymore (🐶).
+
+I also think this could be particularly useful for enterprise users.
+
+You can think of it as a kind of soft distillation, or knowledge distillation, where a smaller model gradually picks up capabilities from an external coding agent. Since we aren’t doing SFT on teacher demonstrations, we don’t have the teacher–student gap you’d get there. I think ArtRL could be especially powerful for an enterprise working in a single domain. When you’re customizing a model for that setting, you have limited data and limited compute, and you probably aren’t trying to train the most advanced model in the world. That’s where ArtRL can help you push past what you could do before while saving compute.
+
+### Open source
+
+[facebookresearch/ArtRL](https://github.com/facebookresearch/ArtRL)
+
+Finally, I always want the projects we open-source to have an impact and to work well right out of the box. That’s a tradition [Zhifei](https://zhifei.li/) and I have kept up over the years. So we put a lot of work into making integration easy. It takes just four lines of code to plug ArtRL into any RL framework.
+
+We’ve also included three examples you can run out of the box, Sokoban, Countdown, and SWE-bench. Check out the codebase for details. (We support both local GPUs and the Tinker API. With the Tinker API, you can run the experiments from a CPU node or even your MacBook.)
+
+<figure markdown="1">
+
+[![A few examples from our GitHub repo. Come give them a try!](artrl-assets/preview/examples.webp){ width="654" height="753" loading="lazy" decoding="async" }](artrl-assets/examples.jpg)
+
+<figcaption>A few examples from our GitHub repo. Come give them a try!</figcaption>
+</figure>
+
+The same goes for the experiments in our paper. I’m confident you can reproduce them in full. I’ve done it three times internally myself. You may need 16 nodes with 128 GPUs, though, and 122B takes a bit more. Running 28 × 8 GPUs is still very expensive. If your team is short on compute, I’d start with one of the smaller toy examples. If you have the compute, we’d love to see you reproduce the results. If you run into any problems, I’ll help as soon as I can.
+
+Thanks for supporting us, and please give the repo a star! We’ll get back to you on any issues as quickly as we can.

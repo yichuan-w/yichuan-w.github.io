@@ -16,7 +16,7 @@ Where I think the field is going, and what is worth building.
 
 Research posts on RL algorithms for LLM post-training.
 
-- [ArtRL: Toward Agentic RL That Never Runs Out of Tasks](artrl.md) · [中文版](artrl-zh.md) · December 2026. What can a coding task still teach a model that solves it 12 times out of 12?
+- [ArtRL: Toward Agentic RL That Can Run Forever Without Running Out of Tasks](artrl.md) · [中文版](artrl-zh.md) · December 2026. What can a coding task still teach a model that solves it 12 times out of 12?
 - [Beyond Score Centering: What Else Can We Optimize in Async RL?](https://sky-posttrain.github.io/score-centering-async-rl/) — November 2026 ([code](https://github.com/yichuan-w/Async-RL-Science)). Our first study of how RL algorithms behave under async training: a state-level KL mask and an age-scheduled KL penalty on top of score centering, and random sampling from the rollout buffer instead of oldest-first.
 
 ## Production & Entrepreneurship Thoughts
