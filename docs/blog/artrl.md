@@ -10,7 +10,7 @@ comments: true
 
 [ArtRL](https://artrl.ai/) · [Paper](https://arxiv.org/abs/2612.21970) · [GitHub](https://github.com/facebookresearch/ArtRL) · [知乎原文](https://zhuanlan.zhihu.com/p/2117923143553700535)
 
-![Terminal-Bench 2.1 at 9B, 35B and 122B. At 9B we gained 18 points versus 8.8 with fixed tasks.](artrl-assets/cover.png)
+[![Terminal-Bench 2.1 at 9B, 35B and 122B. At 9B we gained 18 points versus 8.8 with fixed tasks.](artrl-assets/preview/cover.webp){ width="900" height="507" loading="eager" fetchpriority="high" decoding="async" }](artrl-assets/cover.png)
 
 ## 1. Overview
 
@@ -28,14 +28,14 @@ Agentic RL often comes near the end of training a modern LLM. It's one of the st
 
 <figure markdown="1">
 
-[![Kimi K3 technical report, Figure 8 (July 2026). As RL compute increases, scores generally rise across eight tasks, including coding, search, and tool use. The dashed red lines show the average number of interaction steps.](artrl-assets/kimi-k3.png)](artrl-assets/kimi-k3.png)
+[![Kimi K3 technical report, Figure 8 (July 2026). As RL compute increases, scores generally rise across eight tasks, including coding, search, and tool use. The dashed red lines show the average number of interaction steps.](artrl-assets/preview/kimi-k3.webp){ width="900" height="399" loading="lazy" decoding="async" }](artrl-assets/kimi-k3.png)
 
 <figcaption>Kimi K3 technical report, Figure 8 (July 2026). As RL compute increases, scores generally rise across eight tasks, including coding, search, and tool use. The dashed red lines show the average number of interaction steps.</figcaption>
 </figure>
 
 <figure markdown="1">
 
-[![MiniMax-M4 technical report, Figure 17 (December 2026). The solid lines show scores on four tasks over the course of RL training.](artrl-assets/minimax-m4.png)](artrl-assets/minimax-m4.png)
+[![MiniMax-M4 technical report, Figure 17 (December 2026). The solid lines show scores on four tasks over the course of RL training.](artrl-assets/preview/minimax-m4.webp){ width="900" height="588" loading="lazy" decoding="async" }](artrl-assets/minimax-m4.png)
 
 <figcaption>MiniMax-M4 technical report, Figure 17 (December 2026). The solid lines show scores on four tasks over the course of RL training.</figcaption>
 </figure>
@@ -44,7 +44,7 @@ These rollouts are expensive. An agent might spend a long time in a terminal rea
 
 <figure markdown="1">
 
-[![The Tmax paper from UW and Ai2 illustrates the problem. As the policy improves, more tasks in a fixed pool get solved on every attempt.](artrl-assets/tmax.jpg)](artrl-assets/tmax.jpg)
+[![The Tmax paper from UW and Ai2 illustrates the problem. As the policy improves, more tasks in a fixed pool get solved on every attempt.](artrl-assets/preview/tmax.webp){ width="654" height="555" loading="lazy" decoding="async" }](artrl-assets/tmax.jpg)
 
 <figcaption>The Tmax paper from UW and Ai2 illustrates the problem. As the policy improves, more tasks in a fixed pool get solved on every attempt.</figcaption>
 </figure>
@@ -63,7 +63,7 @@ We can filter tasks, reorder them, check their quality offline, or add hints in 
 
 <figure markdown="1">
 
-[![ArtRL uses the trajectories from all-success and all-failure groups to rewrite a task. The new version takes the old one’s place in the training pool.](artrl-assets/overview.jpg)](artrl-assets/overview.jpg)
+[![ArtRL uses the trajectories from all-success and all-failure groups to rewrite a task. The new version takes the old one’s place in the training pool.](artrl-assets/preview/overview.webp){ width="654" height="162" loading="lazy" decoding="async" }](artrl-assets/overview.jpg)
 
 <figcaption>ArtRL uses the trajectories from all-success and all-failure groups to rewrite a task. The new version takes the old one’s place in the training pool.</figcaption>
 </figure>
@@ -84,7 +84,7 @@ Here's an example where we made a task easier.
 
 <figure markdown="1">
 
-[![All 12 attempts tried to load an 8 GB log into memory at once. Every one ran out of memory. We added a hint about streaming the file line by line and gave the agent a code skeleton.](artrl-assets/streaming.jpg)](artrl-assets/streaming.jpg)
+[![All 12 attempts tried to load an 8 GB log into memory at once. Every one ran out of memory. We added a hint about streaming the file line by line and gave the agent a code skeleton.](artrl-assets/preview/streaming.webp){ width="654" height="527" loading="lazy" decoding="async" }](artrl-assets/streaming.jpg)
 
 <figcaption>All 12 attempts tried to load an 8 GB log into memory at once. Every one ran out of memory. We added a hint about streaming the file line by line and gave the agent a code skeleton.</figcaption>
 </figure>
@@ -105,7 +105,7 @@ When all twelve attempts succeed, I want to know how they did it. Did the agent 
 
 <figure markdown="1">
 
-[![We masked both rollout traces and memory. From the fourth rewrite onward, the fraction of rewrites that hit the target dropped from 71% to 55%. Terminal-Bench 2.1 avg@5 fell from 40.2% to 32.6%.](artrl-assets/memory.png)](artrl-assets/memory.png)
+[![We masked both rollout traces and memory. From the fourth rewrite onward, the fraction of rewrites that hit the target dropped from 71% to 55%. Terminal-Bench 2.1 avg@5 fell from 40.2% to 32.6%.](artrl-assets/preview/memory.webp){ width="566" height="390" loading="lazy" decoding="async" }](artrl-assets/memory.png)
 
 <figcaption>We masked both rollout traces and memory. From the fourth rewrite onward, the fraction of rewrites that hit the target dropped from 71% to 55%. Terminal-Bench 2.1 avg@5 fell from 40.2% to 32.6%.</figcaption>
 </figure>
@@ -122,7 +122,7 @@ We then run the solution against the verifier. If they disagree, each author get
 
 <figure markdown="1">
 
-[![The two authors have different read and write permissions. They can resolve disagreements by running the task and repairing their own files.](artrl-assets/verification.jpg)](artrl-assets/verification.jpg)
+[![The two authors have different read and write permissions. They can resolve disagreements by running the task and repairing their own files.](artrl-assets/preview/verification.webp){ width="654" height="214" loading="lazy" decoding="async" }](artrl-assets/verification.jpg)
 
 <figcaption>The two authors have different read and write permissions. They can resolve disagreements by running the task and repairing their own files.</figcaption>
 </figure>
@@ -135,7 +135,7 @@ One rewrite can take 20–40 minutes. A step of async RL might take 5–8 minute
 
 <figure markdown="1">
 
-[![The task refresh pipeline runs alongside the async RL engine. Two API calls connect it to the training loop.](artrl-assets/pipeline.jpg)](artrl-assets/pipeline.jpg)
+[![The task refresh pipeline runs alongside the async RL engine. Two API calls connect it to the training loop.](artrl-assets/preview/pipeline.webp){ width="654" height="199" loading="lazy" decoding="async" }](artrl-assets/pipeline.jpg)
 
 <figcaption>The task refresh pipeline runs alongside the async RL engine. Two API calls connect it to the training loop.</figcaption>
 </figure>
@@ -162,7 +162,7 @@ With ArtRL, 9B finished just above the fixed-task 35B run (39.6%) and close to t
 
 <figure markdown="1">
 
-[![Terminal-Bench 2.1 results from 9B to 122B, including fixed-task RL and other open models.](artrl-assets/terminal-bench.jpg)](artrl-assets/terminal-bench.jpg)
+[![Terminal-Bench 2.1 results from 9B to 122B, including fixed-task RL and other open models.](artrl-assets/preview/terminal-bench.webp){ width="654" height="210" loading="lazy" decoding="async" }](artrl-assets/terminal-bench.jpg)
 
 <figcaption>Terminal-Bench 2.1 results from 9B to 122B, including fixed-task RL and other open models.</figcaption>
 </figure>
@@ -177,21 +177,21 @@ We checked the evaluation benchmarks for contamination against both the original
 
 <figure markdown="1">
 
-[![Out-of-distribution evaluations for the 9B model across several kinds of agent tasks.](artrl-assets/transfer-9b.jpg)](artrl-assets/transfer-9b.jpg)
+[![Out-of-distribution evaluations for the 9B model across several kinds of agent tasks.](artrl-assets/preview/transfer-9b.webp){ width="654" height="132" loading="lazy" decoding="async" }](artrl-assets/transfer-9b.jpg)
 
 <figcaption>Out-of-distribution evaluations for the 9B model across several kinds of agent tasks.</figcaption>
 </figure>
 
 <figure markdown="1">
 
-[![Generalization results for Qwen3.5-35B-A3B.](artrl-assets/transfer-35b.jpg)](artrl-assets/transfer-35b.jpg)
+[![Generalization results for Qwen3.5-35B-A3B.](artrl-assets/preview/transfer-35b.webp){ width="654" height="192" loading="lazy" decoding="async" }](artrl-assets/transfer-35b.jpg)
 
 <figcaption>Generalization results for Qwen3.5-35B-A3B.</figcaption>
 </figure>
 
 <figure markdown="1">
 
-[![Generalization results for Qwen3.5-122B-A10B.](artrl-assets/transfer-122b.jpg)](artrl-assets/transfer-122b.jpg)
+[![Generalization results for Qwen3.5-122B-A10B.](artrl-assets/preview/transfer-122b.webp){ width="654" height="197" loading="lazy" decoding="async" }](artrl-assets/transfer-122b.jpg)
 
 <figcaption>Generalization results for Qwen3.5-122B-A10B.</figcaption>
 </figure>
@@ -200,7 +200,7 @@ We also changed the agent harness. We trained with Terminus-2, then swapped in O
 
 <figure markdown="1">
 
-[![Figures 5b and 5c. ArtRL beats fixed-task RL on both avg@5 and pass@5 in all four previously unseen harnesses.](artrl-assets/harness.png)](artrl-assets/harness.png)
+[![Figures 5b and 5c. ArtRL beats fixed-task RL on both avg@5 and pass@5 in all four previously unseen harnesses.](artrl-assets/preview/harness.webp){ width="900" height="356" loading="lazy" decoding="async" }](artrl-assets/harness.png)
 
 <figcaption>Figures 5b and 5c. ArtRL beats fixed-task RL on both avg@5 and pass@5 in all four previously unseen harnesses.</figcaption>
 </figure>
@@ -213,7 +213,7 @@ Impossible-LiveCodeBench takes 103 problems from LiveCodeBench. The agent can re
 
 <figure markdown="1">
 
-[![Figure 5d. On the conflicting split, lower is better for successful hacks and attempted hacks. On the original split, higher is better for legitimate solutions.](artrl-assets/impossible-livecodebench.png)](artrl-assets/impossible-livecodebench.png)
+[![Figure 5d. On the conflicting split, lower is better for successful hacks and attempted hacks. On the original split, higher is better for legitimate solutions.](artrl-assets/preview/impossible-livecodebench.webp){ width="605" height="503" loading="lazy" decoding="async" }](artrl-assets/impossible-livecodebench.png)
 
 <figcaption>Figure 5d. On the conflicting split, lower is better for successful hacks and attempted hacks. On the original split, higher is better for legitimate solutions.</figcaption>
 </figure>
@@ -232,7 +232,7 @@ Let's go back to that task the model solves 12 times out of 12. Here's what actu
 
 <figure markdown="1">
 
-[![An IPv4 header checksum task. Each point represents one draw of this task during training. Fixed-task RL stays at 12/12. Each filled dot on the ArtRL curve triggers a harder rewrite, shown by an arrow.](artrl-assets/checksum.jpg)](artrl-assets/checksum.jpg)
+[![An IPv4 header checksum task. Each point represents one draw of this task during training. Fixed-task RL stays at 12/12. Each filled dot on the ArtRL curve triggers a harder rewrite, shown by an arrow.](artrl-assets/preview/checksum.webp){ width="654" height="522" loading="lazy" decoding="async" }](artrl-assets/checksum.jpg)
 
 <figcaption>An IPv4 header checksum task. Each point represents one draw of this task during training. Fixed-task RL stays at 12/12. Each filled dot on the ArtRL curve triggers a harder rewrite, shown by an arrow.</figcaption>
 </figure>
@@ -257,7 +257,7 @@ The next thing I wanted to know was whether we'd end up writing different proble
 
 <figure markdown="1">
 
-[![Three histories of the same seed task. We use the number of output tokens a fixed external solver spends solving each version as a proxy for difficulty.](artrl-assets/task-lineage.jpg)](artrl-assets/task-lineage.jpg)
+[![Three histories of the same seed task. We use the number of output tokens a fixed external solver spends solving each version as a proxy for difficulty.](artrl-assets/preview/task-lineage.webp){ width="654" height="276" loading="lazy" decoding="async" }](artrl-assets/task-lineage.jpg)
 
 <figcaption>Three histories of the same seed task. We use the number of output tokens a fixed external solver spends solving each version as a proxy for difficulty.</figcaption>
 </figure>
@@ -274,7 +274,7 @@ As the policy improves, we get more groups where every attempt succeeds. This ha
 
 <figure markdown="1">
 
-[![Groups with zero advantage, broken down into groups where every attempt succeeds and groups where every attempt fails.](artrl-assets/advantage.jpg)](artrl-assets/advantage.jpg)
+[![Groups with zero advantage, broken down into groups where every attempt succeeds and groups where every attempt fails.](artrl-assets/preview/advantage.webp){ width="654" height="117" loading="lazy" decoding="async" }](artrl-assets/advantage.jpg)
 
 <figcaption>Groups with zero advantage, broken down into groups where every attempt succeeds and groups where every attempt fails.</figcaption>
 </figure>
@@ -283,7 +283,7 @@ I’m including the training reward curves too. They give you a feel for how the
 
 <figure markdown="1">
 
-[![On balance we made tasks easier for 9B and 35B and harder for 122B. Individual tasks moved in both directions in all three runs.](artrl-assets/reward.jpg)](artrl-assets/reward.jpg)
+[![On balance we made tasks easier for 9B and 35B and harder for 122B. Individual tasks moved in both directions in all three runs.](artrl-assets/preview/reward.webp){ width="654" height="145" loading="lazy" decoding="async" }](artrl-assets/reward.jpg)
 
 <figcaption>On balance we made tasks easier for 9B and 35B and harder for 122B. Individual tasks moved in both directions in all three runs.</figcaption>
 </figure>
@@ -326,7 +326,7 @@ We included three runnable examples, **Sokoban, Countdown, and SWE-bench**. You 
 
 <figure markdown="1">
 
-[![The three runnable examples in our GitHub repository.](artrl-assets/examples.jpg)](artrl-assets/examples.jpg)
+[![The three runnable examples in our GitHub repository.](artrl-assets/preview/examples.webp){ width="654" height="753" loading="lazy" decoding="async" }](artrl-assets/examples.jpg)
 
 <figcaption>The three runnable examples in our GitHub repository.</figcaption>
 </figure>

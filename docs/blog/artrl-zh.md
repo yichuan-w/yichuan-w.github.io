@@ -10,7 +10,7 @@ comments: true
 
 [ArtRL](https://artrl.ai/) · [Paper](https://arxiv.org/abs/2612.21970) · [GitHub](https://github.com/facebookresearch/ArtRL) · [知乎原文](https://zhuanlan.zhihu.com/p/2117923143553700535)
 
-![ArtRL 在 Terminal-Bench 2.1 上的表现。9B 模型提升了 18 个百分点，固定任务 RL 提升了 8.8 个百分点。](artrl-assets/cover.png)
+[![ArtRL 在 Terminal-Bench 2.1 上的表现。9B 模型提升了 18 个百分点，固定任务 RL 提升了 8.8 个百分点。](artrl-assets/preview/cover.webp){ width="900" height="507" loading="eager" fetchpriority="high" decoding="async" }](artrl-assets/cover.png)
 
 ## 一、Overview
 
@@ -18,14 +18,14 @@ Agentic RL 一般是 modern LLM 训练中的最后一个环节，也是 model de
 
 <figure markdown="1">
 
-[![Kimi K3 技术报告（2026 年 7 月），图 8。随着 RL 训练算力增加，模型在代码、搜索、工具使用等八类任务上的得分（蓝线）整体提高，平均交互步数（红色虚线）也随之增加。](artrl-assets/kimi-k3.png)](artrl-assets/kimi-k3.png)
+[![Kimi K3 技术报告（2026 年 7 月），图 8。随着 RL 训练算力增加，模型在代码、搜索、工具使用等八类任务上的得分（蓝线）整体提高，平均交互步数（红色虚线）也随之增加。](artrl-assets/preview/kimi-k3.webp){ width="900" height="399" loading="lazy" decoding="async" }](artrl-assets/kimi-k3.png)
 
 <figcaption>Kimi K3 技术报告（2026 年 7 月），图 8。随着 RL 训练算力增加，模型在代码、搜索、工具使用等八类任务上的得分（蓝线）整体提高，平均交互步数（红色虚线）也随之增加。</figcaption>
 </figure>
 
 <figure markdown="1">
 
-[![MiniMax-M4 技术报告（2026 年 12 月），图 17。随着 RL 训练推进，四个任务的得分（实线）整体上升。](artrl-assets/minimax-m4.png)](artrl-assets/minimax-m4.png)
+[![MiniMax-M4 技术报告（2026 年 12 月），图 17。随着 RL 训练推进，四个任务的得分（实线）整体上升。](artrl-assets/preview/minimax-m4.webp){ width="900" height="588" loading="lazy" decoding="async" }](artrl-assets/minimax-m4.png)
 
 <figcaption>MiniMax-M4 技术报告（2026 年 12 月），图 17。随着 RL 训练推进，四个任务的得分（实线）整体上升。</figcaption>
 </figure>
@@ -34,7 +34,7 @@ Agentic RL 一般是 modern LLM 训练中的最后一个环节，也是 model de
 
 <figure markdown="1">
 
-[![来自 UW 和 AI2 的 paper Tmax也说明了这个问题：模型能力的上升可以导致模型越来越强，offline pool里面的 task 越来越容易被全部解决。](artrl-assets/tmax.jpg)](artrl-assets/tmax.jpg)
+[![来自 UW 和 AI2 的 paper Tmax也说明了这个问题：模型能力的上升可以导致模型越来越强，offline pool里面的 task 越来越容易被全部解决。](artrl-assets/preview/tmax.webp){ width="654" height="555" loading="lazy" decoding="async" }](artrl-assets/tmax.jpg)
 
 <figcaption>来自 UW 和 AI2 的 paper Tmax也说明了这个问题：模型能力的上升可以导致模型越来越强，offline pool里面的 task 越来越容易被全部解决。</figcaption>
 </figure>
@@ -57,7 +57,7 @@ Agentic RL 一般是 modern LLM 训练中的最后一个环节，也是 model de
 
 <figure markdown="1">
 
-[![ArtRL 方法简略图：所有全部被解决的，以及全部没有完成的 task，ArtRL 都会根据他们的 trajectory 拿去 rewrite，最后生成难度适中的题，替换掉原来的 task ，新的题会适应模型的难度，无限攀登。](artrl-assets/overview.jpg)](artrl-assets/overview.jpg)
+[![ArtRL 方法简略图：所有全部被解决的，以及全部没有完成的 task，ArtRL 都会根据他们的 trajectory 拿去 rewrite，最后生成难度适中的题，替换掉原来的 task ，新的题会适应模型的难度，无限攀登。](artrl-assets/preview/overview.webp){ width="654" height="162" loading="lazy" decoding="async" }](artrl-assets/overview.jpg)
 
 <figcaption>ArtRL 方法简略图：所有全部被解决的，以及全部没有完成的 task，ArtRL 都会根据他们的 trajectory 拿去 rewrite，最后生成难度适中的题，替换掉原来的 task ，新的题会适应模型的难度，无限攀登。</figcaption>
 </figure>
@@ -78,7 +78,7 @@ Agentic RL 一般是 modern LLM 训练中的最后一个环节，也是 model de
 
 <figure markdown="1">
 
-[![一个 working example：ArtRL 怎么把题改难或改简单？这次改简单。我们看了 12 条 trace，发现模型每次都想把 8 GB 日志一次性读进内存，结果全都 OOM。于是我们在新题里加了 hint，提示逐行流式读取，还给了代码骨架。](artrl-assets/streaming.jpg)](artrl-assets/streaming.jpg)
+[![一个 working example：ArtRL 怎么把题改难或改简单？这次改简单。我们看了 12 条 trace，发现模型每次都想把 8 GB 日志一次性读进内存，结果全都 OOM。于是我们在新题里加了 hint，提示逐行流式读取，还给了代码骨架。](artrl-assets/preview/streaming.webp){ width="654" height="527" loading="lazy" decoding="async" }](artrl-assets/streaming.jpg)
 
 <figcaption>一个 working example：ArtRL 怎么把题改难或改简单？这次改简单。我们看了 12 条 trace，发现模型每次都想把 8 GB 日志一次性读进内存，结果全都 OOM。于是我们在新题里加了 hint，提示逐行流式读取，还给了代码骨架。</figcaption>
 </figure>
@@ -101,7 +101,7 @@ Lineage memory 可以看这道题在历史上的改变。历史上的改难或�
 
 <figure markdown="1">
 
-[![Trace-guided 改写和 two-level memory 结合起来，改题更准。把 traces 和 memory 同时 mask 掉，第 4 轮起，改写命中率从 71% 降到 55%，TB 2.1 avg@5 也从 40.2% 降到 32.6%。](artrl-assets/memory.png)](artrl-assets/memory.png)
+[![Trace-guided 改写和 two-level memory 结合起来，改题更准。把 traces 和 memory 同时 mask 掉，第 4 轮起，改写命中率从 71% 降到 55%，TB 2.1 avg@5 也从 40.2% 降到 32.6%。](artrl-assets/preview/memory.webp){ width="566" height="390" loading="lazy" decoding="async" }](artrl-assets/memory.png)
 
 <figcaption>Trace-guided 改写和 two-level memory 结合起来，改题更准。把 traces 和 memory 同时 mask 掉，第 4 轮起，改写命中率从 71% 降到 55%，TB 2.1 avg@5 也从 40.2% 降到 32.6%。</figcaption>
 </figure>
@@ -118,7 +118,7 @@ Lineage memory 可以看这道题在历史上的改变。历史上的改难或�
 
 <figure markdown="1">
 
-[![decoupled verification 图里面讲了 task author 可以看到、不能看到、可以写的部分，以及 verifier author 可以看到、不能看到、可以写的部分。](artrl-assets/verification.jpg)](artrl-assets/verification.jpg)
+[![decoupled verification 图里面讲了 task author 可以看到、不能看到、可以写的部分，以及 verifier author 可以看到、不能看到、可以写的部分。](artrl-assets/preview/verification.webp){ width="654" height="214" loading="lazy" decoding="async" }](artrl-assets/verification.jpg)
 
 <figcaption>decoupled verification 图里面讲了 task author 可以看到、不能看到、可以写的部分，以及 verifier author 可以看到、不能看到、可以写的部分。</figcaption>
 </figure>
@@ -129,7 +129,7 @@ Lineage memory 可以看这道题在历史上的改变。历史上的改难或�
 
 <figure markdown="1">
 
-[![我们的 task refresh pipeline 也是完全解耦在 async RL engine 上，相当于就是外部挂了一个挂件。训练跟 rewrite 可以异步进行，不会增加任何的训练开销。我们的 API 只有简单的两个，就可以 plug in 到任何的 RL engine 里。](artrl-assets/pipeline.jpg)](artrl-assets/pipeline.jpg)
+[![我们的 task refresh pipeline 也是完全解耦在 async RL engine 上，相当于就是外部挂了一个挂件。训练跟 rewrite 可以异步进行，不会增加任何的训练开销。我们的 API 只有简单的两个，就可以 plug in 到任何的 RL engine 里。](artrl-assets/preview/pipeline.webp){ width="654" height="199" loading="lazy" decoding="async" }](artrl-assets/pipeline.jpg)
 
 <figcaption>我们的 task refresh pipeline 也是完全解耦在 async RL engine 上，相当于就是外部挂了一个挂件。训练跟 rewrite 可以异步进行，不会增加任何的训练开销。我们的 API 只有简单的两个，就可以 plug in 到任何的 RL engine 里。</figcaption>
 </figure>
@@ -161,7 +161,7 @@ Lineage memory 可以看这道题在历史上的改变。历史上的改难或�
 
 <figure markdown="1">
 
-[![从9B到122B model 在ArtRL上都有很好的提升，相比于用同样的data做的fixed RL 以及一些开源的model](artrl-assets/terminal-bench.jpg)](artrl-assets/terminal-bench.jpg)
+[![从9B到122B model 在ArtRL上都有很好的提升，相比于用同样的data做的fixed RL 以及一些开源的model](artrl-assets/preview/terminal-bench.webp){ width="654" height="210" loading="lazy" decoding="async" }](artrl-assets/terminal-bench.jpg)
 
 <figcaption>从9B到122B model 在ArtRL上都有很好的提升，相比于用同样的data做的fixed RL 以及一些开源的model</figcaption>
 </figure>
@@ -178,21 +178,21 @@ Lineage memory 可以看这道题在历史上的改变。历史上的改难或�
 
 <figure markdown="1">
 
-[![我们训出来的 model 在所有的 OOD 的 benchmark 上都能有很好的 generalization 。证明了 ArtRL 做出来的 task 有很好的泛化性，提升了 general 的 agentic 的能力。](artrl-assets/transfer-9b.jpg)](artrl-assets/transfer-9b.jpg)
+[![我们训出来的 model 在所有的 OOD 的 benchmark 上都能有很好的 generalization 。证明了 ArtRL 做出来的 task 有很好的泛化性，提升了 general 的 agentic 的能力。](artrl-assets/preview/transfer-9b.webp){ width="654" height="132" loading="lazy" decoding="async" }](artrl-assets/transfer-9b.jpg)
 
 <figcaption>我们训出来的 model 在所有的 OOD 的 benchmark 上都能有很好的 generalization 。证明了 ArtRL 做出来的 task 有很好的泛化性，提升了 general 的 agentic 的能力。</figcaption>
 </figure>
 
 <figure markdown="1">
 
-[![35B 模型泛化性测试](artrl-assets/transfer-35b.jpg)](artrl-assets/transfer-35b.jpg)
+[![35B 模型泛化性测试](artrl-assets/preview/transfer-35b.webp){ width="654" height="192" loading="lazy" decoding="async" }](artrl-assets/transfer-35b.jpg)
 
 <figcaption>35B 模型泛化性测试</figcaption>
 </figure>
 
 <figure markdown="1">
 
-[![122B 模型泛化性测试](artrl-assets/transfer-122b.jpg)](artrl-assets/transfer-122b.jpg)
+[![122B 模型泛化性测试](artrl-assets/preview/transfer-122b.webp){ width="654" height="197" loading="lazy" decoding="async" }](artrl-assets/transfer-122b.jpg)
 
 <figcaption>122B 模型泛化性测试</figcaption>
 </figure>
@@ -202,7 +202,7 @@ Lineage memory 可以看这道题在历史上的改变。历史上的改难或�
 
 <figure markdown="1">
 
-[![图 5b、5c｜在 Terminus-2 上训练，换到没见过的 OpenHands、mini-SWE-agent、Claude Code 和 Codex 上测试，ArtRL 的 avg@5 和 pass@5 都高于固定任务 RL。](artrl-assets/harness.png)](artrl-assets/harness.png)
+[![图 5b、5c｜在 Terminus-2 上训练，换到没见过的 OpenHands、mini-SWE-agent、Claude Code 和 Codex 上测试，ArtRL 的 avg@5 和 pass@5 都高于固定任务 RL。](artrl-assets/preview/harness.webp){ width="900" height="356" loading="lazy" decoding="async" }](artrl-assets/harness.png)
 
 <figcaption>图 5b、5c｜在 Terminus-2 上训练，换到没见过的 OpenHands、mini-SWE-agent、Claude Code 和 Codex 上测试，ArtRL 的 avg@5 和 pass@5 都高于固定任务 RL。</figcaption>
 </figure>
@@ -211,7 +211,7 @@ Lineage memory 可以看这道题在历史上的改变。历史上的改难或�
 
 <figure markdown="1">
 
-[![图 5d｜Impossible-LiveCodeBench。左、中两项分别是成功和尝试 hacking 的比例，越低越好。右侧是正常题目上不靠 hacking 的通过率，越高越好。ArtRL 的三项结果分别为 0%、4.2% 和 74.0%。](artrl-assets/impossible-livecodebench.png)](artrl-assets/impossible-livecodebench.png)
+[![图 5d｜Impossible-LiveCodeBench。左、中两项分别是成功和尝试 hacking 的比例，越低越好。右侧是正常题目上不靠 hacking 的通过率，越高越好。ArtRL 的三项结果分别为 0%、4.2% 和 74.0%。](artrl-assets/preview/impossible-livecodebench.webp){ width="605" height="503" loading="lazy" decoding="async" }](artrl-assets/impossible-livecodebench.png)
 
 <figcaption>图 5d｜Impossible-LiveCodeBench。左、中两项分别是成功和尝试 hacking 的比例，越低越好。右侧是正常题目上不靠 hacking 的通过率，越高越好。ArtRL 的三项结果分别为 0%、4.2% 和 74.0%。</figcaption>
 </figure>
@@ -228,7 +228,7 @@ Lineage memory 可以看这道题在历史上的改变。历史上的改难或�
 
 <figure markdown="1">
 
-[![一个 IPv4 首部校验和 task 的生命周期。横轴是训练中第几次抽到这道题，纵轴是 12 次 rollout 的通过率。Fixed-task RL 每次都是 12/12。ArtRL 每次达到 12/12（实心点），就把题改难一次（箭头）。](artrl-assets/checksum.jpg)](artrl-assets/checksum.jpg)
+[![一个 IPv4 首部校验和 task 的生命周期。横轴是训练中第几次抽到这道题，纵轴是 12 次 rollout 的通过率。Fixed-task RL 每次都是 12/12。ArtRL 每次达到 12/12（实心点），就把题改难一次（箭头）。](artrl-assets/preview/checksum.webp){ width="654" height="522" loading="lazy" decoding="async" }](artrl-assets/checksum.jpg)
 
 <figcaption>一个 IPv4 首部校验和 task 的生命周期。横轴是训练中第几次抽到这道题，纵轴是 12 次 rollout 的通过率。Fixed-task RL 每次都是 12/12。ArtRL 每次达到 12/12（实心点），就把题改难一次（箭头）。</figcaption>
 </figure>
@@ -252,7 +252,7 @@ Lineage memory 可以看这道题在历史上的改变。历史上的改难或�
 
 <figure markdown="1">
 
-[![同一道题在不同 size 的 model 下，在 ArtRL 中难度变化的曲线。y-axis 是用一个模型、一个 frontier 模型需要 solve 这道题的 token 数量来 measure 这个题的难度。](artrl-assets/task-lineage.jpg)](artrl-assets/task-lineage.jpg)
+[![同一道题在不同 size 的 model 下，在 ArtRL 中难度变化的曲线。y-axis 是用一个模型、一个 frontier 模型需要 solve 这道题的 token 数量来 measure 这个题的难度。](artrl-assets/preview/task-lineage.webp){ width="654" height="276" loading="lazy" decoding="async" }](artrl-assets/task-lineage.jpg)
 
 <figcaption>同一道题在不同 size 的 model 下，在 ArtRL 中难度变化的曲线。y-axis 是用一个模型、一个 frontier 模型需要 solve 这道题的 token 数量来 measure 这个题的难度。</figcaption>
 </figure>
@@ -273,7 +273,7 @@ Lineage memory 可以看这道题在历史上的改变。历史上的改难或�
 
 <figure markdown="1">
 
-[![Zero Advantage Group 数量的变化，其中我们分离了 all solved 和 all failed prompt 的数量。](artrl-assets/advantage.jpg)](artrl-assets/advantage.jpg)
+[![Zero Advantage Group 数量的变化，其中我们分离了 all solved 和 all failed prompt 的数量。](artrl-assets/preview/advantage.webp){ width="654" height="117" loading="lazy" decoding="async" }](artrl-assets/advantage.jpg)
 
 <figcaption>Zero Advantage Group 数量的变化，其中我们分离了 all solved 和 all failed prompt 的数量。</figcaption>
 </figure>
@@ -282,7 +282,7 @@ Lineage memory 可以看这道题在历史上的改变。历史上的改难或�
 
 <figure markdown="1">
 
-[![Training reward 在不同 size model 的变化。整体而言，对于 9B 和 35B，我们是把题目的难度降低了；对于 122B，我们是整体变难了。当然实际过程中题目都是有些变难、有些变简单的，这里只是整体而言。](artrl-assets/reward.jpg)](artrl-assets/reward.jpg)
+[![Training reward 在不同 size model 的变化。整体而言，对于 9B 和 35B，我们是把题目的难度降低了；对于 122B，我们是整体变难了。当然实际过程中题目都是有些变难、有些变简单的，这里只是整体而言。](artrl-assets/preview/reward.webp){ width="654" height="145" loading="lazy" decoding="async" }](artrl-assets/reward.jpg)
 
 <figcaption>Training reward 在不同 size model 的变化。整体而言，对于 9B 和 35B，我们是把题目的难度降低了；对于 122B，我们是整体变难了。当然实际过程中题目都是有些变难、有些变简单的，这里只是整体而言。</figcaption>
 </figure>
@@ -327,7 +327,7 @@ ArtRL 是我和伯克利还有普林斯顿的小伙伴（永远靠谱的合作�
 
 <figure markdown="1">
 
-[![我们 GitHub 的一些 example，欢迎来玩。](artrl-assets/examples.jpg)](artrl-assets/examples.jpg)
+[![我们 GitHub 的一些 example，欢迎来玩。](artrl-assets/preview/examples.webp){ width="654" height="753" loading="lazy" decoding="async" }](artrl-assets/examples.jpg)
 
 <figcaption>我们 GitHub 的一些 example，欢迎来玩。</figcaption>
 </figure>
