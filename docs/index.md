@@ -34,7 +34,7 @@ Many of our research projects on agent memory systems and personal agent systems
 </span>
 
 ## News
-[12/2026] Excited to release [ArtRL](https://artrl.ai) ![GitHub Repo stars](https://img.shields.io/github/stars/facebookresearch/ArtRL?style=social): agentic RL where every task adapts to the policy, online. Instead of training on a fixed task set, ArtRL rewrites tasks as the policy improves, giving 1.7–2× the gain of fixed-task RL, better generalization to OOD agentic benchmarks, and far less reward hacking. It plugs into any RL loop in 4 lines. Check out the [paper](https://arxiv.org/abs/2612.21970) and the [code](https://github.com/facebookresearch/ArtRL)!
+[12/2026] Excited to release [ArtRL](https://artrl.ai) ![GitHub Repo stars](https://img.shields.io/github/stars/facebookresearch/ArtRL?style=social): agentic RL where every task adapts to the policy, online. Instead of training on a fixed task set, ArtRL rewrites tasks as the policy improves, giving 1.7–2× the gain of fixed-task RL, better generalization to OOD agentic benchmarks, and far less reward hacking. It plugs into any RL loop in 4 lines. Check out the [paper](https://arxiv.org/abs/2612.21970) and the [code](https://github.com/facebookresearch/ArtRL)! Read the walkthrough in [English](blog/artrl.md) or [中文](blog/artrl-zh.md).
 
 [11/2026] Released [StreamEmbed](https://github.com/StarTrail-org/StreamEmbed): search your screen history by describing what you saw. It indexes a screenshot every 5 s right on your laptop, 2.8–3.7× faster than Qwen3-VL-Embedding-2B. Check out the [paper](https://arxiv.org/abs/2611.18516), the [thread](https://x.com/YichuanM/status/2123166130877661551), and install it from [PyPI](https://pypi.org/project/streamembed/).
 
@@ -272,6 +272,7 @@ FrontierCS Team
 **Accepted by ICML 2026**
 
 ## Selected Blog Posts
+- [ArtRL: Toward Agentic RL That Never Runs Out of Tasks](blog/artrl.md) · [中文版](blog/artrl-zh.md) · December 2026. What can a coding task still teach a model that solves it 12 times out of 12?
 - [Zero-KL RL: Defending Against the Training-Inference Numeric Mismatch in RL (Especially Linear Attention) — and Whether It Helps Async RL](/blog/GDN-train-inference-mismatch-asyncRL) - Aug 2026. Driving the trainer/generator logprob gap to exactly zero for linear attention, and measuring what it buys under async RL. **130k+ views** ([thread](https://x.com/YichuanM/status/2085463113189802207), [code](https://github.com/yichuan-w/torchtitan-batch-invarient-GDN)); presented in an invited talk at MiniMax.
 - [Beyond Score Centering: What Else Can We Optimize in Async RL?](https://sky-posttrain.github.io/score-centering-async-rl/) - Nov 2026. Our first study of how RL algorithms behave under async training ([thread](https://x.com/YichuanM/status/2122407135162282346), [code](https://github.com/yichuan-w/Async-RL-Science)); presented in an invited talk at MiniMax.
 

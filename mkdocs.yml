@@ -16,6 +16,9 @@ nav:
   - Home: index.md
   - Blog:
       - blog/index.md
+      - RL Algorithms:
+          - ArtRL (English): blog/artrl.md
+          - ArtRL (中文): blog/artrl-zh.md
       - Research Vision:
           - Rethinking the Search Stack for the AI Era: blog/build-search-engine-for-AI.md
       - Production & Entrepreneurship Thoughts:
