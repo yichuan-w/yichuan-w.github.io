@@ -1,0 +1,1391 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+        <meta name="author" content="Yichuan Wang">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>ArtRL Overview: launch thread draft - Yichuan Wang's Homepage</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  
+  
+
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-KBQPT9Q9MJ"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&e("event","search",{search_term:this.value})});document$.subscribe(function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)}),t.hidden=!1}),location$.subscribe(function(t){e("config","G-KBQPT9Q9MJ",{page_path:t.pathname})})});var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-KBQPT9Q9MJ",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+  
+  
+
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#artrl-overview-launch-thread-draft" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Yichuan Wang&#39;s Homepage" class="md-header__button md-logo" aria-label="Yichuan Wang's Homepage" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16 8c0 2.21-1.79 4-4 4s-4-1.79-4-4l.11-.94L5 5.5 12 2l7 3.5v5h-1V6l-2.11 1.06zm-4 6c4.42 0 8 1.79 8 4v2H4v-2c0-2.21 3.58-4 8-4"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Yichuan Wang's Homepage
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ArtRL Overview: launch thread draft
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Yichuan Wang&#39;s Homepage" class="md-nav__button md-logo" aria-label="Yichuan Wang's Homepage" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16 8c0 2.21-1.79 4-4 4s-4-1.79-4-4l.11-.94L5 5.5 12 2l7 3.5v5h-1V6l-2.11 1.06zm-4 6c4.42 0 8 1.79 8 4v2H4v-2c0-2.21 3.58-4 8-4"/></svg>
+
+    </a>
+    Yichuan Wang's Homepage
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../blog/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blog
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Blog
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RL Algorithms
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    RL Algorithms
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../blog/artrl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ArtRL (English)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../blog/artrl-zh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ArtRL (中文)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research Vision
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Research Vision
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../blog/build-search-engine-for-AI/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rethinking the Search Stack for the AI Era
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Production & Entrepreneurship Thoughts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Production & Entrepreneurship Thoughts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../blog/rethinking-rl-as-a-service/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rethinking RL as a Service and the Position of RL Infrastructure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tech Development Experience
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tech Development Experience
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../blog/bag-of-tricks-in-open-source-rl-infra/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bag of Tricks in Open Source RL Infra
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../blog/How-to-build-diskANN-perfectly/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mastering DiskANN - Practical Lessons from Large-Scale Vector Search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../blog/lessons_learned_in_dev_leann/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons Learned in Development - LEANN Project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../blog/GDN-train-inference-mismatch-asyncRL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Defending Against the Training-Inference Numeric Mismatch in RL (Especially Linear Attention) — and Whether It Helps Async RL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_6" id="__nav_2_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paper Reads
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Paper Reads
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../blog/reasonir/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Finally, a Retriever That Can Actually Reason (ReasonIR)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../blog/qwen3embedding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Qwen3 Embedding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../blog/ragcache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    My Thoughts on RAGCache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../blog/game_eval/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exploring Orak - A Benchmark for LLM Agents in Games
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_7" id="__nav_2_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Misc
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Misc
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../blog/summer-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Opportunities in the Open-Source Agentic RL Landscape
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tweet-1-video-46-s-launch-film-first-frame-below" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tweet 1 🎬 video (46 s launch film; first frame below)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tweet-2-no-image" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tweet 2 (no image)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tweet-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tweet 3
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tweet-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tweet 4
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tweet-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tweet 5
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tweet-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tweet 6
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tweet-7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tweet 7
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tweet-8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tweet 8
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tweet-9-no-image" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tweet 9 (no image)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tweet-10-no-image-or-the-videos-end-card-video_end_framepng" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tweet 10 (no image; or the video's end card video_end_frame.png)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#posting-playbook-based-on-githubcomxai-orgx-algorithm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Posting playbook (based on github.com/xai-org/x-algorithm)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#video-suggestions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Video suggestions
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="artrl-overview-launch-thread-draft">ArtRL Overview: launch thread draft</h1>
+<p>Tweet 1's first ~280 characters show on mobile before "Show more", so its key numbers sit in that part.</p>
+<hr />
+<h2 id="tweet-1-video-46-s-launch-film-first-frame-below">Tweet 1 🎬 video (46 s launch film; first frame below)</h2>
+<p><img alt="poster" src="artrl-film-v30-cover.jpg" /></p>
+<p>New paper: ArtRL, RL where every task adapts to the policy, online.</p>
+<p>RL alone takes Qwen3.5-9B from 22.2 → 40.2% on Terminal-Bench 2.1, a new open-source SOTA at 9B. 122B-A10B: 42.9 → 56.0%.</p>
+<p>the trick: when a task stops teaching, we read its rollouts and rewrite it (instruction, environment, verifier) to match what the policy can do right now, then feed it straight back into RL. 0 extra wall-clock.</p>
+<p>the tasks train the agent; the agent's rollouts rewrite the tasks. a concrete step toward recursive self-improvement.</p>
+<p>w/ UC Berkeley × Meta Superintelligence Labs × Princeton
+🌐 homepage: ArtRL.ai</p>
+<hr />
+<h2 id="tweet-2-no-image">Tweet 2 (no image)</h2>
+<p>why? a fixed task pool dies at both ends.</p>
+<p>too easy: the policy soon passes every attempt. zero signal, and these tasks saturate fast.
+too hard or broken: every attempt fails. zero signal, forever.</p>
+<p>curriculum, filtering, and reordering only reshuffle the tasks you already have. they can't change a task, add anything to it, or make it harder, so your hardest task always caps how far RL can push the model.</p>
+<hr />
+<h2 id="tweet-3">Tweet 3</h2>
+<p><img alt="overview" src="overview_tweet.png" /></p>
+<p>our take: an all-pass or all-fail group gives zero gradient, but its traces still show where the policy gets stuck or how it breezes through.</p>
+<p>so a coding agent reads them and rewrites the task harder or easier. we give it a recipe:
+1️⃣ trace-guided rewriting
+2️⃣ two-level memory: revision history + results on other tasks → calibrated difficulty
+3️⃣ decoupled verification: a 2nd agent writes the verifier without seeing the solution
+4️⃣ async refresh: 0 extra wall-clock, 5× faster than synchronous rewriting, plugs into any modern RL stack</p>
+<hr />
+<h2 id="tweet-4">Tweet 4</h2>
+<p><img alt="lineage" src="lineage_tweet.png" /></p>
+<p>what does a rewrite actually look like? take one seed: fix an off-by-one in a C IPv4 checksum. 9B solves it 12/12, and fixed-task RL keeps it at 12/12 forever.</p>
+<p>ArtRL makes it harder 3 times, each time closer to real software, and each time the policy climbs back. more details in the paper.</p>
+<hr />
+<h2 id="tweet-5">Tweet 5</h2>
+<p><img alt="main results" src="main_tweet.png" /></p>
+<p>does it scale? yes. 1,235 seed tasks, RL only, no SFT, Terminal-Bench 2.1 avg@5:</p>
+<p>• 9B: 22.2 → 40.2 (fixed-task RL 31.0). Tmax-9B, trained on 15K tasks, gets 26.5
+• 35B-A3B: 31.7 → 46.1 (fixed 39.6), above the 122B base
+• 122B-A10B: 42.9 → 56.0 (fixed 50.8)</p>
+<p>1.7–2× the gain of fixed-task RL at every scale. fixed-task RL stalls, and ArtRL keeps climbing.</p>
+<hr />
+<h2 id="tweet-6">Tweet 6</h2>
+<p><img alt="generalization" src="gen_tweet.png" /></p>
+<p>but does it just overfit to LLM-written tasks? no. ArtRL generalizes to OOD agentic benchmarks and unseen harnesses.</p>
+<p>trained only on terminal tasks, 9B still gains on held-out benchmarks:
+• SWE-bench Pro V2: 40.3 → 57.2 (fixed 54.1)
+• AutomationBench: 45.2 → 63.1 (fixed 56.4)</p>
+<p>across 4 harnesses it never trained in (OpenHands, mini-SWE-agent, Claude Code, Codex), it beats fixed-task RL by +5 to +11.</p>
+<hr />
+<h2 id="tweet-7">Tweet 7</h2>
+<p><img alt="reward hacking" src="rhack_tweet.png" /></p>
+<p>ArtRL also sharply cuts reward hacking, without losing capability.</p>
+<p>on Impossible-LiveCodeBench, cheating (e.g. editing the tests) is the only way to pass. ArtRL never passes by cheating, and tries to cheat on 4.2% of tasks: under half of fixed-task RL (10.7%), 1/5 of the base model (21.4%). its honest pass rate stays the highest: 74.0%.</p>
+<p>why? when a hack passes a whole group, the agents see it in the rollouts and harden the task. with fixed tasks, a hackable task stays hackable.</p>
+<hr />
+<h2 id="tweet-8">Tweet 8</h2>
+<p><img alt="code" src="video_code_frame.png" /></p>
+<p>plugging in ArtRL is easy: 4 lines into any RL loop, whether Tinker, veRL, TRL, OpenRLHF, or your own.</p>
+<p>all code is open, including the async RL stack we built from scratch on TorchTitan, ready to run out of the box. ArtRL is fully compatible with Tinker, so you can try a full loop for $0 on its free tier.</p>
+<p>code: github.com/facebookresearch/ArtRL</p>
+<hr />
+<h2 id="tweet-9-no-image">Tweet 9 (no image)</h2>
+<p>want the full story? check out our homepage, paper, and code!</p>
+<p>🌐 homepage: ArtRL.ai
+paper: arxiv.org/abs/2612.21970
+code: github.com/facebookresearch/ArtRL</p>
+<p>the paper and homepage go deep: how each of the 4 designs works, ablations, how tasks change over a run, and many real rewrites. highly recommend a read.</p>
+<hr />
+<h2 id="tweet-10-no-image-or-the-videos-end-card-video_end_framepng">Tweet 10 (no image; or the video's end card <code>video_end_frame.png</code>)</h2>
+<p>This work cannot be done without my amazing collaborators and mentors. Huge shout-out to</p>
+<p>@andylizf @fangz_zzu @JiachengZhu_ML @shuhuayu_ @__tianyu Davide Italiano, Ravi Netravali, @tri_dao @AlexGDimakis @istoica05 @matei_zaharia @profjoeyg</p>
+<p>UC Berkeley @berkeley_ai @BerkeleySky × Meta Superintelligence Labs @metaai @PyTorch × Princeton 🙏</p>
+<hr />
+<h2 id="posting-playbook-based-on-githubcomxai-orgx-algorithm">Posting playbook (based on github.com/xai-org/x-algorithm)</h2>
+<p>How the ranker scores a post: <code>score = Σ weight × P(action)</code>, with weights in <code>vm-ranker/params.rs</code>. The weights that matter here:</p>
+<table>
+<thead>
+<tr>
+<th>action</th>
+<th>weight</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>share via copy link</td>
+<td>20.0</td>
+</tr>
+<tr>
+<td>quote</td>
+<td>7.0</td>
+</tr>
+<tr>
+<td>reply</td>
+<td>5.0 (×15 boost when the two accounts follow each other)</td>
+</tr>
+<tr>
+<td>follow author</td>
+<td>4.0</td>
+</tr>
+<tr>
+<td>share</td>
+<td>2.1</td>
+</tr>
+<tr>
+<td>repost</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>like</td>
+<td>0.7</td>
+</tr>
+<tr>
+<td>open link</td>
+<td>0.2 (a small plus; this code has no link penalty)</td>
+</tr>
+<tr>
+<td>not interested / mute / block / report</td>
+<td>−61.8 / −58.8 / −31.2 / −234</td>
+</tr>
+</tbody>
+</table>
+<p>What follows from this:</p>
+<ol>
+<li><strong>Tweet 1 has to stand alone.</strong> <code>OONRetweetReplyFilter</code> drops replies from accounts a viewer does not follow, so most non-followers only ever see tweet 1. That is why tweet 1 carries the paradigm, the SOTA number, the plug-in claim, the three institutions, and both links.</li>
+<li><strong>Ask coauthors to quote-tweet with their own one-line take, not just repost.</strong> A quote weighs 7 and a repost weighs 1, and each quote pushes the thread to that person's followers.</li>
+<li><strong>Reply to every comment in the first hours.</strong> Replies weigh 5, and 15× that between accounts that follow each other.</li>
+<li><strong>Don't post other tweets right before or after.</strong> Author diversity decay (0.5, with a 0.25 floor) discounts each further post from the same author in one viewer's feed.</li>
+<li><strong>Upload the video natively</strong> rather than linking YouTube. Watch time counts (video continuation at 0.005 per second), and dwell counts too.</li>
+<li><strong>Avoid anything that reads as overclaiming.</strong> "Not interested" and "mute" carry very large negative weights (−61.8, −58.8).</li>
+</ol>
+<hr />
+<h2 id="video-suggestions">Video suggestions</h2>
+<ol>
+<li><strong>Put the hook in the first second.</strong> Right now 0–4 s is only the logo animation and the title card. Feeds autoplay muted, so people decide whether to stop scrolling in about a second. Open on the climbing curve with "Fixed RL plateaus. ArtRL keeps climbing.", and save the logo for the end card, which already has it.</li>
+<li><strong>Make it readable on a phone.</strong> Chart labels and the pass@5 bars are tiny at phone width. Enlarge the fonts 2–3× and show fewer elements per scene; for example, show the three-scale scene one model at a time.</li>
+<li><strong>Consider a 1:1 or 4:5 cut.</strong> A 16:9 video takes a small strip of a mobile feed. A square or vertical version fills more of the screen and holds attention longer.</li>
+<li><strong>Fix claims that go beyond the paper:</strong></li>
+<li>"Also eliminates reward hacking": the paper says <em>hacks less</em>. Successful hacks are 0/309, but attempted hacks are still 4.2%. Use "0 successful hacks" or "hacks less" instead.</li>
+<li>"SOTA / Open-source best 40.2%": add "at 9B", since that is the scale where the claim holds.</li>
+<li>"Plug into any RL loop in 4 lines": the README says 5 lines. Use the same number everywhere.</li>
+<li><strong>Don't rely on audio</strong> for anything important. The zizz sound effect is fine, but most viewers will have sound off; the text overlays already carry the message, so keep it that way.</li>
+</ol>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      &copy; 2022-2026 Yichuan Wang
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
