@@ -83,11 +83,22 @@
 
 /* ArtRL article headings */
 .md-typeset h1.artrl-title {
-  font-size: 1.6em;
+  font-size: 1.48em;
+  text-wrap: balance;
   font-weight: 400;
   line-height: 1.35;
-  color: var(--md-default-fg-color--light);
+  color: #707580;
   margin-bottom: .55em;
 }
-.md-typeset h1.artrl-title ~ h2 { font-size: 1.35em; font-weight: 500; }
-.md-typeset h1.artrl-title ~ h3 { font-size: 1.12em; font-weight: 500; }
+.md-typeset h1.artrl-title ~ h2 { font-size: 1.26em; font-weight: 500; color: #565d68; }
+.md-typeset h1.artrl-title ~ h3 { font-size: 1.1em; font-weight: 500; color: #606773; }
+
+.md-typeset h1.artrl-title ~ figure figcaption {
+  color: #6b7280;
+  font-size: .875em;
+  font-style: normal;
+  line-height: 1.5;
+  margin: .55em auto 0;
+  max-width: 72ch;
+  text-wrap: pretty;
+}
